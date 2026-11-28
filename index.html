@@ -420,14 +420,14 @@
   }
   N.seen = seenThen(N.connect);
   N.msg = { q: 'Would you like to be introduced to other people?', multi: true, opts: [opt('Introduce me to other people', N.seen), opt('Introduce other people to me', N.seen)] };
-  N.evGo = { q: 'Your interests open in a new tab. Choose what you care about there, then come back to this tab. Your event matches will be here.', opts: [opt('Continue', null, { go: true, primary: true, newTab: true, dest: '/ikigai/interests' })] };
+  N.evGo = { q: 'Your interests open in a new tab. Choose what you care about there, then come back to this tab. Your event matches will be here.', opts: [opt('Continue', null, { go: true, primary: true, newTab: true, dest: '/me/' })] };
   N.evInts = { q: 'Would you like to add interests so events can match you?', opts: [opt('Add interests', N.evGo)] };
   N.evNext = seenThen(N.evInts);
   function placeNode(level) { return { place: level, q: '', after: N.evNext }; }
   N.evRadius = { q: 'How far would you like to look?', opts: [opt('My neighborhood', placeNode('neighborhood')), opt('My city', placeNode('city')), opt('My county', placeNode('county')), opt('My state', placeNode('state'))] };
   N.ev = { q: 'Where would you like to look?', multi: true, opts: [opt('In person', N.evRadius), opt('Virtually', N.evNext)] };
   N.matchOn = { q: 'What would you like to be matched on?', multi: true, opts: [opt('What I offer', N.seen), opt('What I seek', N.seen)] };
-  N.grpPerm = { q: 'What would you like to do next?', multi: true, opts: [opt('Add my interests for groups', null, { go: true, dest: '/ikigai/interests' }), opt('Build my own group and invite people I trust', null, { go: true, dest: '/groups/create' }), opt('Wait for an invitation from someone I meet', null, { go: true, dest: '/mygroups/?tab=invites' })] };
+  N.grpPerm = { q: 'What would you like to do next?', multi: true, opts: [opt('Add my interests for groups', null, { go: true, dest: '/me/' }), opt('Build my own group and invite people I trust', null, { go: true, dest: '/groups/create' }), opt('Wait for an invitation from someone I meet', null, { go: true, dest: '/mygroups/?tab=invites' })] };
   N.grpOpen = { q: 'Are you open to meeting new people in your groups?', opts: [opt('Yes, show me anyone', N.grpPerm), opt('Show me just matches to people in my groups', N.grpPerm), opt('Don\'t show me matches', N.grpPerm)] };
   N.grp = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', N.grpOpen), opt('The wider community', N.grpOpen)] };
   N.grpNews = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', seenThen(N.grpOpen)), opt('The wider community', seenThen(N.grpOpen))] };
