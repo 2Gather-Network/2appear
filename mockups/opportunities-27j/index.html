@@ -207,6 +207,11 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
 .uc-line{font-size:13px;color:var(--brand);font-weight:700;margin:6px 0 10px}
 .uc-next{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:6px;vertical-align:middle;background:transparent;color:var(--brand);border:1.5px solid var(--brand);border-radius:24px;padding:0;cursor:pointer}.uc-next:hover{background:var(--brand);color:#fff}.uc-next svg{transform:translateX(1px)}
 .uc-hid{font-weight:400}
+.lnchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lnchip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:22px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.lntx{display:inline-flex;flex-direction:column;line-height:1.25}
+.lnk{font-size:12px;font-weight:600;color:var(--soft)}
+.lnpen{display:inline-flex;line-height:0}
 </style>
 </head>
 <body>
@@ -513,23 +518,39 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     });
     return h + '<div class="row"><a class="cw-btn solid sm" data-act="share">Share an opportunity</a></div></div>';
   }
+  var PEN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4620A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>';
+  function pkind() { return (S.person && S.person.kind) || 'all'; }
   function personView() {
-    var P = S.person || {}, seek = P.dir === 'seek', own = !!(P.data && P.data.own), word = seek ? 'seeking' : 'offering';
-    var head = own ? 'What I\u2019m ' + word : (P.data && P.data.name ? esc(P.data.name) + (P.data.staff ? '<span title="Shown to you as support" aria-label="Shown to you as support" style="font-size:12px;margin-left:4px">\u2B50</span>' : '') + ' is ' + word : (seek ? 'Seeking' : 'Offering'));
-    var h = crumb('', own ? 'My ' + word : (seek ? 'Seeking' : 'Offering')) + '<div class="cw-card"><h2 style="margin:0 0 12px;font-size:22px;font-weight:800">' + head + '</h2>';
-    if (!P.data) return h + '<span class="cw-savestat">Loading information...</span></div>';
-    var list = P.data.posts || [];
-    if (!list.length) h += '<p class="cw-statement">Nothing to show here yet.</p>';
+    var P = S.person || {}, K = pkind(), D = P.data, own = !!(D && D.own), pf = P.prof || {};
+    var staffStar = D && D.staff ? '<span title="Shown to you as support" aria-label="Shown to you as support" style="font-size:12px;margin-left:4px">⭐</span>' : '';
+    var nm = String(pf.name || (D && D.name) || '').trim(), first = nm.split(/\s+/)[0] || 'They';
+    var what = K === 'seeking' ? 'seeking' : K === 'offering' ? 'offering' : 'seeking and offering';
+    var head = own ? 'What I’m ' + what : (nm ? esc(first) + staffStar + ' is ' + what : (K === 'offering' ? 'Offering' : K === 'seeking' ? 'Seeking' : 'Seeking and offering'));
+    var h = crumb('', own ? 'Seeking and offering' : (nm ? esc(nm) : 'Seeking and offering')) + '<div class="cw-card">';
+    if (!D) return h + '<span class="cw-savestat">Loading information...</span></div>' + back();
+    var ph = String(pf.photo || '').trim();
+    h += '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px">' + (nm ? '<span class="mp-photo">' + (/^https:\/\//i.test(ph) ? '<img src="' + esc(ph) + '" alt="">' : esc(nm.split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase())) + '</span>' : '') + '<h2 style="margin:0;font-size:22px;font-weight:800;flex:1;min-width:200px">' + head + '</h2></div>';
+    h += '<div class="cap" id="pcap">' + [['all', 'All'], ['seeking', 'Seeking'], ['offering', 'Offering']].map(function (o) { return '<a data-act="pkind" data-v="' + o[0] + '" class="' + (K === o[0] ? 'on' : '') + '">' + o[1] + '</a>'; }).join('') + '</div>';
+    var lines = [];
+    if (K !== 'offering') (pf.needs || []).forEach(function (w) { lines.push({ w: w, list: 'needs' }); });
+    if (K !== 'seeking') (pf.offerings || []).forEach(function (w) { lines.push({ w: w, list: 'offers' }); });
+    if (lines.length) h += '<div class="lnchips">' + lines.map(function (x) { return '<span class="lnchip"><span class="lntx"><span>' + esc(x.w) + '</span>' + (K === 'all' ? '<span class="lnk">' + (x.list === 'needs' ? 'Seeking' : 'Offering') + '</span>' : '') + '</span>' + (own ? '<a class="lnpen" href="https://2appear.network/ikigai/' + x.list + '?open=' + encodeURIComponent(x.w) + '" aria-label="Edit ' + esc(x.w) + '" title="Edit">' + PEN + '</a>' : '') + '</span>'; }).join('') + '</div>';
+    var list = (D.posts || []).filter(function (x) { return K === 'all' || x._dir === (K === 'offering' ? 'offer' : 'seek'); });
+    if (!lines.length && !list.length) h += '<p class="cw-statement">Nothing to show here yet.</p>';
     list.forEach(function (x) {
       var tag = x.state === 'draft' ? 'Not published' : x.state === 'private' ? 'Hidden from others' : x.state === 'closed' ? 'Closed' : '';
       h += '<div class="person" style="grid-template-columns:1fr"><div><div class="tag">' + (x.kind ? '<span class="cw-chip">' + esc(x.kind) + '</span>' : '') + (x.category ? '<span class="cw-chip">' + esc(x.category) + '</span>' : '') + (tag ? '<span class="cw-chip">' + tag + '</span>' : '') + '</div><h3>' + esc(niceTitle(x.title)) + '</h3>' + (x.line ? '<p class="cw-savestat" style="margin:4px 0 0">' + esc(x.line) + '</p>' : '') + '</div></div>';
     });
-    if (own) h += '<div class="row"><a class="cw-btn solid sm" data-act="addme" data-v="' + (seek ? 'Seeking it' : 'Offering it') + '">Add new</a>' + (list.length ? '<a class="cw-btn ghost sm" data-act="mine">Edit</a><a class="cw-btn ghost sm" data-act="copylink">' + (S.copied ? 'Link copied' : 'Copy link to share') + '</a>' : '') + '</div>';
+    if (own) h += '<div class="row"><a class="cw-btn solid sm" data-act="addme" data-v="' + (K === 'offering' ? 'Offering it' : 'Seeking it') + '">Add new</a>' + (list.length ? '<a class="cw-btn ghost sm" data-act="mine">Edit</a><a class="cw-btn ghost sm" data-act="copylink">' + (S.copied ? 'Link copied' : 'Copy link to share') + '</a>' : '') + '</div>';
     return h + '</div>' + back();
   }
-  function openPerson(code, dir) {
-    S.person = { code: code, dir: dir, data: null }; S.copied = false; S.screen = 'person'; draw();
-    send('getPersonPosts', { code: code, dir: dir }).then(function (j) { if (S.person && S.person.code === code) { S.person.data = j && j.status === 'ok' ? j : { own: false, posts: [] }; draw(); } }).catch(function () { if (S.person) { S.person.data = { own: false, posts: [] }; draw(); } });
+  function openPerson(code, kind) {
+    S.person = { code: code, kind: kind || 'all', data: null, prof: null }; S.copied = false; S.screen = 'person'; draw();
+    var none = { status: 'ok', own: false, posts: [] };
+    var one = function (dr) { return send('getPersonPosts', { code: code, dir: dr }).then(function (d) { d = d && d.status === 'ok' ? d : none; (d.posts || []).forEach(function (x) { x._dir = dr; }); return d; }).catch(function () { return none; }); };
+    var po = Promise.all([one('seek'), one('offer')]).then(function (r) { var o = { status: 'ok', own: !!(r[0].own || r[1].own), name: r[0].name || r[1].name || '', posts: (r[0].posts || []).concat(r[1].posts || []) }; if (r[0].staff || r[1].staff) o.staff = true; return o; });
+    var pp = fetch(GS_URL + '?action=publicProfile&p=' + encodeURIComponent(code) + '&t=' + Date.now(), { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }).then(function (d) { return d && d.found ? d.data : null; }).catch(function () { return null; });
+    Promise.all([po, pp]).then(function (r) { if (S.person && S.person.code === code) { S.person.data = r[0]; S.person.prof = r[1] || {}; draw(); } });
   }
   function loadMine() {
     S.mine = null; S.err = ''; draw();
@@ -600,7 +621,8 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
       return;
     }
     else if (a === 'add') { S.screen = 'add'; S.note = ''; window.scrollTo(0, 0); }
-    else if (a === 'copylink') { var u = 'https://2appear.network/opportunities/' + myCode() + '/' + (S.person && S.person.dir === 'seek' ? 'seeking' : 'offering'); try { navigator.clipboard.writeText(u).then(function () { S.copied = true; draw(); }); } catch (e) {} return; }
+    else if (a === 'pkind') { if (S.person) { S.person.kind = v; try { if (ON_MEMBERS && location.pathname.match(/^\/opportunities\/[0-9a-z]{6}\//)) history.replaceState(null, '', location.pathname + (v === 'all' ? '' : '?k=' + v)); } catch (e) {} } }
+    else if (a === 'copylink') { var u = 'https://2appear.network/opportunities/' + myCode() + '/seeking' + (pkind() === 'all' ? '' : '?k=' + pkind()); try { navigator.clipboard.writeText(u).then(function () { S.copied = true; draw(); }); } catch (e) {} return; }
     else if (a === 'addsome') { startFlow(v === 'offer' ? 'offer' : 'seek', true); return; }
     else if (a === 'addme') { startFlow(v === 'Offering it' ? 'offer' : 'seek'); return; }
     else if (a === 'share') { S.screen = 'add'; S.note = ''; window.scrollTo(0, 0); }
@@ -654,7 +676,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
   if (ME && S.group) { S.screen = 'group'; draw(); loadGroup(); }
   else if (ME && new URLSearchParams(location.search).get('mine')) { S.screen = 'mine'; draw(); loadMine(); load(); }
   else if (ME && window.CWAdd && CWAdd.fromHash && CWAdd.fromHash()) { load(); startFlow(CWAdd.fromHash().dir, CWAdd.fromHash().someone); }
-  else if (ME && (PM = location.pathname.match(/^\/opportunities\/([0-9a-z]{6})\/(seeking|offering)\/?$/) || (new URLSearchParams(location.search).get('person') || '').replace(/^me\//, myCode() + '/').match(/^([0-9a-z]{6})\/(seeking|offering)$/))) { openPerson(PM[1], PM[2] === 'offering' ? 'offer' : 'seek'); load(); }
+  else if (ME && (PM = location.pathname.match(/^\/opportunities\/([0-9a-z]{6})\/(seeking|offering)\/?$/) || (new URLSearchParams(location.search).get('person') || '').replace(/^me\//, myCode() + '/').match(/^([0-9a-z]{6})\/(seeking|offering)$/))) { openPerson(PM[1], (['all', 'seeking', 'offering'].indexOf(new URLSearchParams(location.search).get('k')) > -1 ? new URLSearchParams(location.search).get('k') : 'all')); load(); }
   else if (ME && /^(need|offer)$/.test(new URLSearchParams(location.search).get('add') || '')) { load(); startFlow(new URLSearchParams(location.search).get('add') === 'offer' ? 'offer' : 'seek'); }
   else if (ME && /^(theyneed|theyoffer)$/.test(new URLSearchParams(location.search).get('add') || '')) { load(); startFlow(new URLSearchParams(location.search).get('add') === 'theyoffer' ? 'offer' : 'seek', true); }
   else { draw(); if (ME) load(); }
