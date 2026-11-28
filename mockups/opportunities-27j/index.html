@@ -213,7 +213,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
 <script src="/nav/waiting-words.js?v=16"></script>
 <script src="/nav/topbar.js?v=7.15"></script>
 <script src="/nav/person-menu.js?v=2"></script>
-<script src="/nav/add-flow.js?v=2"></script>
+<script src="/nav/add-flow.js?v=3"></script>
 <script>
 (function () {
   var GS_URL = 'https://cw-api-gate.jessieupp.workers.dev';
@@ -507,7 +507,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
       var tag = x.state === 'draft' ? 'Not published' : x.state === 'private' ? 'Hidden from others' : x.state === 'closed' ? 'Closed' : '';
       h += '<div class="person" style="grid-template-columns:1fr"><div><div class="tag">' + (x.kind ? '<span class="cw-chip">' + esc(x.kind) + '</span>' : '') + (x.category ? '<span class="cw-chip">' + esc(x.category) + '</span>' : '') + (tag ? '<span class="cw-chip">' + tag + '</span>' : '') + '</div><h3>' + esc(niceTitle(x.title)) + '</h3>' + (x.line ? '<p class="cw-savestat" style="margin:4px 0 0">' + esc(x.line) + '</p>' : '') + '</div></div>';
     });
-    if (own) h += '<div class="row"><a class="cw-btn solid sm" data-act="addme" data-v="' + (seek ? 'Seeking it' : 'Offering it') + '">Add something I\u2019m ' + word + '</a><a class="cw-btn ghost sm" data-act="copylink">' + (S.copied ? 'Link copied' : 'Copy link to share') + '</a></div>';
+    if (own) h += '<div class="row"><a class="cw-btn solid sm" data-act="addme" data-v="' + (seek ? 'Seeking it' : 'Offering it') + '">Add new</a><a class="cw-btn ghost sm" data-act="copylink">' + (S.copied ? 'Link copied' : 'Copy link to share') + '</a></div>';
     return h + '</div>' + back();
   }
   function openPerson(code, dir) {
