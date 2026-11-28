@@ -486,7 +486,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     else if (!S.resp.length) h += '<p class="cw-statement">No one has answered yet. You will get an email when someone is.</p>';
     else S.resp.forEach(function (r) {
       h += '<div class="cw-fbox" style="margin:0 0 10px"><div class="tag">' + (r.categories || []).map(function (c) { return '<span class="cw-chip">' + esc(c) + '</span>'; }).join('') + (r.place ? '<span class="cw-chip">' + esc(r.place) + '</span>' : '') + '</div>';
-      if (r.both) h += '<div class="cw-status info">You both said yes.</div>' + (p.via === 'someone' && p.viaFor && r.code ? '<div class="row" style="margin-top:8px"><a class="cw-btn solid sm" href="/people/' + encodeURIComponent(p.viaFor) + '/introduce?with=' + encodeURIComponent(r.code) + '&word=' + encodeURIComponent(String(p.title || '').replace(/^I know someone (seeking|offering): /i, '').replace(/\.$/, '')) + '">Make an introduction</a></div>' : '');
+      if (r.both) h += '<div class="cw-status info">You both said yes.</div>' + (p.via === 'someone' && p.viaFor && r.code ? '<div class="row" style="margin-top:8px"><a class="cw-btn solid sm" href="/people/' + encodeURIComponent(p.viaFor) + '/introduce#with=' + encodeURIComponent(r.code) + '&word=' + encodeURIComponent(String(p.title || '').replace(/^I know someone (seeking|offering): /i, '').replace(/\.$/, '')) + '">Make an introduction</a></div>' : '');
       else h += '<div class="row" style="margin-top:8px"><a class="cw-btn solid sm" data-act="answer" data-id="' + esc(r.responseId) + '" data-v="TRUE">Yes, connect us</a><a class="cw-btn ghost sm" data-act="answer" data-id="' + esc(r.responseId) + '" data-v="FALSE">Not now</a></div>';
       h += '</div>';
     });
