@@ -618,7 +618,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
   if (ME && S.group) { S.screen = 'group'; draw(); loadGroup(); }
   else if (ME && new URLSearchParams(location.search).get('mine')) { S.screen = 'mine'; draw(); loadMine(); load(); }
   else if (ME && window.CWAdd && CWAdd.fromHash && CWAdd.fromHash()) { load(); startFlow(CWAdd.fromHash().dir); }
-  else if (ME && (PM = location.pathname.match(/^\/opportunities\/([0-9a-z]{6})\/(seeking|offering)\/?$/) || (new URLSearchParams(location.search).get('person') || '').match(/^([0-9a-z]{6})\/(seeking|offering)$/))) { openPerson(PM[1], PM[2] === 'offering' ? 'offer' : 'seek'); load(); }
+  else if (ME && (PM = location.pathname.match(/^\/opportunities\/([0-9a-z]{6})\/(seeking|offering)\/?$/) || (new URLSearchParams(location.search).get('person') || '').replace(/^me\//, myCode() + '/').match(/^([0-9a-z]{6})\/(seeking|offering)$/))) { openPerson(PM[1], PM[2] === 'offering' ? 'offer' : 'seek'); load(); }
   else if (ME && /^(need|offer)$/.test(new URLSearchParams(location.search).get('add') || '')) { load(); startFlow(new URLSearchParams(location.search).get('add') === 'offer' ? 'offer' : 'seek'); }
   else if (ME && /^(theyneed|theyoffer)$/.test(new URLSearchParams(location.search).get('add') || '')) { S.screen = 'add'; draw(); load(); }
   else { draw(); if (ME) load(); }
