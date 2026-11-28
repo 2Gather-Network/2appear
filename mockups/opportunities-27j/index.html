@@ -493,13 +493,13 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     if (!S.gposts.length) h += '<p class="cw-pq">Nothing shared in this group yet</p>';
     S.gposts.forEach(function (p) {
       var r = (p.reasons || [])[0];
-      h += '<div class="person" data-act="openpost" data-id="' + esc(p.postId) + '" style="cursor:pointer;grid-template-columns:1fr"><div>' + (p.poster ? '<h3 style="margin:0 0 4px">' + esc(p.poster.name) + '</h3>' : '') + '<div class="tag"><span class="cw-chip">' + esc(p.dir) + '</span><span class="cw-chip">' + esc(p.kind) + '</span><span class="cw-chip">' + esc(p.ex) + '</span></div><h3>' + esc(niceTitle(p.title)) + '</h3>' + (r ? '<ul><li style="--c:' + (DOT[r.type] || '#C9D3DE') + '">' + esc(r.text) + '</li></ul>' : '') + (p.poster || p.isMine ? '' : '<p class="cw-savestat" style="margin:6px 0 0">Name and photo show when you both say yes.</p>') + '</div></div>';
+      h += '<div class="person" data-act="openpost" data-id="' + esc(p.postId) + '" style="cursor:pointer;grid-template-columns:1fr"><div>' + (p.poster ? '<h3 style="margin:0 0 4px">' + esc(p.poster.name) + (p.poster.staff ? '<span title="Shown to you as support" aria-label="Shown to you as support" style="font-size:12px;margin-left:4px">\u2B50</span>' : '') + '</h3>' : '') + '<div class="tag"><span class="cw-chip">' + esc(p.dir) + '</span><span class="cw-chip">' + esc(p.kind) + '</span><span class="cw-chip">' + esc(p.ex) + '</span></div><h3>' + esc(niceTitle(p.title)) + '</h3>' + (r ? '<ul><li style="--c:' + (DOT[r.type] || '#C9D3DE') + '">' + esc(r.text) + '</li></ul>' : '') + (p.poster || p.isMine ? '' : '<p class="cw-savestat" style="margin:6px 0 0">Name and photo show when you both say yes.</p>') + '</div></div>';
     });
     return h + '<div class="row"><a class="cw-btn solid sm" data-act="share">Share an opportunity</a></div></div>';
   }
   function personView() {
     var P = S.person || {}, seek = P.dir === 'seek', own = !!(P.data && P.data.own), word = seek ? 'seeking' : 'offering';
-    var head = own ? 'What I\u2019m ' + word : (P.data && P.data.name ? esc(P.data.name) + ' is ' + word : (seek ? 'Seeking' : 'Offering'));
+    var head = own ? 'What I\u2019m ' + word : (P.data && P.data.name ? esc(P.data.name) + (P.data.staff ? '<span title="Shown to you as support" aria-label="Shown to you as support" style="font-size:12px;margin-left:4px">\u2B50</span>' : '') + ' is ' + word : (seek ? 'Seeking' : 'Offering'));
     var h = crumb('', own ? 'My ' + word : (seek ? 'Seeking' : 'Offering')) + '<div class="cw-card"><h2 style="margin:0 0 12px;font-size:22px;font-weight:800">' + head + '</h2>';
     if (!P.data) return h + '<span class="cw-savestat">Loading information...</span></div>';
     var list = P.data.posts || [];
