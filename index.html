@@ -124,9 +124,9 @@
   .cw-btn.mnb[aria-expanded="true"],.cw-btn.mnb[aria-expanded="true"]:hover,.cw-btn.mnb[aria-expanded="true"]:focus-visible{background:#1F699E;border-color:#1F699E;color:#fff;}
   .mnl{position:absolute;right:0;top:44px;width:320px;max-width:calc(100vw - 32px);background:#fff;border:1.5px solid #DDE4EE;border-radius:14px;padding:6px;z-index:5;}
   .mnl[hidden]{display:none;}
-  .ord{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;}
-  .ord .cw-btn{border:1.5px solid #7FB0D6;color:var(--ink);}
-  .ord .cw-btn[aria-pressed="true"]{background:#1F699E;border-color:#1F699E;color:#fff;}
+  .mnrow{display:flex;gap:8px;justify-content:flex-end;align-items:center;}
+  .cw-btn.ordb{display:inline-flex;align-items:center;padding:7px 10px;border-color:#7FB0D6;color:var(--ink);}
+  .cw-btn.ordb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;}
   .mni{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;}
   .mnd{border:0;border-top:1.5px solid #DDE4EE;margin:6px 8px;}
   .mic{display:inline-flex;flex:none;line-height:0;}
@@ -301,8 +301,8 @@
         <div class="hdl"><p class="greet" id="greet">Welcome back.</p>
         <p class="lede wait" id="lede">Looking up your information...</p></div>
         <div class="mn" id="editmenu" hidden>
-          <button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button>
-          <div class="ord" id="ordbar" role="group" aria-label="Order"><button class="cw-btn ghost sm" type="button" data-o="new" aria-pressed="true">Newest</button><button class="cw-btn ghost sm" type="button" data-o="shuffle" aria-pressed="false">Shuffle</button></div>
+          <div class="mnrow"><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg></button><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
+          <div class="flist" id="ordlist" hidden role="menu"><button class="fi on" type="button" role="menuitemradio" aria-checked="true" data-o="new">Newest</button><button class="fi" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle">Shuffle</button></div>
           <div class="mnl" id="editlist" hidden>
             <button type="button" class="mni" data-k="need"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/></svg></span>I'm seeking something ...</button>
             <button type="button" class="mni" data-k="offer"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v4h16v-4"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg></span>I'm offering something ...</button>
@@ -1398,8 +1398,8 @@
     drawEvents(); loadGroups3(); loadPeople(); mShown = null; if (store.match) { mOrder(); }
   }
   function ordPaint() {
-    var bar = document.getElementById('ordbar'); if (!bar) { return; }
-    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-o') === ordMode ? 'true' : 'false'); });
+    var lst = document.getElementById('ordlist'); if (!lst) { return; }
+    Array.prototype.forEach.call(lst.querySelectorAll('.fi'), function (b) { var on = b.getAttribute('data-o') === ordMode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
   }
   var mKey = 'cw-dash4-matched-last-' + me.id, mShown = null;
   function mPool() {
@@ -1440,7 +1440,13 @@
     document.getElementById('intro').hidden = true;
     document.getElementById('dash').hidden = false;
     quickAdd();
-    Array.prototype.forEach.call(document.querySelectorAll('#ordbar button'), function (bt) { bt.addEventListener('click', function () { if (bt.getAttribute('data-o') !== ordMode) { ordSet(bt.getAttribute('data-o')); } else if (ordMode === 'shuffle') { ordSet('shuffle'); } }); });
+    (function () {
+      var ob = document.getElementById('ordbtn'), ol = document.getElementById('ordlist');
+      function oShut() { ol.hidden = true; ob.setAttribute('aria-expanded', 'false'); }
+      ob.addEventListener('click', function (e) { e.stopPropagation(); var open = ol.hidden; oShut(); if (open) { ol.hidden = false; ob.setAttribute('aria-expanded', 'true'); } });
+      Array.prototype.forEach.call(ol.querySelectorAll('.fi'), function (bt) { bt.addEventListener('click', function (e) { e.stopPropagation(); oShut(); var m = bt.getAttribute('data-o'); if (m !== ordMode || m === 'shuffle') { ordSet(m); } }); });
+      document.addEventListener('click', function (e) { if (!ol.hidden && !ol.contains(e.target)) { oShut(); } });
+    })();
     ordPaint();
     document.getElementById('pgclose').addEventListener('click', function () { if (pcFn) { pcFn(); } });
     var first = '';
