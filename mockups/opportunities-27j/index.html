@@ -253,7 +253,9 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
   function loadCats() { if (S.cats) return; S.cats = []; fetch(GS_URL + '?action=getCategories', { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }).then(function (j) { S.cats = (j && j.categories) || []; if (!S.ans.cat && S.cats.length) S.ans.cat = S.cats[0].label; draw(); }).catch(function () {}); }
   function niceTitle(t) { return String(t || '').replace(/^(I'm (?:offering|seeking)) (?:a thing|a skill or service|a place|an experience|a job|a project): /i, '$1: ').replace(/(?:, | - )to (?=[a-z])/, ' to '); }
   function shortTitle(t) { var x = niceTitle(t).replace(/^I'm (?:offering|seeking): /i, ''); x = x.split(/ to (?=[a-z])| because |, |\.$/)[0].replace(/\.$/, '').trim(); return x ? x.charAt(0).toUpperCase() + x.slice(1) : 'Opportunity'; }
-  function crumb(mid, now) { return '<div class="cw-breadcrumb"><a href="https://2appear.network/dashboard/">Dashboard</a> / ' + (mid || now !== 'Opportunities' ? '<a href="/mockups/opportunities-27j/">Opportunities</a> / ' : '') + (mid ? esc(mid) + ' / ' : '') + '<span class="now">' + esc(now) + '</span></div>'; }
+  function fromDash() { try { return /\/dashboard\//.test(document.referrer) || sessionStorage.getItem('ao-from-dash') === '1'; } catch (e) { return false; } }
+  try { if (/\/dashboard\//.test(document.referrer) || new URLSearchParams(location.search).get('from') === 'dashboard') sessionStorage.setItem('ao-from-dash', '1'); } catch (e) {}
+  function crumb(mid, now) { return '<div class="cw-breadcrumb">' + (fromDash() ? '<a href="https://2appear.network/dashboard/">Dashboard</a> / ' : '') + (mid || now !== 'Opportunities' ? '<a href="/mockups/opportunities-27j/">Opportunities</a> / ' : '') + (mid ? esc(mid) + ' / ' : '') + '<span class="now">' + esc(now) + '</span></div>'; }
   var IC = {
     need: '<path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/>',
     offer: '<path d="M4 15v4h16v-4"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/>',
@@ -508,7 +510,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
       var tag = x.state === 'draft' ? 'Not published' : x.state === 'private' ? 'Hidden from others' : x.state === 'closed' ? 'Closed' : '';
       h += '<div class="person" style="grid-template-columns:1fr"><div><div class="tag">' + (x.kind ? '<span class="cw-chip">' + esc(x.kind) + '</span>' : '') + (x.category ? '<span class="cw-chip">' + esc(x.category) + '</span>' : '') + (tag ? '<span class="cw-chip">' + tag + '</span>' : '') + '</div><h3>' + esc(niceTitle(x.title)) + '</h3>' + (x.line ? '<p class="cw-savestat" style="margin:4px 0 0">' + esc(x.line) + '</p>' : '') + '</div></div>';
     });
-    if (own) h += '<div class="row"><a class="cw-btn solid sm" data-act="addme" data-v="' + (seek ? 'Seeking it' : 'Offering it') + '">Add new</a><a class="cw-btn ghost sm" data-act="mine">Edit</a><a class="cw-btn ghost sm" data-act="copylink">' + (S.copied ? 'Link copied' : 'Copy link to share') + '</a></div>';
+    if (own) h += '<div class="row"><a class="cw-btn solid sm" data-act="addme" data-v="' + (seek ? 'Seeking it' : 'Offering it') + '">Add new</a>' + (list.length ? '<a class="cw-btn ghost sm" data-act="mine">Edit</a><a class="cw-btn ghost sm" data-act="copylink">' + (S.copied ? 'Link copied' : 'Copy link to share') + '</a>' : '') + '</div>';
     return h + '</div>' + back();
   }
   function openPerson(code, dir) {
