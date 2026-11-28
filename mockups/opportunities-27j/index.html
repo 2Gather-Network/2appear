@@ -432,6 +432,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     h += '<div class="mainhead"><h2>Opportunities</h2>' + shareBtn() + '</div>';
     if (S.list === null) return h + (S.err ? '<div class="cw-status info">' + esc(S.err) + '</div>' : '<span class="cw-savestat">Loading information...</span>') + '</div></div>' + rail() + '</div>';
     h += '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="cap">' + [['all', 'All'], ['known', 'My people'], ['anon', 'Anonymous']].map(function (o) { return '<a data-act="showof" data-v="' + o[0] + '" class="' + (S.showOf === o[0] ? 'on' : '') + '">' + o[1] + '</a>'; }).join('') + '</div></div>' + people();
+    if (S.showOf === 'anon' && S.mm && S.mm.findMe) h += '<div class="sw"><span class="tg' + (S.mm.findMe === 'on' ? ' on' : '') + '" role="switch" aria-checked="' + (S.mm.findMe === 'on' ? 'true' : 'false') + '" tabindex="0" data-act="findme"></span><span>Let people find me: ' + (S.mm.findMe === 'on' ? 'On' : 'Off') + '</span></div>';
     return h + '</div></div>' + rail() + '</div>';
   }
   function post() {
@@ -578,6 +579,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     else if (a === 'menu') { S.menu = !S.menu; }
     else if (a === 'want') { S.want = v; }
     else if (a === 'showof') { S.showOf = v; }
+    else if (a === 'findme') { var fmOn = !(S.mm && S.mm.findMe === 'on'); S.busy = true; send('setFindMe57b', { on: fmOn ? '1' : '0' }).then(function (j) { S.busy = false; if (j && j.status === 'ok') { S.mm.findMe = j.findMe; loadPeople(); } draw(); }).catch(function () { S.busy = false; draw(); }); return; }
     else if (a === 'kindof') { S.kindOf = v; }
     else if (a === 'statof') { S.statOf = S.statOf === v ? '' : v; }
     else if (a === 'reach' || a === 'notnow') {
