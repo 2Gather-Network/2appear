@@ -125,6 +125,9 @@
   .cw-btn.mnb[aria-expanded="true"],.cw-btn.mnb[aria-expanded="true"]:hover,.cw-btn.mnb[aria-expanded="true"]:focus-visible{background:#1F699E;border-color:#1F699E;color:#fff;}
   .mnl{position:absolute;right:0;top:44px;width:320px;max-width:calc(100vw - 32px);background:#fff;border:1.5px solid #DDE4EE;border-radius:14px;padding:6px;z-index:5;}
   .mnl[hidden]{display:none;}
+  .mnrow{display:flex;gap:8px;justify-content:flex-end;align-items:center;}
+  .cw-btn.ordb{display:inline-flex;align-items:center;padding:7px 10px;border-color:#7FB0D6;color:var(--ink);}
+  .cw-btn.ordb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;}
   .mni{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;}
   .mnd{border:0;border-top:1.5px solid #DDE4EE;margin:6px 8px;}
   .mic{display:inline-flex;flex:none;line-height:0;}
@@ -299,7 +302,8 @@
         <div class="hdl"><p class="greet" id="greet">Welcome back.</p>
         <p class="lede wait" id="lede">Looking up your information...</p></div>
         <div class="mn" id="editmenu" hidden>
-          <button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button>
+          <div class="mnrow"><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg></button><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
+          <div class="flist" id="ordlist" hidden role="menu"><button class="fi on" type="button" role="menuitemradio" aria-checked="true" data-o="new">Newest</button><button class="fi" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle">Shuffle</button></div>
           <div class="mnl" id="editlist" hidden>
             <button type="button" class="mni" data-k="need"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/></svg></span>I'm seeking something ...</button>
             <button type="button" class="mni" data-k="offer"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v4h16v-4"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg></span>I'm offering something ...</button>
@@ -1052,7 +1056,7 @@
       }
     }
     Array.prototype.forEach.call(list.querySelectorAll('.mni'), function (it) {
-      it.addEventListener('click', function () { var k0 = it.getAttribute('data-k'); if (k0 === 'need' || k0 === 'offer') { var cd0 = ''; try { cd0 = window.CW && CW.refCode ? String(CW.refCode(me) || '') : ''; } catch (e) { cd0 = ''; } if (/^[0-9a-z]{6}$/.test(cd0)) { location.href = '/opportunities/' + cd0 + '/' + (k0 === 'need' ? 'seeking' : 'offering'); return; } } showKind(k0); });
+      it.addEventListener('click', function () { var k0 = it.getAttribute('data-k'); if (k0 === 'need' || k0 === 'offer') { location.href = '/opportunities/?from=dashboard#' + (k0 === 'need' ? 'seek' : 'offer'); return; } showKind(k0); });
     });
     try {
       var addQ = new URLSearchParams(location.search).get('add');
@@ -1378,6 +1382,26 @@
     drawMatch();
     if (on) { window.scrollTo(0, 0); }
   }
+  var ordKey = 'cw-dash4-order-' + me.id, ordMode = 'new', ordSeed = String(Math.random());
+  try { if (!me.viewing && localStorage.getItem(ordKey) === 'shuffle') { ordMode = 'shuffle'; } } catch (e) {}
+  function ordHash(t) { var h = 2166136261, x = ordSeed + '|' + t; for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function ordList(list, kf) {
+    if (ordMode !== 'shuffle') { return list; }
+    return list.map(function (x, i) { return { x: x, k: ordHash(kf ? kf(x, i) : String(i)) }; }).sort(function (a, b) { return a.k - b.k; }).map(function (o) { return o.x; });
+  }
+  function ordEv(x, i) { var e = (x && x.e) || x || {}; return String(e.slug || e.id || e.title || e.name || i); }
+  function ordGrp(g, i) { return String((g && (g.groupId || g.slug || g.name)) || i); }
+  function ordPpl(c, i) { return String((c && (c.code || c.name)) || i); }
+  function ordSet(m) {
+    ordMode = m; ordSeed = String(Math.random());
+    try { if (!me.viewing) { if (m === 'shuffle') { localStorage.setItem(ordKey, 'shuffle'); } else { localStorage.removeItem(ordKey); } } } catch (e) {}
+    ordPaint();
+    drawEvents(); loadGroups3(); loadPeople(); mShown = null; if (store.match) { mOrder(); }
+  }
+  function ordPaint() {
+    var lst = document.getElementById('ordlist'); if (!lst) { return; }
+    Array.prototype.forEach.call(lst.querySelectorAll('.fi'), function (b) { var on = b.getAttribute('data-o') === ordMode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+  }
   var mKey = 'cw-dash4-matched-last-' + me.id, mShown = null;
   function mPool() {
     var d = store.match || {}, out = [];
@@ -1400,6 +1424,7 @@
     return [];
   }
   function mShuffle() { var pool = mPool(); if (!pool.length) { return; } mShown = mMix(pool).slice(0, 3); mSave(mShown); drawMatch(); }
+  function mOrder() { var pool = mPool(); if (!pool.length) { return; } mShown = ordMode === 'shuffle' ? mMix(pool).slice(0, 3) : pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).slice(0, 3); mSave(mShown); drawMatch(); }
   function drawMatch() {
     var b = bbody('b-match'), d = store.match, list = mShown;
     if (!list) { if (!d) { list = mCached(); } else { list = mShown = mPick(mPool(), mCached()); mSave(list); } }
@@ -1416,6 +1441,14 @@
     document.getElementById('intro').hidden = true;
     document.getElementById('dash').hidden = false;
     quickAdd();
+    (function () {
+      var ob = document.getElementById('ordbtn'), ol = document.getElementById('ordlist');
+      function oShut() { ol.hidden = true; ob.setAttribute('aria-expanded', 'false'); }
+      ob.addEventListener('click', function (e) { e.stopPropagation(); var open = ol.hidden; oShut(); if (open) { ol.hidden = false; ob.setAttribute('aria-expanded', 'true'); } });
+      Array.prototype.forEach.call(ol.querySelectorAll('.fi'), function (bt) { bt.addEventListener('click', function (e) { e.stopPropagation(); oShut(); var m = bt.getAttribute('data-o'); if (m !== ordMode || m === 'shuffle') { ordSet(m); } }); });
+      document.addEventListener('click', function (e) { if (!ol.hidden && !ol.contains(e.target)) { oShut(); } });
+    })();
+    ordPaint();
     document.getElementById('pgclose').addEventListener('click', function () { if (pcFn) { pcFn(); } });
     var first = '';
     if (!me.viewing) { try { first = String(localStorage.getItem('cw-first') || '').trim(); } catch (e) {} }
@@ -1579,6 +1612,7 @@
     var hosting = fState.ev === 'hosting', base = hosting ? store.host : store.ev;
     var b = bbody('b-ev');
     var evs = efApply(base, hosting);
+    if (!hosting && !evFull) { evs = ordList(evs, ordEv); }
     bcount('b-ev', evs.length);
     if (!base.length) { nothing(b, 'to go to.', 'Find an event', '/events/'); return; }
     if (evFull) { b.appendChild(el('p', 'sub vh', hosting ? 'Events I\'m hosting' : 'My event matches')); }
@@ -1683,7 +1717,7 @@
             }
           }
           var L = el('div', 'rlist'); bb.appendChild(L);
-          (gmode === 'host' ? hostG : (gmode === 'all' ? memG : (gAll ? d.groups : d.groups.slice(0, 3)))).forEach(function (g) { addG(L, g); });
+          (gmode === 'host' ? hostG : (gmode === 'all' ? memG : (gAll ? d.groups : ordList(d.groups, ordGrp).slice(0, 3)))).forEach(function (g) { addG(L, g); });
         }
         function setG(m) {
           gmode = m; var on = !!m;
@@ -1733,7 +1767,7 @@
       if (cd && cd.status === 'ok' && Array.isArray(cd.contacts)) {
         cd.contacts.forEach(function (c) { var pid = String(c.personId || '').trim(), code = pid ? cwCodeFor(pid) : ''; if (code && seen[code]) { return; } if (code) { seen[code] = 1; } list.push({ name: c.name, photo: '', code: code }); });
       }
-      store.people = list; store.bmCount = ((d && d.bookmarks) || []).length;
+      list = ordList(list, ordPpl); store.people = list; store.bmCount = ((d && d.bookmarks) || []).length;
       var b = bbody('b-ppl');
       if (!list.length) { nothing(b, '', 'Add someone you know', RMS); return; }
       var srch = el('input', 'sr'); srch.type = 'search'; srch.placeholder = '\u{1F50D} Search my people'; srch.setAttribute('aria-label', 'Search my people'); b.appendChild(srch);
