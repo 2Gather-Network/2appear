@@ -128,6 +128,7 @@
   .mnrow{display:flex;gap:8px;justify-content:flex-end;align-items:center;}
   .cw-btn.ordb{display:inline-flex;align-items:center;padding:7px 10px;border-color:#7FB0D6;color:var(--ink);}
   .cw-btn.ordb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;}
+  .cw-btn.ordb[aria-expanded="true"] svg{stroke:#fff;}
   .mni{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;}
   .mnd{border:0;border-top:1.5px solid #DDE4EE;margin:6px 8px;}
   .mic{display:inline-flex;flex:none;line-height:0;}
@@ -302,7 +303,7 @@
         <div class="hdl"><p class="greet" id="greet">Welcome back.</p>
         <p class="lede wait" id="lede">Looking up your information...</p></div>
         <div class="mn" id="editmenu" hidden>
-          <div class="mnrow"><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg></button><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
+          <div class="mnrow"><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 17h3M11 17h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
           <div class="flist" id="ordlist" hidden role="menu"><button class="fi on" type="button" role="menuitemradio" aria-checked="true" data-o="new">Newest</button><button class="fi" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle">Shuffle</button></div>
           <div class="mnl" id="editlist" hidden>
             <button type="button" class="mni" data-k="need"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/></svg></span>I'm seeking something ...</button>
