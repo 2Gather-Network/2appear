@@ -1061,7 +1061,7 @@
       }
     }
     Array.prototype.forEach.call(list.querySelectorAll('.mni'), function (it) {
-      it.addEventListener('click', function () { var k0 = it.getAttribute('data-k'); if (k0 === 'need' || k0 === 'offer') { location.href = '/opportunities/?from=dashboard#' + (k0 === 'need' ? 'seek' : 'offer'); return; } showKind(k0); });
+      it.addEventListener('click', function () { var k0 = it.getAttribute('data-k'); if (k0 === 'need' || k0 === 'offer' || k0 === 'theyneed' || k0 === 'theyoffer') { location.href = '/opportunities/?from=dashboard#' + ({need:'seek',offer:'offer',theyneed:'someone-seek',theyoffer:'someone-offer'})[k0]; return; } showKind(k0); });
     });
     try {
       var addQ = new URLSearchParams(location.search).get('add');
