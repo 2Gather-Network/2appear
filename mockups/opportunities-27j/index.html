@@ -258,7 +258,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
   function shortTitle(t) { var x = niceTitle(t).replace(/^I'm (?:offering|seeking): /i, ''); x = x.split(/ to (?=[a-z])| because |, |\.$/)[0].replace(/\.$/, '').trim(); return x ? x.charAt(0).toUpperCase() + x.slice(1) : 'Opportunity'; }
   function fromDash() { try { return /\/dashboard\//.test(document.referrer) || sessionStorage.getItem('ao-from-dash') === '1'; } catch (e) { return false; } }
   try { if (/\/dashboard\//.test(document.referrer) || new URLSearchParams(location.search).get('from') === 'dashboard') sessionStorage.setItem('ao-from-dash', '1'); } catch (e) {}
-  function crumb(mid, now) { return '<div class="cw-breadcrumb">' + (fromDash() ? '<a href="https://2appear.network/dashboard/">Dashboard</a> / ' : '') + (mid || now !== 'Opportunities' ? '<a href="/mockups/opportunities-27j/">Opportunities</a> / ' : '') + (mid ? esc(mid) + ' / ' : '') + '<span class="now">' + esc(now) + '</span></div>'; }
+  function crumb(mid, now) { var root = now === 'Opportunities' || now === 'My opportunities'; if (mid === 'My opportunities') mid = ''; return '<div class="cw-breadcrumb">' + (fromDash() ? '<a href="https://2appear.network/dashboard/">Dashboard</a> / ' : '') + (root ? '<span class="now">My opportunities</span>' : '<a href="/mockups/opportunities-27j/">My opportunities</a> / ' + (mid ? esc(mid) + ' / ' : '') + '<span class="now">' + esc(now) + '</span>') + '</div>'; }
   var IC = {
     need: '<path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/>',
     offer: '<path d="M4 15v4h16v-4"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/>',
