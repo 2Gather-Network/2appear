@@ -1392,9 +1392,10 @@
     mMix(rest.filter(function (p) { return p.t === 'k'; })).concat(mMix(rest.filter(function (p) { return p.t === 'a'; }))).forEach(function (p) { if (out.length < 3) { out.push(p); } });
     return out;
   }
-  function mSave(list) { try { localStorage.setItem(mKey, JSON.stringify({ at: Date.now(), list: list })); } catch (e) {} }
+  function mSave(list) { if (me.viewing) { return; } try { localStorage.setItem(mKey, JSON.stringify({ at: Date.now(), list: list })); } catch (e) {} }
   function mCached() {
-    try { var o = JSON.parse(localStorage.getItem(mKey) || 'null'); if (o && Array.isArray(o.list) && Date.now() - (o.at || 0) < 7 * 86400000) { return o.list.slice(0, 3); } } catch (e) {}
+    if (me.viewing) { return []; }
+    try { var o = JSON.parse(localStorage.getItem(mKey) || 'null'); if (o && Array.isArray(o.list) && Date.now() - (o.at || 0) < 86400000) { return o.list.slice(0, 3); } } catch (e) {}
     return [];
   }
   function mShuffle() { var pool = mPool(); if (!pool.length) { return; } mShown = mMix(pool).slice(0, 3); mSave(mShown); drawMatch(); }
