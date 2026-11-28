@@ -600,8 +600,8 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     else if (a === 'fall') S.fs[k] = [];
     else if (a === 'lped') { S.locEdit = k; S.locQ = ''; draw(); var lq = document.getElementById('lpq'); if (lq) lq.focus(); return; }
     else if (a === 'lpcancel') { S.locEdit = ''; S.locQ = ''; }
-    else if (a === 'lpx') { if (k === 'state') S.fs.state = []; else if (k === 'country') { S.fs.country = []; S.fs.state = []; } S.locEdit = ''; }
-    else if (a === 'lppick') { if (k === 'region') { S.fs.region = v === 'North America' ? [] : [v]; S.fs.country = []; S.fs.state = []; } else if (k === 'country') { S.fs.country = [v]; S.fs.state = []; } else S.fs.state = [v]; S.locEdit = ''; S.locQ = ''; }
+    else if (a === 'lpx') { if (k === 'state') S.fs.state = []; else if (k === 'country') { S.fs.country = []; S.fs.state = []; } S.locEdit = ''; try { localStorage.setItem('ao-state-cleared', '1'); } catch (e) {} }
+    else if (a === 'lppick') { if (k === 'region') { S.fs.region = v === 'North America' ? [] : [v]; S.fs.country = []; S.fs.state = []; } else if (k === 'country') { S.fs.country = [v]; S.fs.state = []; } else { S.fs.state = [v]; try { localStorage.removeItem('ao-state-cleared'); } catch (e) {} } S.locEdit = ''; S.locQ = ''; }
     else if (a === 'fc') { var ar = S.fs[k], i = ar.indexOf(v); if (i > -1) ar.splice(i, 1); else ar.push(v); }
     else if (a === 'reset') { for (var f in S.fs) S.fs[f] = []; S.myOnly = false; S.dir = 'All'; }
     else if (a === 'openpost') { openPost(t.getAttribute('data-id')); return; }
@@ -612,7 +612,24 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     draw();
   });
   var PM = null;
+  function fillHomeState() {
+    try {
+      if (!ME || S.fs.state.length || S.fs.country.length) return;
+      if (localStorage.getItem('ao-state-cleared') === '1') return;
+      var m = CW.me() || {}, t = localStorage.getItem('cw-token') || '';
+      if (m.viewing || !t) return;
+      fetch(GS_URL + '?action=getMyHomeState&appearId=' + encodeURIComponent(ME) + '&meToken=' + encodeURIComponent(t) + '&realMe=' + encodeURIComponent(m.realId && m.realId !== ME ? m.realId : ''), { cache: 'no-store', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var st = d && d.status === 'ok' ? String(d.state || '') : '';
+          if (!st || STATES.indexOf(st) < 0 || S.fs.state.length || S.fs.country.length) return;
+          try { if (localStorage.getItem('ao-state-cleared') === '1' || (CW.me() || {}).viewing) return; } catch (e) { return; }
+          S.fs.region = []; S.fs.country = ['United States']; S.fs.state = [st]; draw();
+        }).catch(function () {});
+    } catch (e) {}
+  }
   loadCats();
+  fillHomeState();
   window.addEventListener('hashchange', function () { var hq = ME && window.CWAdd && CWAdd.fromHash && CWAdd.fromHash(); if (hq) startFlow(hq.dir); });
   if (ME && S.group) { S.screen = 'group'; draw(); loadGroup(); }
   else if (ME && new URLSearchParams(location.search).get('mine')) { S.screen = 'mine'; draw(); loadMine(); load(); }
