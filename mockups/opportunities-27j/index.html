@@ -217,7 +217,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
 <script src="/nav/waiting-words.js?v=16"></script>
 <script src="/nav/topbar.js?v=7.15"></script>
 <script src="/nav/person-menu.js?v=2"></script>
-<script src="/nav/add-flow.js?v=4"></script>
+<script src="/nav/add-flow.js?v=5"></script>
 <script>
 (function () {
   var GS_URL = 'https://cw-api-gate.jessieupp.workers.dev';
@@ -225,6 +225,11 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
   try { var m = CW.me(); ME = m && m.id ? String(m.id).trim() : ''; } catch (e) {}
   function token() { try { return localStorage.getItem('cw-token') || ''; } catch (e) { return ''; } }
   function ask(action, params) { return send(action, params); }
+  function readGet(action, params) {
+    var u = GS_URL + '?action=' + action + '&appearId=' + encodeURIComponent(ME) + '&meToken=' + encodeURIComponent(token());
+    Object.keys(params || {}).forEach(function (k) { u += '&' + k + '=' + encodeURIComponent(params[k] == null ? '' : params[k]); });
+    return fetch(u + '&t=' + Date.now(), { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); });
+  }
   function send(action, params) {
     var body = { action: action, appearId: ME, meToken: token() };
     Object.keys(params || {}).forEach(function (k) { body[k] = params[k] == null ? '' : String(params[k]); });
@@ -544,7 +549,7 @@ label.cw-lp{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box
     var st = document.getElementById('stage');
     if (!ME) { st.innerHTML = signedOut(); return; }
     var top = '<div class="cw-tabs"><button type="button" data-act="list" class="' + (S.screen === 'list' ? 'on' : '') + '">Opportunities</button><button type="button" data-act="mine" class="' + (S.screen === 'mine' || S.screen === 'manage' ? 'on' : '') + '">My opportunities</button><button type="button" data-act="share" class="' + (S.screen === 'share' ? 'on' : '') + '">Share an opportunity</button></div>';
-    if (S.screen === 'share') { if (!document.getElementById('addroot')) { st.innerHTML = crumb('', 'Share an opportunity') + '<div class="cw-card" id="addroot"></div><div style="margin-top:16px" id="addbackw"><a class="backb" id="addback">Back</a></div>'; S.addm = CWAdd.start(document.getElementById('addroot'), { dir: S.addDir, someone: !!S.addSome, gs: GS_URL, send: send, group: S.group, onExit: function () { setPath('/opportunities/'); S.screen = 'list'; if (S.list === null) load(); else draw(); }, onSaved: function () { S.list = null; }, onMine: function () { setPath('/opportunities/'); S.screen = 'mine'; S.note = ''; loadMine(); }, onList: function () { setPath('/opportunities/'); S.screen = 'list'; S.note = ''; if (S.list === null) load(); else draw(); }, onChange: function (sc) { var w = document.getElementById('addbackw'); if (w) w.style.display = sc === 'done' ? 'none' : ''; } }); document.getElementById('addback').addEventListener('click', function () { if (S.addm) S.addm.back(); }); } return; }
+    if (S.screen === 'share') { if (!document.getElementById('addroot')) { st.innerHTML = crumb('', 'Share an opportunity') + '<div class="cw-card" id="addroot"></div><div style="margin-top:16px" id="addbackw"><a class="backb" id="addback">Back</a></div>'; S.addm = CWAdd.start(document.getElementById('addroot'), { dir: S.addDir, someone: !!S.addSome, gs: GS_URL, send: send, read: readGet, group: S.group, onExit: function () { setPath('/opportunities/'); S.screen = 'list'; if (S.list === null) load(); else draw(); }, onSaved: function () { S.list = null; }, onMine: function () { setPath('/opportunities/'); S.screen = 'mine'; S.note = ''; loadMine(); }, onList: function () { setPath('/opportunities/'); S.screen = 'list'; S.note = ''; if (S.list === null) load(); else draw(); }, onChange: function (sc) { var w = document.getElementById('addbackw'); if (w) w.style.display = sc === 'done' ? 'none' : ''; } }); document.getElementById('addback').addEventListener('click', function () { if (S.addm) S.addm.back(); }); } return; }
     var body = ({ list: list, post: post, person: personView, add: addMenu, mine: mineList, manage: manage, group: groupList })[S.screen]();
     st.innerHTML = body;
   }
