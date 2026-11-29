@@ -1229,7 +1229,8 @@
     if (bx('b-news')) { filterUI('news', drawNews); } matchPaint = matchUI(); evPaint = filterUI('ev', drawEvents);
     var lede = document.getElementById('lede');
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx .body'), function (b0) { if (!b0.firstChild) { b0.appendChild(el('span', 'cw-loading', 'Looking up your information...')); } });
-    var jobs = [loadNews(), loadEvents(), loadOpps(), loadGroups3(), loadPeople(), loadMessages3(), loadInvites3(), loadMatch()];
+    var jobs = [loadNews(), loadEvents(), loadGroups3(), loadPeople(), loadMessages3(), loadInvites3(), loadMatch()];
+    loadOpps();
     var left = jobs.length;
     jobs.forEach(function (j) { Promise.resolve(j).then(done, done); });
     function done() { left--; if (!left) { lede.textContent = 'Here is what is waiting for you.'; lede.classList.remove('wait'); allDone = true; pend.forEach(function (f) { f(); }); pend = []; } }
