@@ -77,7 +77,7 @@
   .cwpre .cw-loading{margin-top:0;}
   .bx .cw-loading{padding-left:0;padding-right:0;}
   #b-msg .nm{text-decoration:none;}
-  #b-msg .ul.plain{color:var(--brand);}
+  #b-msg .ul.plain,#b-opp .ul.plain{color:var(--brand);}
   .gms{margin:6px 0 0 0;}
   .rlist .ni.gi{align-items:flex-start;}
   .rlist .ni.gi .im{width:66px;height:66px;}
@@ -329,6 +329,7 @@
             </div>
           </div>
           <aside class="rail">
+            <section class="bx" id="b-opp"><h2>Opportunities for me <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/opportunities/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="view vb" type="button" aria-haspopup="true" aria-expanded="false">View</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/network/contacts/">See my people</a><a class="fi" role="menuitem" href="/network/contacts/#add">Add someone</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
@@ -1228,7 +1229,7 @@
     if (bx('b-news')) { filterUI('news', drawNews); } matchPaint = matchUI(); evPaint = filterUI('ev', drawEvents);
     var lede = document.getElementById('lede');
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx .body'), function (b0) { if (!b0.firstChild) { b0.appendChild(el('span', 'cw-loading', 'Looking up your information...')); } });
-    var jobs = [loadNews(), loadEvents(), loadGroups3(), loadPeople(), loadMessages3(), loadInvites3(), loadMatch()];
+    var jobs = [loadNews(), loadEvents(), loadOpps(), loadGroups3(), loadPeople(), loadMessages3(), loadInvites3(), loadMatch()];
     var left = jobs.length;
     jobs.forEach(function (j) { Promise.resolve(j).then(done, done); });
     function done() { left--; if (!left) { lede.textContent = 'Here is what is waiting for you.'; lede.classList.remove('wait'); allDone = true; pend.forEach(function (f) { f(); }); pend = []; } }
@@ -1561,6 +1562,23 @@
       if (list.length > 4) { row.appendChild(el('div', 'tx sub', 'and ' + (list.length - 4) + ' more')); }
       b.appendChild(row);
     });
+  }
+  function loadOpps() {
+    return gate('getOpportunities', { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (d) {
+      if (!d || d.ok !== true || !Array.isArray(d.posts)) { throw new Error('bad'); }
+      var ps = d.posts.slice(-3).reverse();
+      bcount('b-opp', d.posts.length);
+      var b = bbody('b-opp');
+      if (!ps.length) { b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
+      ps.forEach(function (x) {
+        var w = el('div', 'ln'), t = el('div', 'tx');
+        var a = el('a', 'ul plain', String(x.title || x.category || 'An opportunity')); a.href = '/opportunities/'; t.appendChild(a);
+        var who = x.poster && x.poster.name ? String(x.poster.name) : '';
+        var sub = [x.dir === 'offer' ? 'Offering' : (x.dir === 'need' ? 'Seeking' : ''), who].filter(String).join(' \u00b7 ');
+        if (sub) { t.appendChild(el('p', 'sub', sub)); }
+        w.appendChild(t); b.appendChild(w);
+      });
+    }).catch(function () { bfail('b-opp'); });
   }
   function loadMessages3() {
     if (me.viewing) { var b0 = bbody('b-msg'); b0.appendChild(el('p', 'none', 'Messages stay private while viewing as someone.')); return Promise.resolve(); }
