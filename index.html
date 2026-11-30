@@ -1701,8 +1701,9 @@
     try { hid = JSON.parse(localStorage.getItem('cw-inv-hidden-v2') || '{}') || {}; } catch (e) {}
     return gate('getMyInvites').then(function (d) { if (!d || !d.ok) { throw new Error('bad'); } return d; }).catch(function () { delete getOnce.c.getMyInvites; return gate('getMyInvites'); }).then(function (d) {
       if (!d || !d.ok || !Array.isArray(d.invites)) { throw new Error('not loaded'); }
-      var list = d.invites.filter(function (iv) { return String(iv.state || 'new') === 'new' && !hid[iv.groupId]; });
-      var past = d.invites.filter(function (iv) { return String(iv.state || 'new') !== 'new'; });
+      var isTest = function (iv) { return /^\s*qa\b|\btest\b/i.test(String(iv.name || '')); };
+      var list = d.invites.filter(function (iv) { return String(iv.state || 'new') === 'new' && !hid[iv.groupId] && !isTest(iv); });
+      var past = d.invites.filter(function (iv) { return String(iv.state || 'new') !== 'new' && !isTest(iv); });
       bcount('b-inv', list.length);
       return Promise.all([gate('getMyGroups').catch(function () { return null; }), hostedUpcoming().catch(function () { return []; })]).then(function (r) {
         var b = bbody('b-inv');
@@ -1712,8 +1713,8 @@
         list.slice(0, 3).forEach(function (iv) {
           var who = String(iv.invitedByName || '').trim();
           var p = { name: who, code: String(iv.invitedByCode || '') };
-          var words = (who ? who + ' invited you to ' : 'You are invited to ') + (iv.name || 'a group');
-          b.appendChild(line({ people: who ? [p] : [], text: [{ a: words, href: '/mygroups/?tab=invites' }] }));
+          var gl = { a: String(iv.name || 'a group'), href: groupHref(iv) };
+          b.appendChild(line({ people: who ? [p] : [], text: who ? [{ p: 0 }, ' invited you to ', gl] : ['You are invited to ', gl] }));
         });
         if (!list.length) { extendInvite(bx('b-inv'), past, toInvite, hosted); }
       });
