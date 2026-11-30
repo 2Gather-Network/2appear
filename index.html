@@ -234,7 +234,7 @@
   .fc.sel{box-shadow:0 0 0 2px #1F699E;}
   .fc:focus-visible,.nm:focus-visible,.ring:focus-visible,.ul:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
   .tx{flex:1;min-width:0;}
-  .nm{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer;}
+  .nm{background:none;border:0;padding:0;font:inherit;font-weight:400;color:var(--brand);text-decoration:none;cursor:pointer;}
   .nm.sel{color:var(--brand);}
   .ul{color:var(--ink);font-weight:700;text-decoration:none;}
   .sub{font-size:13px;color:var(--soft);}
@@ -943,6 +943,7 @@
       var v = String(p.vanity || '').trim();
       var prof = v ? '/hi/' + encodeURIComponent(v) : '/hi/?v=' + encodeURIComponent(code);
       m.appendChild(menuItem('msg', 'Send message', '/messages/?to=' + encodeURIComponent('c:' + code)));
+      var vc = menuItem('user', 'View contact card', '/people/' + encodeURIComponent(code) + '/view'); vc.target = '_blank'; vc.rel = 'noopener noreferrer'; m.appendChild(vc);
       m.appendChild(menuItem('user', 'See profile', prof));
       var cal = String(p.calendar || '').trim();
       if (p.calendarAllowed === true && /^https:\/\//.test(cal)) { var bk = menuItem('cal', 'Book a time', cal); bk.target = '_blank'; bk.rel = 'noopener noreferrer'; m.appendChild(bk); }
