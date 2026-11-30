@@ -200,7 +200,8 @@
   .pgbar[hidden]{display:none;}
   .pgbar .cw-btn{border:1.5px solid #fff;}
   .lay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start;}
-  .two{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .two #b-grp{grid-column:1 / -1;}
   .rail{display:flex;flex-direction:column;gap:12px;}
   @media(max-width:820px){.lay{grid-template-columns:1fr;}.two{grid-template-columns:1fr;}}
   .bx{position:relative;background:#fff;border:1.5px solid var(--panel-line);border-radius:14px 16.5px 14px 14px;padding:14px 16px 16px;min-width:0;}
@@ -326,11 +327,11 @@
           <div class="main">
             <div class="two">
               <section class="bx" id="b-ev"><h2>Events for me <span class="cnt" hidden></span></h2><p class="showing" hidden></p><div class="fl"></div><div class="body"></div></section>
+                <section class="bx" id="b-opp"><h2>Opportunities for me <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/opportunities/">View</a></div><div class="body"></div></section>
               <section class="bx" id="b-grp"><h2>My groups <span class="cnt" hidden></span></h2><div class="fl"></div><div class="body"></div></section>
             </div>
           </div>
           <aside class="rail">
-            <section class="bx" id="b-opp"><h2>Opportunities for me <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/opportunities/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="view vb" type="button" aria-haspopup="true" aria-expanded="false">View</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/network/contacts/">See my people</a><a class="fi" role="menuitem" href="/network/contacts/#add">Add someone</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
