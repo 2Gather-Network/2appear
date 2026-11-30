@@ -1578,7 +1578,7 @@
       var b = bbody('b-opp');
       if (r.posts) {
         bcount('b-opp', r.posts.length);
-        r.posts.slice(-3).reverse().forEach(function (x) {
+        r.posts.slice(-5).reverse().forEach(function (x) {
           var w = el('div', 'ln'), t = el('div', 'tx');
           var a = el('a', 'ul plain', String(x.title || x.category || 'An opportunity')); a.href = '/opportunities/'; t.appendChild(a);
           var who = x.poster && x.poster.name ? String(x.poster.name) : '';
@@ -1591,7 +1591,7 @@
       var ks = (r.known || []).filter(function (x) { return x && String(x.name || '').trim() && Array.isArray(x.reasons) && x.reasons.length; });
       bcount('b-opp', ks.length);
       if (!ks.length) { bx('b-opp').classList.add('noview'); b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
-      ks.slice(-3).reverse().forEach(function (x) {
+      ks.slice(-5).reverse().forEach(function (x) {
         var p = { name: x.name, photo: x.photo, code: x.code || (x.person ? cwCodeFor(String(x.person)) : ''), vanity: x.vanity };
         var why = Array.isArray(x.reasons) && x.reasons.length ? String(x.reasons[0] && x.reasons[0].text ? x.reasons[0].text : x.reasons[0]) : '';
         b.appendChild(line({ people: [p], text: why ? [{ p: 0 }, ' \u00b7 ' + why] : [{ p: 0 }] }));
