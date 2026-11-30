@@ -375,10 +375,8 @@
   if (!me.known || !me.id) { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('cw-dash4-matched-last-') === 0) { localStorage.removeItem(k); } }); } catch (e) {} return; }
   document.getElementById('intro').hidden = true;
   document.getElementById('pre').hidden = false;
-  var preWords = document.querySelector('#pre .cw-loading'), preT1 = setTimeout(function () { if (preWords) { preWords.textContent = 'Still looking up your information...'; } }, 5000), preT2 = setTimeout(function () { if (preWords) { preWords.textContent = 'Thank you for waiting. Almost there...'; } }, 12000);
   if (pass()) { prefetch(); }
   readyCheck(function (ready) {
-    clearTimeout(preT1); clearTimeout(preT2);
     document.getElementById('pre').hidden = true;
     if (ready === false) { document.getElementById('intro').hidden = false; document.getElementById('build').hidden = false; }
     else if (ready === true) { dashboard(); }
