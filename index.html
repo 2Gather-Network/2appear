@@ -77,7 +77,7 @@
   .cwpre .cw-loading{margin-top:0;}
   .bx .cw-loading{padding-left:0;padding-right:0;}
   #b-opp .body > .cw-loading{display:flex;justify-content:center;}
-  .ldq{display:block;font-size:14px;color:var(--soft);margin:10px 0 0;animation:cw-breathe 1.6s ease-in-out infinite;}
+  .ldq{display:block;font-size:14px;color:var(--brand);margin:10px 0 0;animation:cw-breathe 1.6s ease-in-out infinite;}
   #b-opp .oppft{display:flex;justify-content:flex-end;margin-top:10px;}
   .mp.mpx{text-decoration:none;}
   .bx.noview .corner,.bx.noview .fl{display:none;}
@@ -1631,7 +1631,7 @@
       ts.slice(0, 3).forEach(function (x) {
         var p = { name: x.other.name, photo: x.other.photo, code: x.other.code || (x.other.id ? cwCodeFor(x.other.id) : ''), vanity: x.other.vanity };
         var last = x.last && x.last.body ? String(x.last.body) : 'New message';
-        var ml = line({ people: [p], text: [{ p: 0 }, ' ', { a: last, plain: true, href: p.code ? '/messages/?to=' + encodeURIComponent('c:' + p.code) : '/messages/' }] });
+        var ml = line({ people: [p], text: [String(p.name || '').trim() || 'Someone', ' ', { a: last, plain: true, href: p.code ? '/messages/?to=' + encodeURIComponent('c:' + p.code) : '/messages/' }] });
         var dt = el('button', 'dots'); dt.type = 'button'; dt.setAttribute('aria-haspopup', 'true'); dt.setAttribute('aria-expanded', 'false'); dt.setAttribute('aria-label', 'More about ' + (String(p.name || '').trim() || 'this person'));
         dt.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
         dt.addEventListener('click', function (e) { e.stopPropagation(); openMenu(dt, p, ml); });
