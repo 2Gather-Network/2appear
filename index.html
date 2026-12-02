@@ -1444,6 +1444,12 @@
             mem.forEach(function (p, i) { t.push({ p: i }); if (i < mem.length - 1) { t.push(mem.length > 2 ? (i === mem.length - 2 ? ', and ' : ', ') : ' and '); } });
             blk.appendChild(plain({ people: mem, text: t }));
           } else if (n > 1) { blk.appendChild(el('p', 'sub gms', n + ' members are here')); }
+          var nw = (gm.newest || []).filter(function (p) { return p && String(p.name || '').trim(); }).slice(0, 3);
+          if (nw.length) {
+            var nt = ['Newest to join: '];
+            nw.forEach(function (p, i) { nt.push({ p: i }); if (i < nw.length - 1) { nt.push(nw.length > 2 ? (i === nw.length - 2 ? ', and ' : ', ') : ' and '); } });
+            blk.appendChild(plain({ people: nw, text: nt }));
+          }
           var sh = gm.sharer;
           if (sh && String(sh.name || '').trim() && (sh.words || []).length) {
             var shl = plain({ people: [sh], text: ['You and ', { p: 0 }, ' share interests in ' + joinW(sh.words.map(String))] });
