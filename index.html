@@ -77,6 +77,11 @@
   .cwpre .cw-loading{margin-top:0;}
   .bx .cw-loading{padding-left:0;padding-right:0;}
   #b-opp .body > .cw-loading{display:flex;justify-content:center;}
+  .rlist .ni.gi{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:10px;align-items:center;}
+  .rlist .ni.gi > .tx{display:contents;}
+  .rlist .ni.gi > .im{grid-column:1;grid-row:1;}
+  .rlist .ni.gi > .tx > *{grid-column:1 / -1;min-width:0;}
+  .rlist .ni.gi > .tx > a.ul{grid-column:2;grid-row:1;}
   .ldq{display:block;font-size:14px;color:var(--brand);margin:10px 0 0;animation:cw-breathe 1.6s ease-in-out infinite;}
   #b-opp .oppft{display:flex;justify-content:flex-end;margin-top:10px;}
   .mp.mpx{text-decoration:none;}
@@ -1209,7 +1214,7 @@
     if (!list || !list.length) { if (d) { nothing(b); } return; }
     list.forEach(function (p, i) {
       if (i) { b.appendChild(el('hr', 'sep')); }
-      if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: p.person }], text: [{ p: 0 }, ' \u00b7 ' + p.text] })); }
+      if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '').indexOf('.') < 0 && String(p.person || '').length === 6 ? p.person : cwCodeFor(String(p.person || '')) }], text: [{ p: 0 }, ' \u00b7 ' + p.text] })); }
       else { b.appendChild(line({ people: [], text: ['Someone on 2Appear \u00b7 ' + p.text] })); }
     });
   }
@@ -1584,10 +1589,10 @@
       var all = r.posts ? r.posts : (r.known || []).filter(function (x) { return x && String(x.name || '').trim() && Array.isArray(x.reasons) && x.reasons.length; });
       bcount('b-opp', all.length);
       if (!all.length) { bx('b-opp').classList.add('noview'); b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
-      function wordLinks(words) {
-        var ps = el('div', 'pills');
-        words.slice(0, 3).forEach(function (w) { var a = el('a', 'mp mpx', w); a.href = '/opportunities/?word=' + encodeURIComponent(w); ps.appendChild(a); });
-        return ps;
+      function topicParts(w) {
+        var m = /^(.*\b(?:about|in)\s)(.+?)(\.?)$/.exec(w), t = m ? m[2] : w;
+        var link = { a: t, plain: true, href: '/opportunities/?word=' + encodeURIComponent(t) };
+        return m ? [m[1], link, m[3]] : [link];
       }
       function draw(items) {
         b.querySelectorAll('.ln, .oppft').forEach(function (n) { n.remove(); });
@@ -1599,16 +1604,13 @@
             var sub = [x.dir === 'offer' ? 'Offering' : (x.dir === 'need' ? 'Seeking' : ''), who].filter(String).join(' · ');
             if (sub) { t.appendChild(el('p', 'sub', sub)); }
             var cw = (x.common || x.inCommon || []).map(String).filter(String);
-            if (cw.length) { t.appendChild(wordLinks(cw)); }
+            if (cw.length) { var cl = el('p', 'sub'); cw.slice(0, 3).forEach(function (c, n) { if (n) { cl.appendChild(document.createTextNode(', ')); } var ca = el('a', 'ul plain', c); ca.href = '/opportunities/?word=' + encodeURIComponent(c); ca.style.display = 'inline'; cl.appendChild(ca); }); t.appendChild(cl); }
             w.appendChild(t); b.appendChild(w);
             return;
           }
           var p = { name: x.name, photo: x.photo, code: x.code || (x.person ? cwCodeFor(String(x.person)) : ''), vanity: x.vanity };
           var r0 = x.reasons[0], why = r0 && r0.text ? String(r0.text) : String(r0 || '');
-          var ln = line({ people: [p], text: [{ p: 0 }] });
-          var tx = ln.querySelector('.tx');
-          if (tx && why) { tx.appendChild(wordLinks([why])); }
-          b.appendChild(ln);
+          b.appendChild(line({ people: [p], text: why ? [{ p: 0 }, ' \u00b7 '].concat(topicParts(why)) : [{ p: 0 }] }));
         });
         if (all.length > 5) {
           var ft = el('div', 'oppft'), sh = el('button', 'cw-btn ghost sm', 'Shuffle'); sh.type = 'button';
