@@ -1477,7 +1477,7 @@
           var gw = groupWhys(g), gwl = {};
           gw.forEach(function (w) { gwl[String(w).toLowerCase()] = 1; });
           if (gm) { (gm.myWords || []).forEach(function (w) { if (w && !gwl[String(w).toLowerCase()]) { gwl[String(w).toLowerCase()] = 1; gw.push(String(w)); } }); }
-          var gi = groupItem(g, gw, ''), gtx = gi.querySelector('.tx'); blk.appendChild(gi);
+          var gi = groupItem(g, gw, isHostG(g) ? 'You host' : 'You\u2019re a member'), gtx = gi.querySelector('.tx'); blk.appendChild(gi);
           if (gm) { gmExtra(gtx, gm, g, blk); }
           else if (gmAsked && gmAsked[String(g.groupId || '')] && !gmDone[String(g.groupId || '')]) { gtx.appendChild(el('span', 'ldq', 'Looking up your information...')); }
           if (!ls.length && lastBy[sl]) { ls = [lastBy[sl]]; }
