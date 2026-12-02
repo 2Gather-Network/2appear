@@ -1214,7 +1214,7 @@
     if (!list || !list.length) { if (d) { nothing(b); } return; }
     list.forEach(function (p, i) {
       if (i) { b.appendChild(el('hr', 'sep')); }
-      if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '').indexOf('.') < 0 && String(p.person || '').length === 6 ? p.person : cwCodeFor(String(p.person || '')) }], text: [{ p: 0 }, ' \u00b7 ' + p.text] })); }
+      if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '') }], text: [{ p: 0 }, ' \u00b7 ' + p.text] })); }
       else { b.appendChild(line({ people: [], text: ['Someone on 2Appear \u00b7 ' + p.text] })); }
     });
   }
