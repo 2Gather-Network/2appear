@@ -144,7 +144,7 @@ window._safeNavGo = window._safeNavGo || function (el) {
 
 
   var email = '';
-  var nextNew = asked ? next : '/intro/start';
+  var nextNew = asked ? next : '/welcome/';
   try { cwGoogleMount({ slot: document.getElementById('cw-g-slot'), card: document.querySelector('.card'), mode: 'signin', next: next, nextNew: nextNew }); } catch (e) {}
 
   function tell(which, msg, good) {
