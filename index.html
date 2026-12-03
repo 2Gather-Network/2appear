@@ -89,6 +89,7 @@
   #b-msg .ul.plain,#b-appr .ul.plain{color:var(--brand);}
   #b-appr .ln{margin-top:0;}
   .gms{margin:6px 0 0 0;}
+  .rlist .ni.gi .gnl > .gms{margin:0;}
   .rlist .ni.gi{align-items:flex-start;}
   .rlist .ni.gi .im{width:66px;height:66px;}
   .rlist .ni.gi .tx .gms{font-size:14px;}
@@ -345,8 +346,8 @@
           <aside class="rail">
             <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="view vb" type="button" aria-haspopup="true" aria-expanded="false">View</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/network/contacts/">See my people</a><a class="fi" role="menuitem" href="/network/contacts/#add">Add someone</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
-            <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"><a class="view" href="/me/?mine=1">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
+            <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"><a class="view" href="/me/?mine=1">View</a></div><div class="body"></div></section>
           </aside>
         </div>
       </div>
@@ -1446,12 +1447,12 @@
         }
         function joinW(a) { return a.length > 2 ? a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1] : a.join(' and '); }
         function gmExtra(blk, gm, g, card) {
-          var mem = (gm.members || []).filter(function (p) { return p && String(p.name || '').trim(); }), n = Number(gm.memberCount) || 0;
+          var head = blk.querySelector('.gnl') || blk, mem = (gm.members || []).filter(function (p) { return p && String(p.name || '').trim(); }), n = Number(gm.memberCount) || 0;
           if (mem.length && n >= mem.length) {
             var t = [n + ' members are here including '];
             mem.forEach(function (p, i) { t.push({ p: i }); if (i < mem.length - 1) { t.push(mem.length > 2 ? (i === mem.length - 2 ? ', and ' : ', ') : ' and '); } });
-            blk.appendChild(plain({ people: mem, text: t }));
-          } else if (n > 1) { blk.appendChild(el('p', 'sub gms', n + ' members are here')); }
+            head.appendChild(plain({ people: mem, text: t }));
+          } else if (n > 1) { head.appendChild(el('p', 'sub gms', n + ' members are here')); }
           var nw = (gm.newest || []).filter(function (p) { return p && String(p.name || '').trim(); }).slice(0, 3);
           if (nw.length) {
             var nt = ['Newest to join: '];
