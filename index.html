@@ -76,23 +76,22 @@
   .cwpre[hidden]{display:none;}
   .cwpre .cw-loading{margin-top:0;}
   .bx .cw-loading{padding-left:0;padding-right:0;}
-  #b-opp .body > .cw-loading{display:flex;justify-content:center;}
   .rlist .ni.gi{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:10px;align-items:center;}
   .rlist .ni.gi > .tx{display:contents;}
   .rlist .ni.gi > .im{grid-column:1;grid-row:1;}
   .rlist .ni.gi > .tx > *{grid-column:1 / -1;min-width:0;}
-  .rlist .ni.gi > .tx > a.ul{grid-column:2;grid-row:1;}
+  .rlist .ni.gi > .tx > .gnl{grid-column:2;grid-row:1;font-size:14px;line-height:1.5;color:var(--soft);overflow-wrap:anywhere;}
+  .rlist .ni.gi .tx .gnl a.ul{display:inline;white-space:normal;overflow:visible;}
   .ldq{display:block;font-size:14px;color:var(--brand);margin:10px 0 0;animation:cw-breathe 1.6s ease-in-out infinite;}
-  #b-opp .oppft{display:flex;justify-content:flex-end;margin-top:10px;}
   .mp.mpx{text-decoration:none;}
   .bx.noview .corner,.bx.noview .fl{display:none;}
   #b-msg .nm{text-decoration:none;}
-  #b-msg .ul.plain,#b-opp .ul.plain{color:var(--brand);}
+  #b-msg .ul.plain{color:var(--brand);}
   .gms{margin:6px 0 0 0;}
   .rlist .ni.gi{align-items:flex-start;}
   .rlist .ni.gi .im{width:66px;height:66px;}
   .rlist .ni.gi .tx .gms{font-size:14px;}
-  .rlist .rb > .gms.gbox a.ul{font-weight:400;}
+  .rlist .rb > .gms.gbox a.ul{font-weight:400;color:var(--brand);}
   .rlist .rb > .gms.gbox{display:block;margin:8px 0 0;padding:8px 10px;background:#fff;border:1.5px solid #DDE4EE;border-radius:10px;font-size:14px;}
   .rlist .ni .tx .gms a.ul{display:inline;white-space:nowrap;overflow:visible;text-overflow:clip;}
   @media(max-width:599px){.rlist .ni.gi{flex-wrap:nowrap;}.rlist .ni.gi .tx{flex:1 1 0;min-width:0;}.rlist .ni.gi .pills{display:none;}}
@@ -191,7 +190,10 @@
   .faces .bk.nm{display:inline-flex;align-items:center;justify-content:center;position:relative;}
   .pm{margin-top:10px;background:#fff;border:1.5px solid #DDE4EE;border-radius:14px;padding:6px;max-width:240px;}
   .pm[hidden]{display:none;}
-  .pmn{font-size:13px;font-weight:700;color:var(--soft);padding:6px 12px 4px;}
+  .pmh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 4px 8px;}
+  .pmw{display:flex;align-items:center;gap:8px;min-width:0;}
+  .pmw .fc{margin-left:0;cursor:default;}
+  .pmn{font-size:13px;font-weight:700;color:var(--soft);min-width:0;overflow-wrap:anywhere;}
   .pmi{display:block;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;}
   .pmi:hover,.pmi:focus-visible{background:#EEF1F5;outline:none;}
   .ask{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
@@ -261,7 +263,7 @@
   .bx .sr:focus{border-color:#7FB0D6;}
   .ln[hidden]{display:none;}
   .bx .pm{max-width:none;}
-  .pmi.ic{display:flex;align-items:center;gap:10px;}
+  .pmi.ic{display:flex;align-items:center;justify-content:flex-end;gap:10px;}
   .pmi.ic svg{width:18px;height:18px;flex:none;color:var(--brand);}
   .fi.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;}
   .fi.tg .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#DDE4EE;flex:none;}
@@ -335,7 +337,7 @@
           <div class="main">
             <div class="two">
               <section class="bx" id="b-ev"><h2>Events for me <span class="cnt" hidden></span></h2><p class="showing" hidden></p><div class="fl"></div><div class="body"></div></section>
-                <section class="bx" id="b-opp"><h2>Possibilities <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/opportunities/">View</a></div><div class="body"></div></section>
+              <section class="bx pl" id="b-match"><h2>Possibilities <span class="cnt" hidden></span></h2><p class="showing" hidden></p><div class="fl"></div><div class="body"></div></section>
               <section class="bx" id="b-grp"><h2>My groups <span class="cnt" hidden></span></h2><div class="fl"></div><div class="body"></div></section>
             </div>
           </div>
@@ -343,7 +345,6 @@
             <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="view vb" type="button" aria-haspopup="true" aria-expanded="false">View</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/network/contacts/">See my people</a><a class="fi" role="menuitem" href="/network/contacts/#add">Add someone</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
-            <section class="bx" id="b-match"><h2>People I matched <span class="cnt" hidden></span></h2><p class="showing" hidden></p><div class="fl"></div><div class="body"></div></section>
           </aside>
         </div>
       </div>
@@ -947,7 +948,12 @@
     closeMenu();
     var code = codeOf(p), nm = String(p.name || '').trim() || 'Someone';
     var m = el('div', 'pm');
-    m.appendChild(el('div', 'pmn', nm));
+    var top = el('div', 'pmh'), who = el('div', 'pmw'), av = el('span', 'fc'), ph = String(p.photo || '').trim();
+    if (ph) { var im = el('img'); im.alt = ''; im.src = ph; av.appendChild(im); } else { av.textContent = initial(nm); }
+    who.appendChild(av); who.appendChild(el('span', 'pmn', nm)); top.appendChild(who);
+    var shut = el('button', 'cw-btn ghost sm', 'Close'); shut.type = 'button';
+    shut.addEventListener('click', function () { closeMenu(); btn.focus(); });
+    top.appendChild(shut); m.appendChild(top);
     if (code) {
       var v = String(p.vanity || '').trim();
       var prof = v ? '/hi/' + encodeURIComponent(v) : '/hi/?v=' + encodeURIComponent(code);
@@ -1154,6 +1160,7 @@
     var btn = el('button', 'view vb', 'Shuffle'); btn.type = 'button';
     btn.addEventListener('click', function (e) { e.stopPropagation(); mShuffle(); });
     root.appendChild(btn);
+    var v = el('a', 'view', 'View'); v.href = '/opportunities/'; root.appendChild(v);
     return function () {};
   }
   var matchPaint = function () {};
@@ -1211,7 +1218,7 @@
   function drawMatch() {
     var b = bbody('b-match'), d = store.match, list = mShown;
     if (!list) { if (!d) { list = mCached(); } else { list = mShown = mPick(mPool(), mCached()); mSave(list); } }
-    if (!list || !list.length) { if (d) { nothing(b); } return; }
+    if (!list || !list.length) { if (d) { nothing(b); } else { b.appendChild(el('span', 'ldq', 'Looking up your information...')); } return; }
     list.forEach(function (p, i) {
       if (i) { b.appendChild(el('hr', 'sep')); }
       if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '') }], text: [{ p: 0 }, ' \u00b7 ' + p.text] })); }
@@ -1244,7 +1251,6 @@
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx'), function (b1) { b1.classList.add('noview'); });
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx .body'), function (b0) { if (!b0.firstChild) { b0.appendChild(el('span', 'cw-loading', 'Looking up your information...')); } });
     var jobs = [loadNews(), loadEvents(), loadGroups3(), loadPeople(), loadMessages3(), loadInvites3(), loadMatch()];
-    loadOpps();
     var left = jobs.length;
     jobs.forEach(function (j) { Promise.resolve(j).then(done, done); });
     function done() { left--; if (!left) { lede.textContent = 'Here is what is waiting for you.'; lede.classList.remove('wait'); allDone = true; pend.forEach(function (f) { f(); }); pend = []; } }
@@ -1483,7 +1489,8 @@
           var gw = groupWhys(g), gwl = {};
           gw.forEach(function (w) { gwl[String(w).toLowerCase()] = 1; });
           if (gm) { (gm.myWords || []).forEach(function (w) { if (w && !gwl[String(w).toLowerCase()]) { gwl[String(w).toLowerCase()] = 1; gw.push(String(w)); } }); }
-          var gi = groupItem(g, gw, isHostG(g) ? 'You host' : 'You\u2019re a member'), gtx = gi.querySelector('.tx'); blk.appendChild(gi);
+          var gi = groupItem(g, gw), gtx = gi.querySelector('.tx'); blk.appendChild(gi);
+          var ga = gtx.querySelector('a.ul'), gn = el('div', 'gnl'); gtx.insertBefore(gn, ga); gn.appendChild(ga); gn.appendChild(document.createTextNode(isHostG(g) ? ' (Host)' : ' (Member)'));
           if (gm) { gmExtra(gtx, gm, g, blk); }
           else if (gmAsked && gmAsked[String(g.groupId || '')] && !gmDone[String(g.groupId || '')]) { gtx.appendChild(el('span', 'ldq', 'Looking up your information...')); }
           if (!ls.length && lastBy[sl]) { ls = [lastBy[sl]]; }
@@ -1584,49 +1591,6 @@
       if (list.length > 4) { row.appendChild(el('div', 'tx sub', 'and ' + (list.length - 4) + ' more')); }
       b.appendChild(row);
     });
-  }
-  function loadOpps() {
-    var posts = gate('getOpportunities', { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (d) { if (!d || d.ok !== true || !Array.isArray(d.posts)) { throw new Error('bad'); } return d.posts; });
-    var common = gate('myMatches57b').then(function (d) { return (d && d.status === 'ok' && Array.isArray(d.known)) ? d.known : []; }, function () { return []; });
-    return posts.then(function (ps) {
-      if (ps.length) { return { posts: ps }; }
-      return common.then(function (k) { return { known: k }; });
-    }).then(function (r) {
-      var b = bbody('b-opp');
-      var all = r.posts ? r.posts : (r.known || []).filter(function (x) { return x && String(x.name || '').trim() && Array.isArray(x.reasons) && x.reasons.length; });
-      bcount('b-opp', all.length);
-      if (!all.length) { bx('b-opp').classList.add('noview'); b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
-      function topicParts(w) {
-        var m = /^(.*\b(?:about|in)\s)(.+?)(\.?)$/.exec(w), t = m ? m[2] : w;
-        var link = { a: t, plain: true, href: '/opportunities/?word=' + encodeURIComponent(t) };
-        return m ? [m[1], link, m[3]] : [link];
-      }
-      function draw(items) {
-        b.querySelectorAll('.ln, .oppft').forEach(function (n) { n.remove(); });
-        items.forEach(function (x) {
-          if (r.posts) {
-            var w = el('div', 'ln'), t = el('div', 'tx');
-            var a = el('a', 'ul plain', String(x.title || x.category || 'An opportunity')); a.href = '/opportunities/'; t.appendChild(a);
-            var who = x.poster && x.poster.name ? String(x.poster.name) : '';
-            var sub = [x.dir === 'offer' ? 'Offering' : (x.dir === 'need' ? 'Seeking' : ''), who].filter(String).join(' · ');
-            if (sub) { t.appendChild(el('p', 'sub', sub)); }
-            var cw = (x.common || x.inCommon || []).map(String).filter(String);
-            if (cw.length) { var cl = el('p', 'sub'); cw.slice(0, 3).forEach(function (c, n) { if (n) { cl.appendChild(document.createTextNode(', ')); } var ca = el('a', 'ul plain', c); ca.href = '/opportunities/?word=' + encodeURIComponent(c); ca.style.display = 'inline'; cl.appendChild(ca); }); t.appendChild(cl); }
-            w.appendChild(t); b.appendChild(w);
-            return;
-          }
-          var p = { name: x.name, photo: x.photo, code: x.code || (x.person ? cwCodeFor(String(x.person)) : ''), vanity: x.vanity };
-          var r0 = x.reasons[0], why = r0 && r0.text ? String(r0.text) : String(r0 || '');
-          b.appendChild(line({ people: [p], text: why ? [{ p: 0 }, ' \u00b7 '].concat(topicParts(why)) : [{ p: 0 }] }));
-        });
-        if (all.length > 5) {
-          var ft = el('div', 'oppft'), sh = el('button', 'cw-btn ghost sm', 'Shuffle'); sh.type = 'button';
-          sh.addEventListener('click', function () { var c = all.slice(); for (var i = c.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), tmp = c[i]; c[i] = c[k]; c[k] = tmp; } draw(c.slice(0, 5)); });
-          ft.appendChild(sh); b.appendChild(ft);
-        }
-      }
-      draw(all.slice(-5).reverse());
-    }).catch(function () { bfail('b-opp'); });
   }
   function loadMessages3() {
     if (me.viewing) { var b0 = bbody('b-msg'); b0.appendChild(el('p', 'none', 'Messages stay private while viewing as someone.')); return Promise.resolve(); }
