@@ -1457,7 +1457,7 @@
           if (nw.length) {
             var nt = ['Newest to join: '];
             nw.forEach(function (p, i) { nt.push({ p: i }); if (i < nw.length - 1) { nt.push(nw.length > 2 ? (i === nw.length - 2 ? ', and ' : ', ') : ' and '); } });
-            blk.appendChild(plain({ people: nw, text: nt }));
+            head.appendChild(plain({ people: nw, text: nt }));
           }
           var sh = gm.sharer;
           if (sh && String(sh.name || '').trim() && (sh.words || []).length) {
