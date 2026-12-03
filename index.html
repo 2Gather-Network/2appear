@@ -89,6 +89,7 @@
   #b-msg .ul.plain,#b-appr .ul.plain,#b-match .ul.plain{color:var(--brand);}
   #b-appr .ln{margin-top:0;}
   .gms{margin:6px 0 0 0;}
+  .pmh > .cw-btn{flex:none;white-space:nowrap;}
   .rlist .ni.gi .gnl > .gms{margin:0;}
   .rlist .ni.gi{align-items:flex-start;}
   .rlist .ni.gi .im{width:66px;height:66px;}
@@ -1039,6 +1040,8 @@
       m.appendChild(menuItem('share', 'Make an intro', '/people/' + encodeURIComponent(code) + '/introduce'));
       m.appendChild(menuItem('plant', 'Show appreciation', '/people/' + encodeURIComponent(code) + '/appreciate'));
     }
+    var gl = after.closest('.gnl');
+    if (gl) { after = gl.closest('.ni.gi') || after; }
     after.insertAdjacentElement('afterend', m);
     pmenu = m; pmenuFor = btn; btn.classList.add('sel'); btn.setAttribute('aria-expanded', 'true');
   }
