@@ -86,7 +86,7 @@
   .mp.mpx{text-decoration:none;}
   .bx.noview .corner,.bx.noview .fl{display:none;}
   #b-msg .nm{text-decoration:none;}
-  #b-msg .ul.plain,#b-appr .ul.plain{color:var(--brand);}
+  #b-msg .ul.plain,#b-appr .ul.plain,#b-match .ul.plain{color:var(--brand);}
   #b-appr .ln{margin-top:0;}
   .gms{margin:6px 0 0 0;}
   .rlist .ni.gi .gnl > .gms{margin:0;}
@@ -1218,14 +1218,19 @@
   }
   function mShuffle() { var pool = mPool(); if (!pool.length) { return; } mShown = mMix(pool).slice(0, 3); mSave(mShown); drawMatch(); }
   function mOrder() { var pool = mPool(); if (!pool.length) { return; } mShown = ordMode === 'shuffle' ? mMix(pool).slice(0, 3) : pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).slice(0, 3); mSave(mShown); drawMatch(); }
+  function topicParts(w) {
+    var m = /^(Offers |Seeking |You both offer |You are both seeking |You both enjoy |You both care about )(.+?)(, which you (?:are seeking|offer))?$/.exec(w);
+    if (!m) { return [w]; }
+    return [m[1], { a: m[2], plain: true, href: '/opportunities/?word=' + encodeURIComponent(m[2]) }, m[3] || ''];
+  }
   function drawMatch() {
     var b = bbody('b-match'), d = store.match, list = mShown;
     if (!list) { if (!d) { list = mCached(); } else { list = mShown = mPick(mPool(), mCached()); mSave(list); } }
     if (!list || !list.length) { if (d) { nothing(b); } else { b.appendChild(el('span', 'ldq', 'Looking up your information...')); } return; }
     list.forEach(function (p, i) {
       if (i) { b.appendChild(el('hr', 'sep')); }
-      if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '') }], text: [{ p: 0 }, ' \u00b7 ' + p.text] })); }
-      else { b.appendChild(line({ people: [], text: ['Someone on 2Appear \u00b7 ' + p.text] })); }
+      if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '') }], text: [{ p: 0 }, ' \u00b7 '].concat(topicParts(p.text)) })); }
+      else { b.appendChild(line({ people: [], text: ['Someone on 2Appear \u00b7 '].concat(topicParts(p.text)) })); }
     });
   }
 
