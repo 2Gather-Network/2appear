@@ -86,7 +86,7 @@
   .mp.mpx{text-decoration:none;}
   .bx.noview .corner,.bx.noview .fl{display:none;}
   #b-msg .nm{text-decoration:none;}
-  #b-msg .ul.plain{color:var(--brand);}
+  #b-msg .ul.plain,#b-appr .ul.plain{color:var(--brand);}
   .gms{margin:6px 0 0 0;}
   .rlist .ni.gi{align-items:flex-start;}
   .rlist .ni.gi .im{width:66px;height:66px;}
@@ -1599,11 +1599,16 @@
       if (!d || d.status !== 'ok') { throw new Error('not loaded'); }
       var b = bbody('b-appr'), got = (d.received || []).slice(0, 2), gave = (d.given || []).slice(0, 2);
       if (!got.length && !gave.length) { b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
+      var drawn = 0;
       [['Received', got], ['Given', gave]].forEach(function (part) {
-        if (!part[1].length) { return; }
-        b.appendChild(el('p', 'sub vh', part[0]));
-        part[1].forEach(function (x) {
-          var w = el('div', 'ln'), t = el('div', 'tx', [String(x.name || 'Someone')].concat((x.showedUpAs || []).length ? [(x.showedUpAs || []).join(', ')] : []).join(' \u00b7 '));
+        part[1].forEach(function (x, i) {
+          if (drawn++) { b.appendChild(el('hr', 'sep')); }
+          if (!i) { b.appendChild(el('p', 'sub vh', part[0])); }
+          var w = el('div', 'ln'), t = el('div', 'tx'), nm = String(x.name || 'Someone'), who = el('div', ''), as = (x.showedUpAs || []).join(', ');
+          if (x.code) { var a = el('a', 'ul plain', nm); a.href = '/people/' + encodeURIComponent(x.code) + '/view'; a.target = '_blank'; a.rel = 'noopener noreferrer'; who.appendChild(a); }
+          else { who.textContent = nm; }
+          t.appendChild(who);
+          if (as) { t.appendChild(el('div', '', as)); }
           w.appendChild(t); b.appendChild(w);
         });
       });
