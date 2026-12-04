@@ -89,6 +89,7 @@
   #b-msg .ul.plain,#b-appr .ul.plain,#b-match .ul.plain{color:var(--brand);}
   #b-appr .ln{margin-top:0;}
   .gms{margin:6px 0 0 0;}
+  .ldq.upd{margin:0 0 8px;}
   .pmh > .cw-btn{flex:none;white-space:nowrap;}
   .rlist .ni.gi .gnl > .gms{margin:0;}
   .rlist .ni.gi{align-items:flex-start;}
@@ -393,12 +394,28 @@
   document.getElementById('intro').hidden = true;
   document.getElementById('pre').hidden = false;
   if (pass()) { prefetch(); }
+  var early = false;
   readyCheck(function (ready) {
     document.getElementById('pre').hidden = true;
-    if (ready === false) { document.getElementById('intro').hidden = false; document.getElementById('build').hidden = false; }
+    if (ready === false) { if (early) { pplDrop(); document.getElementById('dash').hidden = true; } document.getElementById('intro').hidden = false; document.getElementById('build').hidden = false; }
+    else if (early) { return; }
     else if (ready === true) { dashboard(); }
     else { document.getElementById('loadfail').hidden = false; }
   });
+  setTimeout(function () { if (document.getElementById('dash').hidden && document.getElementById('intro').hidden && document.getElementById('loadfail').hidden && pplSaved()) { early = true; document.getElementById('pre').hidden = true; dashboard(); } }, 0);
+
+  function pplKey() { return 'cw-dash4-matched-last-people-' + me.id; }
+  function pplDrop() { try { localStorage.removeItem(pplKey()); } catch (e) {} }
+  function pplSaved() {
+    if (me.viewing) { return null; }
+    try { var o = JSON.parse(localStorage.getItem(pplKey()) || 'null'); if (o && Array.isArray(o.list) && o.list.length && Date.now() - (o.at || 0) < 86400000) { return o.list; } } catch (e) {}
+    return null;
+  }
+  function pplSave(list) {
+    if (me.viewing) { return; }
+    if (!list.length) { pplDrop(); return; }
+    try { localStorage.setItem(pplKey(), JSON.stringify({ at: Date.now(), list: list.map(function (p) { return { name: p.name, photo: p.photo, code: p.code, vanity: p.vanity }; }) })); } catch (e) {}
+  }
 
   function blank(v) { return v == null || String(v).trim() === ''; }
   function readyCheck(cb) {
@@ -1646,6 +1663,8 @@
     }).catch(function () { bfail('b-grp'); });
   }
   function loadPeople() {
+    var saved = pplSaved();
+    if (saved) { drawPeople(ordList(saved.slice(), ordPpl), true); }
     var cReq = gate('getContacts', { cache: 'no-store', referrerPolicy: 'no-referrer' }).catch(function () { return null; });
     return Promise.all([gate('getBookmarks').catch(function () { return null; }), cReq]).then(function (res) {
       var d = res[0], cd = res[1], seen = {}, list = [];
@@ -1653,8 +1672,18 @@
       if (cd && cd.status === 'ok' && Array.isArray(cd.contacts)) {
         cd.contacts.forEach(function (c) { var pid = String(c.personId || '').trim(), code = pid ? cwCodeFor(pid) : ''; if (code && seen[code]) { return; } if (code) { seen[code] = 1; } list.push({ name: c.name, photo: '', code: code }); });
       }
+      var full = !!(d && d.status !== 'error' && Array.isArray(d.bookmarks) && cd && cd.status === 'ok' && Array.isArray(cd.contacts));
+      if (!full && saved) { var up = bx('b-ppl').querySelector('.ldq.upd'); if (up) { up.remove(); } store.people = saved; return; }
+      if (full) { pplSave(list); }
       list = ordList(list, ordPpl); store.people = list; store.bmCount = ((d && d.bookmarks) || []).length;
+      drawPeople(list, false);
+    });
+  }
+  function drawPeople(list, updating) {
+      var box = bx('b-ppl'), old = box.querySelector('input.sr'), typed = old ? old.value : '', had = !!old && document.activeElement === old;
+      if (pmenuFor && box.contains(pmenuFor)) { closeMenu(); }
       var b = bbody('b-ppl');
+      if (updating) { b.appendChild(el('span', 'ldq upd', 'Updating...')); }
       if (!list.length) { nothing(b, '', 'Add someone you know', RMS); return; }
       var srch = el('input', 'sr'); srch.type = 'search'; srch.placeholder = '\u{1F50D} Search my people'; srch.setAttribute('aria-label', 'Search my people'); b.appendChild(srch);
       var res = el('div', 'sres'); b.appendChild(res);
@@ -1672,7 +1701,8 @@
       list.slice(0, 4).forEach(function (p) { fs.appendChild(p.code ? faceBtn(p, function () { return row; }) : (function () { var s = el('span', 'fc', initial(p.name)); s.title = String(p.name || ''); return s; })()); });
       if (list.length > 4) { row.appendChild(el('div', 'tx sub', 'and ' + (list.length - 4) + ' more')); }
       b.appendChild(row);
-    });
+      if (typed) { srch.value = typed; srch.dispatchEvent(new Event('input')); }
+      if (had) { srch.focus(); }
   }
   function loadAppr() {
     if (me.viewing) { bbody('b-appr').appendChild(el('p', 'none', 'Appreciation stays private while viewing as someone.')); return Promise.resolve(); }
