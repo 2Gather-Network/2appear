@@ -103,6 +103,9 @@
   .dots{flex:none;align-self:center;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--brand);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;}
   .dots:hover,.dots.sel{background:#EEF1F5;}
   .dots:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+  .flist a.fi.pf{display:flex;align-items:center;gap:10px;}
+  .pfi{flex:none;display:inline-flex;width:22px;}
+  #b-match .flist{width:320px;max-width:calc(100vw - 32px);}
   .dots.vb{width:auto;height:33px;padding:2px 12px 0;border:1.5px solid var(--panel-line);border-radius:16.5px;background:#fff;font-family:inherit;font-size:20px;font-weight:700;line-height:1;}
   .dots.vb:hover{background:#EEF1F5;}
   .dots.vb[aria-expanded="true"]{background:#1F699E;color:#fff;border-color:#1F699E;}
@@ -1302,7 +1305,11 @@
     root.appendChild(btn);
     var dt = el('button', 'dots vb', '⋯'); dt.type = 'button'; dt.setAttribute('aria-haspopup', 'true'); dt.setAttribute('aria-expanded', 'false'); dt.setAttribute('aria-label', 'More about Possibilities');
     var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
-    var go = el('a', 'fi', 'See all possibilities'); go.href = '/opportunities/'; go.setAttribute('role', 'menuitem'); list.appendChild(go);
+    function row(words, href, k) { var a = el('a', 'fi pf'); a.href = href; a.setAttribute('role', 'menuitem'); var src = k && document.querySelector('#editlist .mni[data-k="' + k + '"] svg'); var ic = el('span', 'pfi'); if (src) { ic.appendChild(src.cloneNode(true)); } else { ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>'; } a.appendChild(ic); a.appendChild(document.createTextNode(words)); list.appendChild(a); }
+    [['need', 'I\'m seeking something ...', 'seek'], ['offer', 'I\'m offering something ...', 'offer'], ['theyneed', 'I know someone seeking something...', 'someone-seek'], ['theyoffer', 'I know someone offering something...', 'someone-offer']].forEach(function (o) { row(o[1], '/opportunities/?from=dashboard#' + o[2], o[0]); });
+    list.appendChild(el('hr', 'mnd'));
+    row('My possibilities', '/possibilities/?mine=1&from=dashboard', '');
+    row('See all possibilities', '/opportunities/', '');
     dt.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === dt) { closeFilters(); return; } closeFilters(); list.hidden = false; dt.setAttribute('aria-expanded', 'true'); openF = { btn: dt, list: list, root: root }; });
     root.appendChild(dt); root.appendChild(list);
     return function () {};
