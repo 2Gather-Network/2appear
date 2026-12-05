@@ -102,6 +102,8 @@
   @media(max-width:599px){.rlist .ni.gi{flex-wrap:nowrap;}.rlist .ni.gi .tx{flex:1 1 0;min-width:0;}.rlist .ni.gi .pills{display:none;}}
   .dots{flex:none;align-self:center;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--brand);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;}
   .dots:hover,.dots.sel{background:#EEF1F5;}
+  .dots.vb{font-size:22px;font-weight:700;line-height:1;}
+  .dots[aria-expanded="true"]{background:#EEF1F5;}
   .dots:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
   .cw-fq{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 4px;}
   .cw-fchips{display:flex;gap:8px;flex-wrap:wrap;}
@@ -349,7 +351,7 @@
             </div>
           </div>
           <aside class="rail">
-            <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="view vb" type="button" aria-haspopup="true" aria-expanded="false">View</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/network/contacts/">See my people</a><a class="fi" role="menuitem" href="/network/contacts/#add">Add someone</a></div></div><div class="body"></div></section>
+            <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="dots vb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More about My people">⋯</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/network/contacts/">See my people</a><a class="fi" role="menuitem" href="/network/contacts/#add">Add someone</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"><a class="view" href="/people/appreciation/">View</a></div><div class="body"></div></section>
@@ -1136,7 +1138,7 @@
     updOff(box);
     var u = el('span', 'ldq upd', 'Updating...'); box.style.position = 'relative'; box.appendChild(u);
     var host = box.querySelector('.corner') || box.querySelector('.fl'), at = box.getBoundingClientRect(), left = null, mid = null;
-    Array.prototype.forEach.call(host ? host.querySelectorAll('.view') : [], function (v) { var q = v.getBoundingClientRect(); if (q.width && (left === null || q.left < left)) { left = q.left; mid = q.top + q.height / 2; } });
+    Array.prototype.forEach.call(host ? host.querySelectorAll('.view,.dots') : [], function (v) { var q = v.getBoundingClientRect(); if (q.width && (left === null || q.left < left)) { left = q.left; mid = q.top + q.height / 2; } });
     u.style.right = (left === null ? 16 : at.right - left + 8) + 'px';
     u.style.top = (mid === null ? 14 : mid - at.top - u.offsetHeight / 2 - 1) + 'px';
   }
@@ -1182,7 +1184,7 @@
   function filterUI(k, rerender) {
     var box = bx({ news: 'b-news', match: 'b-match', ev: 'b-ev' }[k]), root = box.querySelector('.fl');
     root.innerHTML = '';
-    var btn = el('button', 'view vb', 'View'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+    var btn = el('button', 'dots vb', '⋯'); btn.type = 'button'; btn.setAttribute('aria-label', 'More about ' + box.querySelector('h2').firstChild.textContent.trim()); btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
     var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
     function paint() {
       list.innerHTML = '';
@@ -1297,7 +1299,11 @@
     var btn = el('button', 'view vb', 'Shuffle'); btn.type = 'button';
     btn.addEventListener('click', function (e) { e.stopPropagation(); mShuffle(); });
     root.appendChild(btn);
-    var v = el('a', 'view', 'View'); v.href = '/opportunities/'; root.appendChild(v);
+    var dt = el('button', 'dots vb', '⋯'); dt.type = 'button'; dt.setAttribute('aria-haspopup', 'true'); dt.setAttribute('aria-expanded', 'false'); dt.setAttribute('aria-label', 'More about Possibilities');
+    var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
+    var go = el('a', 'fi', 'See all possibilities'); go.href = '/opportunities/'; go.setAttribute('role', 'menuitem'); list.appendChild(go);
+    dt.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === dt) { closeFilters(); return; } closeFilters(); list.hidden = false; dt.setAttribute('aria-expanded', 'true'); openF = { btn: dt, list: list, root: root }; });
+    root.appendChild(dt); root.appendChild(list);
     return function () {};
   }
   var matchPaint = function () {};
@@ -1387,7 +1393,7 @@
     var first = '';
     if (!me.viewing) { try { first = String(localStorage.getItem('cw-first') || '').trim(); } catch (e) {} }
     if (first) { document.getElementById('greet').textContent = 'Welcome back, ' + first + '.'; }
-    (function () { var root = bx('b-ppl').querySelector('.fl'), btn = root.querySelector('.view'), list = root.querySelector('.flist'); btn.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === btn) { closeFilters(); return; } closeFilters(); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); openF = { btn: btn, list: list, root: root }; }); })();
+    (function () { var root = bx('b-ppl').querySelector('.fl'), btn = root.querySelector('.vb'), list = root.querySelector('.flist'); btn.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === btn) { closeFilters(); return; } closeFilters(); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); openF = { btn: btn, list: list, root: root }; }); })();
     fState.news = fLoad('news'); fState.match = fLoad('match'); fState.ev = 'all'; fSave('ev', 'all');
     if (bx('b-news')) { filterUI('news', drawNews); } matchPaint = matchUI(); evPaint = filterUI('ev', drawEvents);
     var lede = document.getElementById('lede');
@@ -1675,7 +1681,7 @@
           if (on) { window.scrollTo(0, 0); }
         }
         var groot = gbox.querySelector('.fl'); groot.innerHTML = ''; groot.classList.remove('was');
-        var gbtn = el('button', 'view vb', 'View'); gbtn.type = 'button'; gbtn.setAttribute('aria-haspopup', 'true'); gbtn.setAttribute('aria-expanded', 'false');
+        var gbtn = el('button', 'dots vb', '⋯'); gbtn.type = 'button'; gbtn.setAttribute('aria-label', 'More about My groups'); gbtn.setAttribute('aria-haspopup', 'true'); gbtn.setAttribute('aria-expanded', 'false');
         var glist = el('div', 'flist'); glist.hidden = true; glist.setAttribute('role', 'menu');
         [d.groups.length > 3 ? ['inline', 'Show all groups'] : null, hostG.length ? ['host', 'Groups I host'] : null, ['all', 'Groups I belong to']].filter(Boolean).forEach(function (o) {
           var it = el('button', 'fi', o[1]); it.type = 'button'; it.setAttribute('role', 'menuitem');
