@@ -329,7 +329,8 @@
 </style>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
 <script src="https://2gather.network/nav/identity.js?v=78"></script>
-<script src="https://2gather.network/nav/firststop.js?v=11"></script>
+<script src="https://2gather.network/nav/appreciation.js?v=1"></script>
+  <script src="https://2gather.network/nav/firststop.js?v=11"></script>
 <script src="https://2gather.network/nav/topbar.js" defer></script>
 <script src="/nav/waiting-words.js?v=16"></script>
 </head>
@@ -1800,7 +1801,9 @@
     if (me.viewing) { bbody('b-appr').appendChild(el('p', 'none', 'Appreciation stays private while viewing as someone.')); return Promise.resolve(); }
     return gate('getMyAppreciations', { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (d) {
       if (!d || d.status !== 'ok') { throw new Error('not loaded'); }
-      var b = bbody('b-appr'), got = (d.received || []).slice(0, 2), gave = (d.given || []).slice(0, 2);
+      var b = bbody('b-appr');
+      if (window.cwAppreciation) { window.cwAppreciation.draw(b, d, { limit: 2 }); return; }
+      var got = (d.received || []).slice(0, 2), gave = (d.given || []).slice(0, 2);
       if (!got.length && !gave.length) { b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
       [['Received', got], ['Given', gave]].forEach(function (part) {
         if (!part[1].length) { return; }
