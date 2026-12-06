@@ -1688,7 +1688,7 @@
         var anyStar = d.groups.some(function (g) { return !!g.starred; });
         var have = KINDS.filter(function (k) { return d.groups.some(k[2]); });
         var pick = gfAdopt(d);
-        function isOn(k) { return pick.off.indexOf(k) < 0; }
+        function isOn(k) { if (k !== 'starred' && have.every(function (x) { return pick.off.indexOf(x[0]) > -1; })) { return true; } return pick.off.indexOf(k) < 0; }
         function shownG() {
           var on = have.filter(function (k) { return isOn(k[0]); });
           if (!on.length) { on = have; }
