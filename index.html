@@ -1690,7 +1690,7 @@
         var pick = gfAdopt(d);
         function isOn(k) { if (k !== 'starred' && have.every(function (x) { return pick.off.indexOf(x[0]) > -1; })) { return true; } return pick.off.indexOf(k) < 0; }
         function whenOf(v) { var t = String(v || ''), n = Date.parse(t); if (isNaN(n)) { n = Date.parse(t.replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/, '$1 $2 $3')); } return isNaN(n) ? 0 : n; }
-        function newAt(g) { return Math.max(whenOf(g.joinedAt), isHostG(g) ? whenOf(g.dateCreated) : 0); }
+        function newAt(g) { return isHostG(g) ? (whenOf(g.dateCreated) || whenOf(g.joinedAt)) : whenOf(g.joinedAt); }
         function shownG() {
           var on = have.filter(function (k) { return isOn(k[0]); });
           if (!on.length) { on = have; }
