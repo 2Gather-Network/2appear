@@ -1689,10 +1689,12 @@
         var have = KINDS.filter(function (k) { return d.groups.some(k[2]); });
         var pick = gfAdopt(d);
         function isOn(k) { if (k !== 'starred' && have.every(function (x) { return pick.off.indexOf(x[0]) > -1; })) { return true; } return pick.off.indexOf(k) < 0; }
+        function whenOf(v) { var t = String(v || ''), n = Date.parse(t); if (isNaN(n)) { n = Date.parse(t.replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/, '$1 $2 $3')); } return isNaN(n) ? 0 : n; }
+        function newAt(g) { return Math.max(whenOf(g.joinedAt), isHostG(g) ? whenOf(g.dateCreated) : 0); }
         function shownG() {
           var on = have.filter(function (k) { return isOn(k[0]); });
           if (!on.length) { on = have; }
-          var list = ordList(d.groups, ordGrp).filter(function (g) { return on.some(function (k) { return k[2](g); }); });
+          var list = ordList(d.groups.slice().sort(function (a, b) { return newAt(b) - newAt(a); }), ordGrp).filter(function (g) { return on.some(function (k) { return k[2](g); }); });
           if (anyStar && isOn('starred')) { var st = list.filter(function (g) { return g.starred; }); if (st.length) { list = st; } }
           return list.slice(0, 3);
         }
