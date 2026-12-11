@@ -364,7 +364,7 @@
             </div>
           </div>
           <aside class="rail">
-            <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="dots vb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More about My people">⋯</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/network/contacts/">See my people</a><a class="fi" role="menuitem" href="/network/contacts/#add">Add someone</a></div></div><div class="body"></div></section>
+            <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="dots vb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More about My people">⋯</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/people/met/">See my people</a><a class="fi" role="menuitem" href="/people/met/#add">Add someone</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"><a class="view" href="/people/appreciation/">View</a></div><div class="body"></div></section>
@@ -493,7 +493,7 @@
   N.grpOpen = { q: 'Are you open to meeting new people in your groups?', opts: [opt('Yes, show me anyone', N.grpPerm), opt('Show me just matches to people in my groups', N.grpPerm), opt('Don\'t show me matches', N.grpPerm)] };
   N.grp = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', N.grpOpen), opt('The wider community', N.grpOpen)] };
   N.grpNews = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', seenThen(N.grpOpen)), opt('The wider community', seenThen(N.grpOpen))] };
-  N.bm = { q: 'Who would you like to have around you?', multi: true, dyn: function () { var o = []; o.push(opt('People I already know', null, { go: true })); o.push(opt('New people I meet as I look around', N.matchOn)); if (store.bmCount) { o.push(opt('People I bookmarked', null, { go: true, dest: '/network/' })); } return o; } };
+  N.bm = { q: 'Who would you like to have around you?', multi: true, dyn: function () { var o = []; o.push(opt('People I already know', null, { go: true })); o.push(opt('New people I meet as I look around', N.matchOn)); if (store.bmCount) { o.push(opt('People I bookmarked', null, { go: true, dest: '/people/met/' })); } return o; } };
   N.invPerm = { q: 'Is it okay if the people you chose can send you an invitation?', opts: yesNo() };
   N.invWho = { q: 'Who may invite you?', multi: true, opts: [opt('People I know', seenThen(N.invPerm)), opt('People in my groups', seenThen(N.invPerm)), opt('People I attend events with', seenThen(N.invPerm)), opt('Anyone', seenThen(N.invPerm))] };
   N.inv = {
@@ -518,7 +518,7 @@
     var host = el('div', 'ask');
     b.appendChild(host);
     var lay = t.closest('.lay'), dashEl = document.getElementById('dash');
-    var DEST = { msg: '/messages/', inv: '/mygroups/?tab=invites', ev: '/events/', match: '/network/', grp: '/mygroups/', bm: '/network/contacts/', ppl: '/network/contacts/', news: '/events/' };
+    var DEST = { msg: '/messages/', inv: '/mygroups/?tab=invites', ev: '/events/', match: '/people/met/', grp: '/mygroups/', bm: '/people/met/', ppl: '/people/met/', news: '/events/' };
     var trail = [];
     var START = { q: '', hideQ: true, opts: [opt('Yes, ask me', SECOND[key], { crumb: 'Suggest', primary: true })] };
     function resolve(n) { return n === 'deep' ? { q: DEEP.q, opts: DEEP.opts.map(function (o) { return opt(o.t, SECOND[key], { crumb: o.crumb }); }) } : n; }
@@ -1014,7 +1014,7 @@
     gate('getContacts', { cache: 'no-store', referrerPolicy: 'no-referrer' }).catch(function () {});
   }
 
-  var RMS = '/network/contacts/';
+  var RMS = '/people/met/';
   var READS_READY = /[?&]demo=1(&|$)/.test(location.search) && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   var POST_EVENT = '/myevents/#new';
   var FILTERS = {
