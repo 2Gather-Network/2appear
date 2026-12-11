@@ -1932,7 +1932,7 @@
       var list = d.invites.filter(function (iv) { return String(iv.state || 'new') === 'new' && !hid[iv.groupId] && !isTest(iv); });
       var past = d.invites.filter(function (iv) { return String(iv.state || 'new') !== 'new' && !isTest(iv); });
       bcount('b-inv', list.length);
-      return Promise.all([gate('getMyGroups').catch(function () { return null; }), hostedUpcoming().catch(function () { return []; })]).then(function (r) {
+      return Promise.all([gate('getMyGroups').catch(function () { return null; }), hostedUpcoming().catch(function () { return []; }), gate('getEventInvites').catch(function () { return null; })]).then(function (r) {
         var b = bbody('b-inv');
         var groups = (r[0] && Array.isArray(r[0].groups)) ? r[0].groups : [], hosted = r[1] || [];
         var mine = groups.filter(function (g) { var ro = String(g.role || '').toLowerCase(); return ro === 'host' || ro === 'cohost'; });
@@ -1943,6 +1943,13 @@
           var gl = { a: String(iv.name || 'a group'), href: groupHref(iv) };
           return line({ people: who ? [p] : [], text: who ? [{ p: 0 }, ' invited you to ', gl] : ['You are invited to ', gl] });
         });
+        var evInv = (r[2] && r[2].status === 'ok' && Array.isArray(r[2].invites)) ? r[2].invites : [];
+        evInv.slice(0, 3).forEach(function (iv) {
+          var who2 = String(iv.from || '').trim();
+          fresh.push(line({ people: who2 ? [{ name: who2, code: '' }] : [], text: who2 ? [{ p: 0 }, ' invited you to ', { a: String(iv.title || 'an event'), href: '/event/?id=' + encodeURIComponent(iv.eventId) }] : ['You are invited to ', { a: String(iv.title || 'an event'), href: '/event/?id=' + encodeURIComponent(iv.eventId) }] }));
+        });
+        if (evInv.length) { bcount('b-inv', list.length + evInv.length); }
+        fresh = fresh.slice(0, 3);
         extendInvite(bx('b-inv'), past, toInvite, hosted, fresh);
       });
     }).catch(function () { bfail('b-inv'); });
