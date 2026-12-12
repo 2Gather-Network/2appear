@@ -1473,7 +1473,7 @@
     });
   }
   function dayWords(day) { if (!day) { return 'Date and time to be announced'; } var d = new Date(day + 'T12:00:00'); return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' }); }
-  function evHref(e) { return '/event/?id=' + encodeURIComponent(String(e.id)); }
+  function evHref(e) { return '/event/?id=' + encodeURIComponent(String(e.id)) + '&from=dashboard'; }
   var hasInts = null, myInts = [];
   function groupHref(g) { var sl = String(g.slug || '').split(',')[0].trim(); return sl ? '/group/' + encodeURIComponent(sl) : '/mygroups/'; }
   function groupWhys(g) {
@@ -1508,9 +1508,21 @@
       });
     }, function () { store.news = { items: [] }; drawNews(); });
   }
+  function matchParts(round) {
+    if (round && getOnce.c) { ['mine', 'groups', 'anon'].forEach(function (k) { delete getOnce.c['myMatches57b&part=' + k]; }); }
+    var parts = ['mine', 'groups', 'anon'].map(function (k) { return gate('myMatches57b', null, '&part=' + k).then(function (d) { return (d && d.status === 'ok') ? d : null; }, function () { return null; }); });
+    return Promise.all(parts).then(function (r) {
+      if (!r[0] && !r[1] && !r[2]) { return null; }
+      var seen = {}, known = [];
+      [r[0], r[1]].forEach(function (d) { ((d && d.known) || []).forEach(function (k) { var c = String(k.person || k.name || ''); if (seen[c]) { return; } seen[c] = 1; known.push(k); }); });
+      var fm = (r.filter(Boolean)[0] || {}).findMe;
+      return { known: known, anon: (r[2] && r[2].anon) || [], findMe: fm };
+    });
+  }
   function loadMatch() {
     drawMatch();
-    return gate('myMatches57b').then(function (d) { store.match = (d && d.status === 'ok') ? { known: d.known || [], anon: d.anon || [], findMe: d.findMe } : { known: [], anon: [], findMe: 'off' }; mShown = null; matchPaint(); drawMatch(); })
+    return matchParts(0).then(function (m) { return m || new Promise(function (ok) { setTimeout(ok, 2500); }).then(function () { return matchParts(1); }); })
+      .then(function (m) { if (!m) { throw new Error('none'); } store.match = m; mShown = null; matchPaint(); drawMatch(); })
       .catch(function () { if (!mCached().length) { bfail('b-match'); } else { updOff(bx('b-match')); } });
   }
   var evPaint = function () {};
@@ -1764,7 +1776,7 @@
       var d = res[0], cd = res[1], seen = {}, list = [];
       ((d && d.bookmarks) || []).forEach(function (x) { var c = cwCodeFor(String(x.appearId || '').trim()); if (c && seen[c]) { return; } if (c) { seen[c] = 1; } list.push({ name: x.name, photo: x.photo, code: c, vanity: x.vanity }); });
       if (cd && cd.status === 'ok' && Array.isArray(cd.contacts)) {
-        cd.contacts.forEach(function (c) { var pid = String(c.personId || '').trim(), code = pid ? cwCodeFor(pid) : ''; if (code && seen[code]) { return; } if (code) { seen[code] = 1; } list.push({ name: c.name, photo: '', code: code }); });
+        cd.contacts.forEach(function (c) { var pid = String(c.personId || '').trim(), code = pid ? cwCodeFor(pid) : ''; if (code && seen[code]) { var pe = list.filter(function (q) { return q.code === code; })[0]; if (pe && !pe.photo && c.photo) { pe.photo = String(c.photo); } return; } if (code) { seen[code] = 1; } list.push({ name: c.name, photo: String(c.photo || ''), code: code }); });
       }
       var full = !!(d && d.status !== 'error' && Array.isArray(d.bookmarks) && cd && cd.status === 'ok' && Array.isArray(cd.contacts));
       if (!full && saved) { updOff(bx('b-ppl')); bx('b-ppl').classList.add('ready'); store.people = saved; return; }
@@ -1946,7 +1958,7 @@
         var evInv = (r[2] && r[2].status === 'ok' && Array.isArray(r[2].invites)) ? r[2].invites : [];
         evInv.slice(0, 3).forEach(function (iv) {
           var who2 = String(iv.from || '').trim();
-          fresh.push(line({ people: who2 ? [{ name: who2, code: '' }] : [], text: who2 ? [{ p: 0 }, ' invited you to ', { a: String(iv.title || 'an event'), href: '/event/?id=' + encodeURIComponent(iv.eventId) }] : ['You are invited to ', { a: String(iv.title || 'an event'), href: '/event/?id=' + encodeURIComponent(iv.eventId) }] }));
+          fresh.push(line({ people: who2 ? [{ name: who2, code: '' }] : [], text: who2 ? [{ p: 0 }, ' invited you to ', { a: String(iv.title || 'an event'), href: '/event/?id=' + encodeURIComponent(iv.eventId) + '&from=dashboard' }] : ['You are invited to ', { a: String(iv.title || 'an event'), href: '/event/?id=' + encodeURIComponent(iv.eventId) + '&from=dashboard' }] }));
         });
         if (evInv.length) { bcount('b-inv', list.length + evInv.length); }
         fresh = fresh.slice(0, 3);
