@@ -1245,7 +1245,7 @@
   var BOXMENU = {
     grp: ['b-grp', 'Groups', [['Go to Groups below', '', 'goto'], ['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
     inv: ['b-inv', 'Invitations', [['Go to Invitations below', '', 'goto'], ['All my invitations', '/mygroups/?tab=invites', 'people2']]],
-    appr: ['b-appr', 'Appreciation', [['View appreciations below', '', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['Share appreciation', '/people/appreciation/new/', 'plus']]]
+    appr: ['b-appr', 'Appreciation', [['View appreciations below', '', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['Share appreciation for someone', '/people/appreciation/new/', 'plus']]]
   };
   function boxDots(root, k) {
     var def = BOXMENU[k]; if (!root || !def || root.querySelector('.bxdots')) { return; }
@@ -1472,7 +1472,7 @@
         ev: ['b-ev', [['go', 'Go to Events below', 'goto'], ['My events', '/myevents/', 'ticket'], ['hosted', 'Hosted events', 'hosted'], ['All events', '/events/', 'cal'], ['Add event', '/myevents/#new', 'plus']]],
         grp: ['b-grp', [['go', 'Go to Groups below', 'goto'], ['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
         match: ['b-match', [['go', 'Go to Possibilities below', 'goto'], ['My possibilities', '/possibilities/?mine=1&from=dashboard', 'user'], ['All possibilities', '/opportunities/', 'people2'], ['add', 'Add a possibility', 'plus']]],
-        appr: ['b-appr', [['go', 'View appreciations below', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['share', 'Share appreciation', 'plus']]]
+        appr: ['b-appr', [['go', 'View appreciations below', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['share', 'Share appreciation for someone', 'plus']]]
       };
       var ADD = [['I\'m seeking something ...', 'seek', 'need'], ['I\'m offering something ...', 'offer', 'offer'], ['I know someone seeking something...', 'someone-seek', 'theyneed'], ['I know someone offering something...', 'someone-offer', 'theyoffer']];
       var cur = '';
