@@ -296,6 +296,8 @@
   .fi.tg[aria-checked="true"] .sw{background:#1F699E;}
   .fi.tg[aria-checked="true"] .sw::after{left:16px;}
   .rs.more{display:inline-block;margin-top:10px;}
+  #b-match .smore{text-align:right;}
+  #b-match .smore a.ul{color:var(--brand);}
   .ni .im{width:56px;height:44px;}
   .ni{align-items:center;}
   .ni .tx a.ul{display:block;font-size:14px;font-weight:400;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1437,7 +1439,7 @@
       if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '') }], text: [{ p: 0 }, ' \u00b7 '].concat(topicParts(p.text)) })); }
       else { b.appendChild(line({ people: [], text: ['Someone on 2Appear \u00b7 '].concat(topicParts(p.text)) })); }
     });
-    if (d && mPool().length) { var sm = el('a', 'ul', 'Show more'); sm.href = '/possibilities/?mine=1&from=dashboard'; var smw = el('p', 'sub'); smw.appendChild(sm); b.appendChild(smw); }
+    if (d && mPool().length) { var sm = el('a', 'ul', 'Show more'); sm.href = '/possibilities/?mine=1&from=dashboard'; var smw = el('p', 'sub smore'); smw.appendChild(sm); b.appendChild(smw); }
   }
 
 
