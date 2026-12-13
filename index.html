@@ -346,6 +346,10 @@
     .snm .sni{display:flex;align-items:center;gap:10px;}
     .snm .sni.sub1{padding-left:28px;}
     .snm .sni[hidden]{display:none;}
+    .shbox{padding:4px 4px 6px 28px;}
+    .shbox[hidden]{display:none;}
+    .shbox .sr{width:100%;box-sizing:border-box;}
+    .shnone{margin:8px 12px;font-size:14px;color:var(--soft);}
     .snm .sni.go{font-weight:700;}
     .lay:not(.focus){display:flex;flex-direction:column;align-items:stretch;gap:14px;}
     .lay:not(.focus) .main,.lay:not(.focus) .two,.lay:not(.focus) .rail{display:contents;}
@@ -1449,7 +1453,7 @@
         ev: ['b-ev', [['go', 'Go to Events below', 'goto'], ['My events', '/myevents/', 'ticket'], ['hosted', 'Hosted events', 'hosted'], ['All events', '/events/', 'cal'], ['Add event', '/myevents/#new', 'plus']]],
         grp: ['b-grp', [['go', 'Go to Groups below', 'goto'], ['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
         match: ['b-match', [['go', 'Go to Possibilities below', 'goto'], ['My possibilities', '/possibilities/?mine=1&from=dashboard', 'user'], ['All possibilities', '/opportunities/', 'people2'], ['add', 'Add a possibility', 'plus']]],
-        appr: ['b-appr', [['go', 'View appreciations below', 'goto'], ['View all appreciations', '/people/appreciation/', 'plant']]]
+        appr: ['b-appr', [['go', 'View appreciations below', 'goto'], ['View all appreciations', '/people/appreciation/', 'plant'], ['share', 'Share appreciation', 'plant']]]
       };
       var ADD = [['I\'m seeking something ...', 'seek', 'need'], ['I\'m offering something ...', 'offer', 'offer'], ['I know someone seeking something...', 'someone-seek', 'theyneed'], ['I know someone offering something...', 'someone-offer', 'theyoffer']];
       var cur = '';
@@ -1469,6 +1473,22 @@
             var h = el('button', 'sni'); h.appendChild(icoSpan(it[2])); h.appendChild(document.createTextNode(it[1])); h.type = 'button'; h.setAttribute('role', 'menuitem');
             h.addEventListener('click', function () { var hb = hostedBtn(); shut(); if (hb) { hb.click(); } });
             menu.appendChild(h);
+          } else if (it[0] === 'share') {
+            var sh = el('button', 'sni'); sh.appendChild(icoSpan(it[2])); sh.appendChild(document.createTextNode(it[1])); sh.type = 'button'; sh.setAttribute('role', 'menuitem'); sh.setAttribute('aria-expanded', 'false');
+            var sbox = el('div', 'shbox'); sbox.hidden = true;
+            var sin = el('input', 'sr'); sin.type = 'search'; sin.placeholder = 'Search my people'; sin.setAttribute('aria-label', 'Search my people'); sbox.appendChild(sin);
+            var sres = el('div', 'shres'); sbox.appendChild(sres);
+            function sfind() {
+              var q = sin.value.trim().toLowerCase(), pool = (store.people || pplSaved() || []).filter(function (x) { return x && x.code && String(x.name || '').trim(); });
+              sres.innerHTML = '';
+              if (!pool.length) { var al = link('Search all my people', '/people/appreciation/new/', ''); sres.appendChild(al); return; }
+              var hit = pool.filter(function (x) { return !q || String(x.name).toLowerCase().indexOf(q) > -1; }).slice(0, 6);
+              if (!hit.length) { sres.appendChild(el('p', 'shnone', 'No one found in My people')); }
+              hit.forEach(function (x) { sres.appendChild(link(String(x.name), '/people/' + encodeURIComponent(x.code) + '/appreciate/', '')); });
+            }
+            sin.addEventListener('input', sfind);
+            sh.addEventListener('click', function () { var on = sh.getAttribute('aria-expanded') !== 'true'; sh.setAttribute('aria-expanded', on ? 'true' : 'false'); sbox.hidden = !on; Array.prototype.forEach.call(menu.children, function (c) { if (c !== sh && c !== sbox) { c.hidden = on; } }); if (on) { sin.value = ''; sfind(); sin.focus(); } });
+            menu.appendChild(sh); menu.appendChild(sbox);
           } else if (it[0] === 'add') {
             var ad = el('button', 'sni'); ad.appendChild(icoSpan(it[2])); ad.appendChild(document.createTextNode(it[1])); ad.type = 'button'; ad.setAttribute('role', 'menuitem'); ad.setAttribute('aria-expanded', 'false');
             var subs = ADD.map(function (o) { var a = link(o[0], '/opportunities/?from=dashboard#' + o[1], 'sub1'); var src = document.querySelector('#editlist .mni[data-k="' + o[2] + '"] svg'); if (src) { a.firstChild.appendChild(src.cloneNode(true)); } a.hidden = true; return a; });
