@@ -156,11 +156,11 @@
   .mnl[hidden]{display:none;}
   .ledew{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;}
   .ledew .lede{white-space:nowrap;}
-  .ledew .ordb{margin-left:auto;flex:none;}
-  .ledew .flist{right:0;left:auto;}
+  .mnrow .ordb{flex:none;}
+  .mnrow .flist{right:0;left:auto;}
   .flist .fh{margin:0;padding:8px 12px 4px;font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap;}
   .cw-btn.ordb[hidden]{display:none;}
-  .dash.focus .ledew .ordb{display:none;}
+  .dash.focus .mnrow .ordb{display:none;}
   .mnrow{display:flex;gap:8px;justify-content:flex-end;align-items:center;}
   .cw-btn.ordb{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:28px;padding:0 12px;border-width:1.5px;border-radius:14px;border-color:#7FB0D6;color:var(--ink);}
   .cw-btn.ordb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;}
@@ -331,7 +331,7 @@
   button.pmi{display:block;width:100%;text-align:left;background:transparent;border:0;font-family:inherit;cursor:pointer;}
   #intro{--panel:#F7FBFF;}
   .sn{display:none;}
-  @media(max-width:900px){.hdl{min-width:0;flex:1 1 0;}.ledew{flex-wrap:wrap;}.ledew .lede{white-space:normal;}.ledew .ordb{margin-left:0;}}
+  @media(max-width:900px){.hdl{min-width:0;flex:1 1 0;}.ledew{flex-wrap:wrap;}.ledew .lede{white-space:normal;}}
   @media(max-width:599px){
     .sn{display:block;margin:12px 0 0;}
     .dash.focus .sn{display:none;}
@@ -345,6 +345,7 @@
     .snm .sni:hover,.snm .sni:focus-visible{background:#EEF1F5;}
     .snm .sni{display:flex;align-items:center;gap:10px;}
     .snm .sni.sub1{padding-left:28px;}
+    .snm .sni[hidden]{display:none;}
     .snm .sni.go{font-weight:700;}
     .lay:not(.focus){display:flex;flex-direction:column;align-items:stretch;gap:14px;}
     .lay:not(.focus) .main,.lay:not(.focus) .two,.lay:not(.focus) .rail{display:contents;}
@@ -365,9 +366,9 @@
     <div class="dash" id="dash" hidden>
       <div class="hdr">
         <div class="hdl"><p class="greet" id="greet">Welcome back.</p>
-        <div class="ledew"><p class="lede wait" id="lede">Looking up your information...</p><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 17h3M11 17h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="flist" id="ordlist" hidden role="menu"><p class="fh">Filter dashboard by...</p><button class="fi pf on" type="button" role="menuitemradio" aria-checked="true" data-o="new"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16"/><path d="M3 17l3 3 3-3"/><path d="M13 6h8"/><path d="M13 12h6"/><path d="M13 18h4"/></svg></span>Newest</button><button class="fi pf" type="button" role="menuitemradio" aria-checked="false" data-o="old"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V4"/><path d="M3 7l3-3 3 3"/><path d="M13 6h4"/><path d="M13 12h6"/><path d="M13 18h8"/></svg></span>Oldest</button><button class="fi pf" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c4 0 6 10 11 10h3"/><path d="M3 17h3c1.5 0 2.7-.8 3.7-2"/><path d="M13.3 9c1.2-1.2 2.4-2 4-2h3"/><path d="M18 4l3 3-3 3"/><path d="M18 14l3 3-3 3"/></svg></span>Shuffle</button></div></div></div>
+        <div class="ledew"><p class="lede wait" id="lede">Looking up your information...</p></div></div>
         <div class="mn" id="editmenu" hidden>
-          <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
+          <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 17h3M11 17h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="flist" id="ordlist" hidden role="menu"><p class="fh">Filter dashboard by...</p><button class="fi pf on" type="button" role="menuitemradio" aria-checked="true" data-o="new"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16"/><path d="M3 17l3 3 3-3"/><path d="M13 6h8"/><path d="M13 12h6"/><path d="M13 18h4"/></svg></span>Newest</button><button class="fi pf" type="button" role="menuitemradio" aria-checked="false" data-o="old"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V4"/><path d="M3 7l3-3 3 3"/><path d="M13 6h4"/><path d="M13 12h6"/><path d="M13 18h8"/></svg></span>Oldest</button><button class="fi pf" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c4 0 6 10 11 10h3"/><path d="M3 17h3c1.5 0 2.7-.8 3.7-2"/><path d="M13.3 9c1.2-1.2 2.4-2 4-2h3"/><path d="M18 4l3 3-3 3"/><path d="M18 14l3 3-3 3"/></svg></span>Shuffle</button></div></div>
           
           <div class="mnl" id="editlist" hidden>
             <button type="button" class="mni" data-k="need"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/></svg></span>I'm seeking something ...</button>
@@ -1448,7 +1449,7 @@
         ev: ['b-ev', [['go', 'Go to Events below', 'goto'], ['My events', '/myevents/', 'ticket'], ['hosted', 'Hosted events', 'hosted'], ['All events', '/events/', 'cal'], ['Add event', '/myevents/#new', 'plus']]],
         grp: ['b-grp', [['go', 'Go to Groups below', 'goto'], ['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
         match: ['b-match', [['go', 'Go to Possibilities below', 'goto'], ['My possibilities', '/possibilities/?mine=1&from=dashboard', 'user'], ['All possibilities', '/opportunities/', 'people2'], ['add', 'Add a possibility', 'plus']]],
-        appr: ['b-appr', [['aprR', 'Received', 'plant'], ['aprG', 'Given', 'plant']]]
+        appr: ['b-appr', [['go', 'View appreciations below', 'goto'], ['View all appreciations', '/people/appreciation/', 'plant']]]
       };
       var ADD = [['I\'m seeking something ...', 'seek', 'need'], ['I\'m offering something ...', 'offer', 'offer'], ['I know someone seeking something...', 'someone-seek', 'theyneed'], ['I know someone offering something...', 'someone-offer', 'theyoffer']];
       var cur = '';
@@ -1471,7 +1472,7 @@
           } else if (it[0] === 'add') {
             var ad = el('button', 'sni'); ad.appendChild(icoSpan(it[2])); ad.appendChild(document.createTextNode(it[1])); ad.type = 'button'; ad.setAttribute('role', 'menuitem'); ad.setAttribute('aria-expanded', 'false');
             var subs = ADD.map(function (o) { var a = link(o[0], '/opportunities/?from=dashboard#' + o[1], 'sub1'); var src = document.querySelector('#editlist .mni[data-k="' + o[2] + '"] svg'); if (src) { a.firstChild.appendChild(src.cloneNode(true)); } a.hidden = true; return a; });
-            ad.addEventListener('click', function () { var on = ad.getAttribute('aria-expanded') !== 'true'; ad.setAttribute('aria-expanded', on ? 'true' : 'false'); subs.forEach(function (a) { a.hidden = !on; }); });
+            ad.addEventListener('click', function () { var on = ad.getAttribute('aria-expanded') !== 'true'; ad.setAttribute('aria-expanded', on ? 'true' : 'false'); subs.forEach(function (a) { a.hidden = !on; }); Array.prototype.forEach.call(menu.children, function (c) { if (c !== ad && subs.indexOf(c) < 0) { c.hidden = on; } }); });
             menu.appendChild(ad); subs.forEach(function (a) { menu.appendChild(a); });
           } else { menu.appendChild(link(it[0], it[1], '', it[2])); }
         });
