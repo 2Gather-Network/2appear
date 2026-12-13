@@ -398,8 +398,8 @@
           <aside class="rail">
             <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="dots vb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More about My people">⋯</button><div class="flist" role="menu" hidden><a class="fi pf" role="menuitem" href="/people/met/"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>View people I met</a><a class="fi pf" role="menuitem" href="/people/contacted/"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 5.5a3 3 0 0 1 0 5.8M18 14.8c1.9.7 3 2.5 3 5.2"/></svg></span>View people contacted</a><a class="fi pf" role="menuitem" href="/people/connected/"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/></svg></span>View connections</a><a class="fi pf" role="menuitem" href="/people/met/#add"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add a person</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
-            <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
-            <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"><a class="view" href="/people/appreciation/">View</a></div><div class="body"></div></section>
+            <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"></div><div class="body"></div></section>
+            <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"></div><div class="body"></div></section>
           </aside>
         </div>
       </div>
@@ -1052,7 +1052,7 @@
   var FILTERS = {
     news: [['all', 'All'], ['groups', 'My groups'], ['upcoming', 'My upcoming events'], ['past', 'My past events'], ['contacts', 'My contacts'], ['connections', 'My connections']],
     match: [['all', 'All'], ['groups', 'My groups'], ['past', 'My past events'], ['contacts', 'My contacts'], ['connections', 'My connections']],
-    ev: [['all', 'My event matches'], ['hosting', 'My Hosted Events']]
+    ev: [['all', 'My event matches', 'ticket'], ['hosting', 'My Hosted Events', 'hosted']]
   };
   var LINKS = { ev: [['Post an event', '/myevents/#new', 'plus'], ['Calendar - all events', '/events/', 'cal']] };
   var fState = { news: 'all', match: 'all', ev: 'all' };
@@ -1267,7 +1267,7 @@
     function paint() {
       list.innerHTML = '';
       FILTERS[k].filter(function (o) { return !(k === 'ev' && o[0] === 'hosting' && !(store.host && store.host.length)); }).forEach(function (o) {
-        var it = el('button', 'fi' + (fState[k] === o[0] ? ' on' : ''), o[1]); it.type = 'button'; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', fState[k] === o[0] ? 'true' : 'false');
+        var it = el('button', 'fi' + (o[2] ? ' pf' : '') + (fState[k] === o[0] ? ' on' : ''), o[2] ? '' : o[1]); if (o[2]) { it.appendChild(icoSpan(o[2])); it.appendChild(document.createTextNode(o[1])); } it.type = 'button'; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', fState[k] === o[0] ? 'true' : 'false');
         it.addEventListener('click', function () { set(o[0]); });
         list.appendChild(it);
       });
@@ -1875,7 +1875,6 @@
           groot.appendChild(gbtn); groot.appendChild(glist);
         }
         boxDots(groot, 'grp');
-        var gv = el('a', 'view', 'View'); gv.href = '/mygroups/'; groot.appendChild(gv);
         drawG();
         var gmAsked = {}, gmDone = {};
         function loadGM(list) {
