@@ -397,7 +397,7 @@
           </div>
           <aside class="rail">
             <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="dots vb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More about My people">⋯</button><div class="flist" role="menu" hidden><a class="fi pf" role="menuitem" href="/people/met/"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>View people I met</a><a class="fi pf" role="menuitem" href="/people/contacted/"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 5.5a3 3 0 0 1 0 5.8M18 14.8c1.9.7 3 2.5 3 5.2"/></svg></span>View people contacted</a><a class="fi pf" role="menuitem" href="/people/connected/"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/></svg></span>View connections</a><a class="fi pf" role="menuitem" href="/people/met/#add"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add a person</a></div></div><div class="body"></div></section>
-            <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
+            <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"></div><div class="body"></div></section>
             <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"></div><div class="body"></div></section>
           </aside>
@@ -1244,6 +1244,7 @@
   document.addEventListener('click', function (e) { if (openF && !openF.root.contains(e.target)) { closeFilters(); } });
   var BOXMENU = {
     grp: ['b-grp', 'Groups', [['Go to Groups below', '', 'goto'], ['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
+    msg: ['b-msg', 'Direct messages', [['Go to Direct messages below', '', 'goto'], ['All my messages', '/messages/', 'people2']]],
     inv: ['b-inv', 'Invitations', [['Go to Invitations below', '', 'goto'], ['All my invitations', '/mygroups/?tab=invites', 'people2']]],
     appr: ['b-appr', 'Appreciation', [['View appreciations below', '', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['Share appreciation for someone', '/people/appreciation/new/', 'plus']]]
   };
@@ -1539,7 +1540,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx'), function (b1) { b1.classList.add('noview'); });
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx .body'), function (b0) { if (!b0.firstChild) { b0.appendChild(el('span', 'cw-loading', 'Looking up your information...')); } });
     snapShow();
-    boxDots(document.querySelector('#b-inv .corner'), 'inv'); boxDots(document.querySelector('#b-appr .corner'), 'appr');
+    boxDots(document.querySelector('#b-msg .corner'), 'msg'); boxDots(document.querySelector('#b-inv .corner'), 'inv'); boxDots(document.querySelector('#b-appr .corner'), 'appr');
     var jobs = [loadNews(), loadEvents(), loadGroups3(), loadPeople(), loadMessages3(), loadAppr(), loadInvites3(), loadMatch()];
     var left = jobs.length;
     var ids = ['b-news', 'b-ev', 'b-grp', 'b-ppl', 'b-msg', 'b-appr', 'b-inv', 'b-match'];
