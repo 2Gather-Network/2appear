@@ -284,7 +284,7 @@
   .bx .sr:focus{border-color:#7FB0D6;}
   .ln[hidden]{display:none;}
   .bx .pm{max-width:none;}
-  .pmi.ic{display:flex;align-items:center;justify-content:flex-end;gap:10px;}
+  .pmi.ic{display:flex;align-items:center;justify-content:flex-start;gap:10px;}
   .pmi.ic svg{width:18px;height:18px;flex:none;color:var(--brand);}
   .fi.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;}
   .fi.tg .sw{position:relative;width:34px;height:20px;border-radius:10px;background:#DDE4EE;flex:none;}
@@ -1776,7 +1776,7 @@
       var d = res[0], cd = res[1], seen = {}, list = [];
       ((d && d.bookmarks) || []).forEach(function (x) { var c = cwCodeFor(String(x.appearId || '').trim()); if (c && seen[c]) { return; } if (c) { seen[c] = 1; } list.push({ name: x.name, photo: x.photo, code: c, vanity: x.vanity }); });
       if (cd && cd.status === 'ok' && Array.isArray(cd.contacts)) {
-        cd.contacts.forEach(function (c) { var pid = String(c.personId || '').trim(), code = pid ? cwCodeFor(pid) : ''; if (code && seen[code]) { var pe = list.filter(function (q) { return q.code === code; })[0]; if (pe && !pe.photo && c.photo) { pe.photo = String(c.photo); } return; } if (code) { seen[code] = 1; } list.push({ name: c.name, photo: String(c.photo || ''), code: code }); });
+        cd.contacts.forEach(function (c) { var pid = String(c.personId || '').trim(), code = String(c.person || '').trim() || (pid ? cwCodeFor(pid) : ''); if (code && seen[code]) { var pe = list.filter(function (q) { return q.code === code; })[0]; if (pe && !pe.photo && c.photo) { pe.photo = String(c.photo); } return; } if (code) { seen[code] = 1; } list.push({ name: c.name, photo: String(c.photo || ''), code: code }); });
       }
       var full = !!(d && d.status !== 'error' && Array.isArray(d.bookmarks) && cd && cd.status === 'ok' && Array.isArray(cd.contacts));
       if (!full && saved) { updOff(bx('b-ppl')); bx('b-ppl').classList.add('ready'); store.people = saved; return; }
@@ -1802,7 +1802,7 @@
         var hits = list.filter(function (p) { return String(p.name || '').toLowerCase().indexOf(q) > -1; });
         if (!hits.length) { res.appendChild(el('p', 'none', 'No one by that name.')); return; }
         hits.sort(function (a, b) { return (b.code ? 1 : 0) - (a.code ? 1 : 0); });
-        hits.slice(0, 5).forEach(function (p) { res.appendChild(p.code ? line({ people: [p], text: [{ p: 0 }] }) : (function () { var d = el('div', 'ln'); var f = el('div', 'fs'); var s = el('span', 'fc', initial(p.name)); f.appendChild(s); d.appendChild(f); d.appendChild(el('div', 'tx', String(p.name || ''))); return d; })()); });
+        hits.slice(0, 5).forEach(function (p) { res.appendChild(p.code ? line({ people: [p], text: [{ p: 0 }] }) : (function () { var d = el('div', 'ln'); var f = el('div', 'fs'); var s = el('span', 'fc', initial(p.name)); if (String(p.photo || '').trim()) { s.textContent = ''; var si = el('img'); si.alt = ''; si.src = String(p.photo).trim(); s.appendChild(si); } f.appendChild(s); d.appendChild(f); d.appendChild(el('div', 'tx', String(p.name || ''))); return d; })()); });
         if (hits.length > 5) { res.appendChild(el('p', 'sub', 'and ' + (hits.length - 5) + ' more')); }
       });
       list.slice(0, 4).forEach(function (p) { fs.appendChild(p.code ? faceBtn(p, function () { return row; }) : (function () { var s = el('span', 'fc', initial(p.name)); s.title = String(p.name || ''); return s; })()); });
