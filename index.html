@@ -1429,7 +1429,7 @@
         ev: ['b-ev', [['go', 'Go to Events below'], ['My events', '/myevents/'], ['hosted', 'Hosted events'], ['All events', '/events/'], ['Add event', '/myevents/#new']]],
         grp: ['b-grp', [['go', 'Go to Groups below'], ['My groups', '/mygroups/'], ['Hosted groups', '/mygroups/'], ['All groups', '/groups/'], ['Create group', '/groups/create']]],
         match: ['b-match', [['go', 'Go to Possibilities below'], ['My possibilities', '/possibilities/?mine=1&from=dashboard'], ['All possibilities', '/opportunities/'], ['add', 'Add a possibility']]],
-        appr: ['b-appr', [['Received', '/people/appreciation/'], ['Given', '/people/appreciation/?tab=sent']]]
+        appr: ['b-appr', [['aprR', 'Received'], ['aprG', 'Given']]]
       };
       var ADD = [['I\'m seeking something ...', 'seek'], ['I\'m offering something ...', 'offer'], ['I know someone seeking something...', 'someone-seek'], ['I know someone offering something...', 'someone-offer']];
       var cur = '';
@@ -1440,9 +1440,9 @@
         shut(); cur = k; nav.classList.add('open'); menu.hidden = false;
         nav.querySelector('.snb[data-s="' + k + '"]').setAttribute('aria-expanded', 'true');
         SN[k][1].forEach(function (it) {
-          if (it[0] === 'go') {
+          if (it[0] === 'go' || it[0] === 'aprR' || it[0] === 'aprG') {
             var g = el('button', 'sni go', it[1]); g.type = 'button'; g.setAttribute('role', 'menuitem');
-            g.addEventListener('click', function () { var bxe = document.getElementById(SN[k][0]); shut(); if (bxe) { bxe.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+            g.addEventListener('click', function () { var bxe = document.getElementById(SN[k][0]); if (it[0] === 'aprR' || it[0] === 'aprG') { bxe = bxe.querySelector('[data-apr="' + (it[0] === 'aprR' ? 'Received' : 'Given') + '"]') || bxe; } shut(); if (bxe) { bxe.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
             menu.appendChild(g);
           } else if (it[0] === 'hosted') {
             if (!hostedBtn()) { return; }
@@ -1882,8 +1882,8 @@
       if (window.cwAppreciation) {
         var gotL = d.received || [], gaveL = d.given || [];
         if (!gotL.length && !gaveL.length) { b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
-        if (gotL.length) { b.appendChild(el('p', 'sub vh', 'Received')); window.cwAppreciation.draw(b, { received: gotL }, { limit: 2 }); }
-        if (gaveL.length) { if (gotL.length) { b.appendChild(el('hr', 'sep')); } b.appendChild(el('p', 'sub vh', 'Given')); window.cwAppreciation.draw(b, { received: gaveL }, { limit: 2 }); }
+        if (gotL.length) { var hr1 = el('p', 'sub vh', 'Received'); hr1.setAttribute('data-apr', 'Received'); b.appendChild(hr1); window.cwAppreciation.draw(b, { received: gotL }, { limit: 2 }); }
+        if (gaveL.length) { if (gotL.length) { b.appendChild(el('hr', 'sep')); } var hr2 = el('p', 'sub vh', 'Given'); hr2.setAttribute('data-apr', 'Given'); b.appendChild(hr2); window.cwAppreciation.draw(b, { received: gaveL }, { limit: 2 }); }
         return;
       }
       var got = (d.received || []).slice(0, 2), gave = (d.given || []).slice(0, 2);
