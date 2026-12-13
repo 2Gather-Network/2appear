@@ -329,6 +329,24 @@
   .vh{margin:10px 0 0;font-weight:700;color:var(--ink);}
   button.pmi{display:block;width:100%;text-align:left;background:transparent;border:0;font-family:inherit;cursor:pointer;}
   #intro{--panel:#F7FBFF;}
+  .sn{display:none;}
+  @media(max-width:599px){
+    .sn{display:block;margin:12px 0 0;}
+    .dash.focus .sn{display:none;}
+    .snr{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .snr .snb{display:block;width:100%;text-align:center;}
+    .snr .snb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;grid-column:1 / span 2;}
+    .sn.open .snb:not([aria-expanded="true"]){display:none;}
+    .snm{margin-top:8px;background:#fff;border:1.5px solid #DDE4EE;border-radius:14px;padding:6px;}
+    .snm[hidden]{display:none;}
+    .snm .sni{display:block;width:100%;box-sizing:border-box;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer;}
+    .snm .sni:hover,.snm .sni:focus-visible{background:#EEF1F5;}
+    .snm .sni.sub1{padding-left:28px;}
+    .snm .sni.go{font-weight:700;}
+    .lay:not(.focus){display:flex;flex-direction:column;align-items:stretch;gap:14px;}
+    .lay:not(.focus) .main,.lay:not(.focus) .two,.lay:not(.focus) .rail{display:contents;}
+    .lay:not(.focus) #b-ppl{order:-1;}
+  }
 </style>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
 <script src="https://2gather.network/nav/identity.js?v=78"></script>
@@ -356,6 +374,7 @@
           </div>
         </div>
       </div>
+      <nav class="sn" id="secnav" aria-label="Sections"><div class="snr"><button class="cw-btn ghost sm snb" type="button" data-s="ev" aria-haspopup="true" aria-expanded="false">Events</button><button class="cw-btn ghost sm snb" type="button" data-s="grp" aria-haspopup="true" aria-expanded="false">Groups</button><button class="cw-btn ghost sm snb" type="button" data-s="match" aria-haspopup="true" aria-expanded="false">Possibilities</button><button class="cw-btn ghost sm snb" type="button" data-s="appr" aria-haspopup="true" aria-expanded="false">Appreciation</button></div><div class="snm" id="secmenu" role="menu" hidden></div></nav>
       <div class="tiles v3">
         <section class="tile" id="t-add"><div class="body"></div></section>
         <div class="lay">
@@ -367,7 +386,7 @@
             </div>
           </div>
           <aside class="rail">
-            <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="dots vb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More about My people">⋯</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/people/met/">See my people</a><a class="fi" role="menuitem" href="/people/met/#add">Add someone</a></div></div><div class="body"></div></section>
+            <section class="bx" id="b-ppl"><h2>My people</h2><div class="fl"><button class="dots vb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="More about My people">⋯</button><div class="flist" role="menu" hidden><a class="fi" role="menuitem" href="/people/met/">People I met</a><a class="fi" role="menuitem" href="/people/contacted/">People contacted</a><a class="fi" role="menuitem" href="/people/connected/">Connections</a><a class="fi" role="menuitem" href="/people/met/#add">Add person</a></div></div><div class="body"></div></section>
             <section class="bx" id="b-msg"><h2>Direct messages <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/messages/">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-inv"><h2>Invitations <span class="cnt" hidden></span></h2><div class="corner"><a class="view" href="/mygroups/?tab=invites">View</a></div><div class="body"></div></section>
             <section class="bx" id="b-appr"><h2>Appreciation</h2><div class="corner"><a class="view" href="/people/appreciation/">View</a></div><div class="body"></div></section>
@@ -1403,6 +1422,45 @@
     document.getElementById('dash').hidden = false;
     quickAdd();
     (function () {
+      var nav = document.getElementById('secnav'), menu = document.getElementById('secmenu');
+      if (!nav || nav.getAttribute('data-on')) { return; }
+      nav.setAttribute('data-on', '1');
+      var SN = {
+        ev: ['b-ev', [['go', 'Go to Events below'], ['My events', '/myevents/'], ['hosted', 'Hosted events'], ['All events', '/events/'], ['Add event', '/myevents/#new']]],
+        grp: ['b-grp', [['go', 'Go to Groups below'], ['My groups', '/mygroups/'], ['Hosted groups', '/mygroups/'], ['All groups', '/groups/'], ['Create group', '/groups/create']]],
+        match: ['b-match', [['go', 'Go to Possibilities below'], ['My possibilities', '/possibilities/?mine=1&from=dashboard'], ['All possibilities', '/opportunities/'], ['add', 'Add a possibility']]],
+        appr: ['b-appr', [['Received', '/people/appreciation/'], ['Given', '/people/appreciation/?tab=sent']]]
+      };
+      var ADD = [['I\'m seeking something ...', 'seek'], ['I\'m offering something ...', 'offer'], ['I know someone seeking something...', 'someone-seek'], ['I know someone offering something...', 'someone-offer']];
+      var cur = '';
+      function link(t, h, cls) { var a = el('a', 'sni' + (cls ? ' ' + cls : ''), t); a.href = h; a.setAttribute('role', 'menuitem'); return a; }
+      function shut() { cur = ''; nav.classList.remove('open'); menu.hidden = true; menu.innerHTML = ''; Array.prototype.forEach.call(nav.querySelectorAll('.snb'), function (b) { b.setAttribute('aria-expanded', 'false'); }); }
+      function hostedBtn() { return Array.prototype.filter.call(document.querySelectorAll('#b-ev .flist .fi'), function (x) { return /Hosted Events/i.test(x.textContent); })[0]; }
+      function open(k) {
+        shut(); cur = k; nav.classList.add('open'); menu.hidden = false;
+        nav.querySelector('.snb[data-s="' + k + '"]').setAttribute('aria-expanded', 'true');
+        SN[k][1].forEach(function (it) {
+          if (it[0] === 'go') {
+            var g = el('button', 'sni go', it[1]); g.type = 'button'; g.setAttribute('role', 'menuitem');
+            g.addEventListener('click', function () { var bxe = document.getElementById(SN[k][0]); shut(); if (bxe) { bxe.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+            menu.appendChild(g);
+          } else if (it[0] === 'hosted') {
+            if (!hostedBtn()) { return; }
+            var h = el('button', 'sni', it[1]); h.type = 'button'; h.setAttribute('role', 'menuitem');
+            h.addEventListener('click', function () { var hb = hostedBtn(); shut(); if (hb) { hb.click(); } });
+            menu.appendChild(h);
+          } else if (it[0] === 'add') {
+            var ad = el('button', 'sni', it[1]); ad.type = 'button'; ad.setAttribute('role', 'menuitem'); ad.setAttribute('aria-expanded', 'false');
+            var subs = ADD.map(function (o) { var a = link(o[0], '/opportunities/?from=dashboard#' + o[1], 'sub1'); a.hidden = true; return a; });
+            ad.addEventListener('click', function () { var on = ad.getAttribute('aria-expanded') !== 'true'; ad.setAttribute('aria-expanded', on ? 'true' : 'false'); subs.forEach(function (a) { a.hidden = !on; }); });
+            menu.appendChild(ad); subs.forEach(function (a) { menu.appendChild(a); });
+          } else { menu.appendChild(link(it[0], it[1])); }
+        });
+      }
+      Array.prototype.forEach.call(nav.querySelectorAll('.snb'), function (b) { b.addEventListener('click', function () { if (cur === b.getAttribute('data-s')) { shut(); } else { open(b.getAttribute('data-s')); } }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) { shut(); } });
+    })();
+    (function () {
       var ob = document.getElementById('ordbtn'), ol = document.getElementById('ordlist');
       function oShut() { ol.hidden = true; ob.setAttribute('aria-expanded', 'false'); }
       ob.addEventListener('click', function (e) { e.stopPropagation(); var open = ol.hidden; oShut(); if (open) { ol.hidden = false; ob.setAttribute('aria-expanded', 'true'); } });
@@ -1821,7 +1879,13 @@
     return gate('getMyAppreciations', { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (d) {
       if (!d || d.status !== 'ok') { throw new Error('not loaded'); }
       var b = bbody('b-appr');
-      if (window.cwAppreciation) { window.cwAppreciation.draw(b, d, { limit: 2 }); return; }
+      if (window.cwAppreciation) {
+        var gotL = d.received || [], gaveL = d.given || [];
+        if (!gotL.length && !gaveL.length) { b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
+        if (gotL.length) { b.appendChild(el('p', 'sub vh', 'Received')); window.cwAppreciation.draw(b, { received: gotL }, { limit: 2 }); }
+        if (gaveL.length) { if (gotL.length) { b.appendChild(el('hr', 'sep')); } b.appendChild(el('p', 'sub vh', 'Given')); window.cwAppreciation.draw(b, { received: gaveL }, { limit: 2 }); }
+        return;
+      }
       var got = (d.received || []).slice(0, 2), gave = (d.given || []).slice(0, 2);
       if (!got.length && !gave.length) { b.appendChild(el('p', 'none', 'Nothing here yet.')); return; }
       [['Received', got], ['Given', gave]].forEach(function (part) {
