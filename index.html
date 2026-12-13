@@ -154,8 +154,11 @@
   .cw-btn.mnb[aria-expanded="true"],.cw-btn.mnb[aria-expanded="true"]:hover,.cw-btn.mnb[aria-expanded="true"]:focus-visible{background:#1F699E;border-color:#1F699E;color:#fff;}
   .mnl{position:absolute;right:0;top:44px;width:320px;max-width:calc(100vw - 32px);background:#fff;border:1.5px solid #DDE4EE;border-radius:14px;padding:6px;z-index:5;}
   .mnl[hidden]{display:none;}
-  .ledew{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .ledew .flist{right:auto;left:0;}
+  .ledew{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;}
+  .ledew .lede{white-space:nowrap;}
+  .ledew .ordb{margin-left:auto;flex:none;}
+  .ledew .flist{right:0;left:auto;}
+  .flist .fh{margin:0;padding:8px 12px 4px;font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap;}
   .cw-btn.ordb[hidden]{display:none;}
   .dash.focus .ledew .ordb{display:none;}
   .mnrow{display:flex;gap:8px;justify-content:flex-end;align-items:center;}
@@ -341,7 +344,7 @@
     <div class="dash" id="dash" hidden>
       <div class="hdr">
         <div class="hdl"><p class="greet" id="greet">Welcome back.</p>
-        <div class="ledew"><p class="lede wait" id="lede">Looking up your information...</p><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 17h3M11 17h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="flist" id="ordlist" hidden role="menu"><button class="fi on" type="button" role="menuitemradio" aria-checked="true" data-o="new">Newest</button><button class="fi" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle">Shuffle</button></div></div></div>
+        <div class="ledew"><p class="lede wait" id="lede">Looking up your information...</p><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h7M15 7h5M4 17h3M11 17h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="flist" id="ordlist" hidden role="menu"><p class="fh">Filter dashboard by...</p><button class="fi on" type="button" role="menuitemradio" aria-checked="true" data-o="new">Newest</button><button class="fi" type="button" role="menuitemradio" aria-checked="false" data-o="old">Oldest</button><button class="fi" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle">Shuffle</button></div></div></div>
         <div class="mn" id="editmenu" hidden>
           <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
           
@@ -1333,9 +1336,10 @@
     if (on) { window.scrollTo(0, 0); }
   }
   var ordKey = 'cw-dash4-order-' + me.id, ordMode = 'new', ordSeed = String(Math.random());
-  try { if (!me.viewing && localStorage.getItem(ordKey) === 'shuffle') { ordMode = 'shuffle'; } } catch (e) {}
+  try { var ov = me.viewing ? '' : localStorage.getItem(ordKey); if (ov === 'shuffle' || ov === 'old') { ordMode = ov; } } catch (e) {}
   function ordHash(t) { var h = 2166136261, x = ordSeed + '|' + t; for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function ordList(list, kf) {
+    if (ordMode === 'old') { return list.slice().reverse(); }
     if (ordMode !== 'shuffle') { return list; }
     return list.map(function (x, i) { return { x: x, k: ordHash(kf ? kf(x, i) : String(i)) }; }).sort(function (a, b) { return a.k - b.k; }).map(function (o) { return o.x; });
   }
@@ -1344,7 +1348,7 @@
   function ordPpl(c, i) { return String((c && (c.code || c.name)) || i); }
   function ordSet(m) {
     ordMode = m; ordSeed = String(Math.random());
-    try { if (!me.viewing) { if (m === 'shuffle') { localStorage.setItem(ordKey, 'shuffle'); } else { localStorage.removeItem(ordKey); } } } catch (e) {}
+    try { if (!me.viewing) { if (m === 'shuffle' || m === 'old') { localStorage.setItem(ordKey, m); } else { localStorage.removeItem(ordKey); } } } catch (e) {}
     ordPaint();
     drawEvents(); loadGroups3(); loadPeople(); mShown = null; if (store.match) { mOrder(); }
   }
@@ -1374,7 +1378,7 @@
     return [];
   }
   function mShuffle() { var pool = mPool(); if (!pool.length) { return; } mShown = mMix(pool).slice(0, 5); mSave(mShown); drawMatch(); }
-  function mOrder() { var pool = mPool(); if (!pool.length) { return; } mShown = ordMode === 'shuffle' ? mMix(pool).slice(0, 5) : pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).slice(0, 5); mSave(mShown); drawMatch(); }
+  function mOrder() { var pool = mPool(); if (!pool.length) { return; } mShown = ordMode === 'shuffle' ? mMix(pool).slice(0, 5) : ordMode === 'old' ? pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).reverse().slice(0, 5) : pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).slice(0, 5); mSave(mShown); drawMatch(); }
   function topicParts(w) {
     var m = /^(Offers |Seeking |You both offer |You are both seeking |You both enjoy |You both care about )(.+?)(, which you (?:are seeking|offer))?$/.exec(w);
     if (!m) { return [w]; }
