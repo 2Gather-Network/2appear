@@ -61,7 +61,7 @@
 </style>
   <script src="https://2gather.network/nav/identity.js?v=81"></script>
   <script src="https://2gather.network/nav/firststop.js?v=11"></script>
-  <script src="https://2gather.network/nav/google-signin.js?v=18"></script>
+  <script src="https://2gather.network/nav/google-signin.js?v=20"></script>
 <style>body{overflow-x:clip;overflow-wrap:break-word;}</style>
 <style>@media(max-width:768px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px !important;}}</style>
 </head>
@@ -284,7 +284,7 @@ window._safeNavGo = window._safeNavGo || function (el) {
             if (d.photo) { localStorage.setItem('cw-photo', d.photo); localStorage.setItem('cw-photo-for', d.appearId); localStorage.setItem('cw-photo-at', String(Date.now())); }
             lastEmailRemember(email);
             if (d.editToken) {
-              localStorage.setItem('cw-token', d.editToken);
+              localStorage.setItem('cw-token', d.editToken); try { ['cw-view-as', 'cw-view-as-name', 'cw-view-out', 'cw-view-out-from'].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (e) {}
               var norm = String(d.appearId).split('.').join('').toLowerCase();
               var exp = parseInt(String(d.editToken).split('.')[1], 10);
               if (!exp || exp < Date.now()) { exp = Date.now() + 60 * 60 * 1000; }
