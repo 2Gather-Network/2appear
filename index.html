@@ -341,13 +341,16 @@
     .dash .hdl{flex:none;width:100%;}
     .ledew .lede{white-space:nowrap;}
     .dash .mn{align-self:stretch;}
-    .dash .mnrow{justify-content:flex-start;}
+    .dash .mnrow{justify-content:flex-end;}
+    .dash .mnrow .ordb{order:-1;}
+    .dash .mnrow .mnb{background:#1F699E;border-color:#1F699E;color:#fff;}
     .sn{display:block;margin:12px 0 0;}
     .dash.focus .sn{display:none;}
     .snr{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
     .snr .snb{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:15px;}
     .snr .snb svg{width:18px;height:18px;stroke:currentColor;}
-    .snr .snb .pfi{display:inline-flex;}
+    .snr .snb .pfi{display:inline-flex;position:relative;left:3px;}
+    .snr .snb[data-s="appr"] .pfi{top:-2px;}
     .snr .snb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;grid-column:1 / span 2;}
     .sn.open .snb:not([aria-expanded="true"]){display:none;}
     .snr .snk{display:none;}
@@ -1240,6 +1243,7 @@
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>',
     ticket: '<path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     circles: '<circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/>',
     people2: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M16 5.5a3 3 0 0 1 0 5.8M18 14.8c1.9.7 3 2.5 3 5.2"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
@@ -1394,16 +1398,16 @@
     root.appendChild(btn);
     var dt = el('button', 'dots vb', '⋯'); dt.type = 'button'; dt.setAttribute('aria-haspopup', 'true'); dt.setAttribute('aria-expanded', 'false'); dt.setAttribute('aria-label', 'More about Possibilities');
     var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
-    function row(words, href, k) { var a = el('a', 'fi pf'); a.href = href; a.setAttribute('role', 'menuitem'); var src = k && document.querySelector('#editlist .mni[data-k="' + k + '"] svg'); var ic = el('span', 'pfi'); if (src) { ic.appendChild(src.cloneNode(true)); } else { ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>'; } a.appendChild(ic); a.appendChild(document.createTextNode(words)); list.appendChild(a); }
+    function row(words, href, k, ik) { var a = el('a', 'fi pf'); a.href = href; a.setAttribute('role', 'menuitem'); var src = k && document.querySelector('#editlist .mni[data-k="' + k + '"] svg'); var ic = el('span', 'pfi'); if (src) { ic.appendChild(src.cloneNode(true)); } else { ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ik && ICO[ik] ? ICO[ik] : '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>') + '</svg>'; } a.appendChild(ic); a.appendChild(document.createTextNode(words)); list.appendChild(a); }
     var addBtn = el('button', 'fi pf'); addBtn.type = 'button'; addBtn.setAttribute('role', 'menuitem'); addBtn.setAttribute('aria-expanded', 'false');
-    addBtn.appendChild(icoSpan('plus')); addBtn.appendChild(document.createTextNode('Add a possibility'));
+    addBtn.appendChild(icoSpan('plus')); addBtn.appendChild(document.createTextNode('Share a possibility'));
     list.appendChild(addBtn);
     var subRows = [];
     [['need', 'I\'m seeking something ...', 'seek'], ['offer', 'I\'m offering something ...', 'offer'], ['theyneed', 'I know someone seeking something...', 'someone-seek'], ['theyoffer', 'I know someone offering something...', 'someone-offer']].forEach(function (o) { row(o[1], '/opportunities/?from=dashboard#' + o[2], o[0]); var a = list.lastChild; a.hidden = true; subRows.push(a); });
     addBtn.addEventListener('click', function (e) { e.stopPropagation(); var on = addBtn.getAttribute('aria-expanded') !== 'true'; addBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); subRows.forEach(function (a) { a.hidden = !on; }); });
     list.appendChild(el('hr', 'mnd'));
-    row('My possibilities', '/possibilities/?mine=1&from=dashboard', '');
-    row('All possibilities', '/opportunities/', '');
+    row('View my shares', '/possibilities/?mine=1&from=dashboard', '', 'eye');
+    row('View all possibilities', '/opportunities/', '');
     dt.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === dt) { closeFilters(); return; } closeFilters(); list.hidden = false; dt.setAttribute('aria-expanded', 'true'); openF = { btn: dt, list: list, root: root }; });
     root.appendChild(dt); root.appendChild(list);
     return function () {};
@@ -1492,7 +1496,7 @@
       var SN = {
         ev: ['b-ev', [['go', 'Go to Events below', 'goto'], ['mine', 'My events', 'ticket'], ['hosted', 'Hosted events', 'hosted'], ['All events', '/events/', 'cal'], ['Add event', '/myevents/#new', 'plus']]],
         grp: ['b-grp', [['go', 'Go to Groups below', 'goto'], ['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/?show=hosted', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
-        match: ['b-match', [['go', 'Go to Possibilities below', 'goto'], ['My possibilities', '/possibilities/?mine=1&from=dashboard', 'user'], ['All possibilities', '/opportunities/', 'people2'], ['add', 'Add a possibility', 'plus']]],
+        match: ['b-match', [['add', 'Share a possibility', 'plus'], ['View my shares', '/possibilities/?mine=1&from=dashboard', 'eye'], ['View all possibilities', '/opportunities/', 'people2']]],
         appr: ['b-appr', [['go', 'View appreciations below', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['share', 'Share appreciation for someone', 'plus']]]
       };
       var ADD = [['I\'m seeking something ...', 'seek', 'need'], ['I\'m offering something ...', 'offer', 'offer'], ['I know someone seeking something...', 'someone-seek', 'theyneed'], ['I know someone offering something...', 'someone-offer', 'theyoffer']];
