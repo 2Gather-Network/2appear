@@ -242,6 +242,7 @@
   @media(max-width:820px){.lay{grid-template-columns:1fr;}.two{grid-template-columns:1fr;}}
   .bx,[data-apr]{scroll-margin-top:76px;}
   .flist .fi[hidden]{display:none !important;}
+  .flist a.fi.pf.sub1{padding-left:28px;}
   .bx{position:relative;background:#fff;border:1.5px solid var(--panel-line);border-radius:14px 16.5px 14px 14px;padding:14px 16px 16px;min-width:0;}
   .bx h2{font-size:16px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px;min-height:30px;padding-right:76px;}
   .bx.pl h2{padding-right:118px;}
@@ -1404,9 +1405,8 @@
     addBtn.appendChild(icoSpan('plus')); addBtn.appendChild(document.createTextNode('Share a possibility'));
     list.appendChild(addBtn);
     var subRows = [];
-    [['need', 'I\'m seeking something ...', 'seek'], ['offer', 'I\'m offering something ...', 'offer'], ['theyneed', 'I know someone seeking something...', 'someone-seek'], ['theyoffer', 'I know someone offering something...', 'someone-offer']].forEach(function (o) { row(o[1], '/opportunities/?from=dashboard#' + o[2], o[0]); var a = list.lastChild; a.hidden = true; subRows.push(a); });
+    [['need', 'I\'m seeking something ...', 'seek'], ['offer', 'I\'m offering something ...', 'offer'], ['theyneed', 'I know someone seeking something...', 'someone-seek'], ['theyoffer', 'I know someone offering something...', 'someone-offer']].forEach(function (o) { row(o[1], '/opportunities/?from=dashboard#' + o[2], o[0]); var a = list.lastChild; a.hidden = true; a.classList.add('sub1'); subRows.push(a); });
     addBtn.addEventListener('click', function (e) { e.stopPropagation(); var on = addBtn.getAttribute('aria-expanded') !== 'true'; addBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); subRows.forEach(function (a) { a.hidden = !on; }); });
-    list.appendChild(el('hr', 'mnd'));
     row('View my shares', '/possibilities/?mine=1&from=dashboard', '', 'eye');
     row('View all possibilities', '/opportunities/', '');
     dt.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === dt) { closeFilters(); return; } closeFilters(); list.hidden = false; dt.setAttribute('aria-expanded', 'true'); openF = { btn: dt, list: list, root: root }; });
