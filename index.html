@@ -1249,7 +1249,8 @@
     appr: ['b-appr', 'Appreciation', [['View appreciations below', '', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['Share appreciation for someone', '/people/appreciation/new/', 'plus']]]
   };
   function boxDots(root, k) {
-    var def = BOXMENU[k]; if (!root || !def || root.querySelector('.bxdots')) { return; }
+    var def = BOXMENU[k]; if (!root || !def) { return; }
+    Array.prototype.slice.call(root.querySelectorAll('.bxdots')).forEach(function (o) { var nx = o.nextElementSibling; if (nx && nx.classList.contains('flist')) { nx.remove(); } o.remove(); });
     var btn = el('button', 'dots vb bxdots'); btn.type = 'button'; btn.textContent = '\u22EF'; btn.setAttribute('aria-label', 'More about ' + def[1]); btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
     var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
     def[2].forEach(function (it) {
