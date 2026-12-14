@@ -1558,6 +1558,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx'), function (b1) { b1.classList.add('noview'); });
     Array.prototype.forEach.call(document.querySelectorAll('#dash .bx .body'), function (b0) { if (!b0.firstChild) { b0.appendChild(el('span', 'cw-loading', 'Looking up your information...')); } });
     snapShow();
+    (function () { var gr = document.querySelector('#b-grp .fl'); if (!gr) { return; } Array.prototype.slice.call(gr.querySelectorAll('.gf')).forEach(function (o) { var nx = o.nextElementSibling; if (nx && nx.classList.contains('flist')) { nx.remove(); } o.remove(); }); if (gr.querySelector('.bxdots')) { boxDots(gr, 'grp'); } })();
     boxDots(document.querySelector('#b-msg .corner'), 'msg'); boxDots(document.querySelector('#b-inv .corner'), 'inv'); boxDots(document.querySelector('#b-appr .corner'), 'appr');
     var jobs = [loadNews(), loadEvents(), loadGroups3(), loadPeople(), loadMessages3(), loadAppr(), loadInvites3(), loadMatch()];
     var left = jobs.length;
