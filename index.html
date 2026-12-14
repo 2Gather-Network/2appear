@@ -337,10 +337,17 @@
   .sn{display:none;}
   @media(max-width:900px){.hdl{min-width:0;flex:1 1 0;}.ledew{flex-wrap:wrap;}.ledew .lede{white-space:normal;}}
   @media(max-width:599px){
+    .dash .hdr{flex-direction:column;align-items:stretch;gap:10px;}
+    .dash .hdl{flex:none;width:100%;}
+    .ledew .lede{white-space:nowrap;}
+    .dash .mn{align-self:stretch;}
+    .dash .mnrow{justify-content:flex-start;}
     .sn{display:block;margin:12px 0 0;}
     .dash.focus .sn{display:none;}
     .snr{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-    .snr .snb{display:block;width:100%;text-align:center;}
+    .snr .snb{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:15px;}
+    .snr .snb svg{width:18px;height:18px;stroke:currentColor;}
+    .snr .snb .pfi{display:inline-flex;}
     .snr .snb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;grid-column:1 / span 2;}
     .sn.open .snb:not([aria-expanded="true"]){display:none;}
     .snr .snk{display:none;}
@@ -1481,6 +1488,7 @@
       var nav = document.getElementById('secnav'), menu = document.getElementById('secmenu');
       if (!nav || nav.getAttribute('data-on')) { return; }
       nav.setAttribute('data-on', '1');
+      Array.prototype.forEach.call(nav.querySelectorAll('.snb'), function (b) { var ik = { ev: 'cal', grp: 'circles', match: 'people2', appr: 'plant' }[b.getAttribute('data-s')]; if (ik) { b.insertBefore(icoSpan(ik), b.firstChild); } });
       var SN = {
         ev: ['b-ev', [['go', 'Go to Events below', 'goto'], ['mine', 'My events', 'ticket'], ['hosted', 'Hosted events', 'hosted'], ['All events', '/events/', 'cal'], ['Add event', '/myevents/#new', 'plus']]],
         grp: ['b-grp', [['go', 'Go to Groups below', 'goto'], ['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/?show=hosted', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
