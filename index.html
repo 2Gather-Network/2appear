@@ -491,7 +491,7 @@
         var row = d.data || {};
         var photo = !blank(row.photoURL) || !blank(row.photo);
         try { if (!photo && localStorage.getItem('cw-photo-for') === me.id && localStorage.getItem('cw-photo')) { photo = true; } } catch (e) {}
-        cb(photo && !blank(row.location) && !blank(row.languages));
+        cb(photo && (!blank(row.location) || !blank(row.city) || !blank(row.county) || !blank(row.postal)) && !blank(row.languages));
       })
       .catch(function () { cb(null); });
   }
