@@ -1115,7 +1115,7 @@
     if (code) {
       var v = String(p.vanity || '').trim();
       var prof = v ? '/hi/' + encodeURIComponent(v) : '/hi/?v=' + encodeURIComponent(code);
-      m.appendChild(menuItem('msg', 'Send message', '/messages/?to=' + encodeURIComponent('c:' + code)));
+      m.appendChild(menuItem('msg', 'Chat', '/messages/?to=' + encodeURIComponent('c:' + code)));
       var vc = menuItem('user', 'View contact card', '/people/' + encodeURIComponent(code) + '/view'); vc.target = '_blank'; vc.rel = 'noopener noreferrer'; m.appendChild(vc);
       m.appendChild(menuItem('user', 'See profile', prof));
       var cal = String(p.calendar || '').trim();
