@@ -1267,12 +1267,15 @@
     inv: ['b-inv', 'Invitations', [['All my invitations', '/mygroups/?tab=invites', 'people2']]],
     appr: ['b-appr', 'Appreciation', [['Manage appreciations', '/people/appreciation/', 'plant'], ['Share appreciation for someone', '/people/appreciation/new/', 'plus']]]
   };
+  var noHostGroup = false;
+  function hideGrpRow(k, it) { return k === 'grp' && noHostGroup && (it[1] === '/mygroups/?show=hosted' || it[1] === '/groups/'); }
   function boxDots(root, k) {
     var def = BOXMENU[k]; if (!root || !def) { return; }
     Array.prototype.slice.call(root.querySelectorAll('.bxdots')).forEach(function (o) { var nx = o.nextElementSibling; if (nx && nx.classList.contains('flist')) { nx.remove(); } o.remove(); });
     var btn = el('button', 'dots vb bxdots'); btn.type = 'button'; btn.textContent = '\u22EF'; btn.setAttribute('aria-label', 'More about ' + def[1]); btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
     var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
     def[2].forEach(function (it) {
+      if (hideGrpRow(k, it)) { return; }
       var a = el(it[1] ? 'a' : 'button', 'fi pf'); a.appendChild(icoSpan(it[2])); a.appendChild(document.createTextNode(it[0])); a.setAttribute('role', 'menuitem');
       if (it[1]) { a.href = it[1]; } else { a.type = 'button'; a.style.fontWeight = '700'; a.addEventListener('click', function (e) { e.stopPropagation(); closeFilters(); var t = document.getElementById(def[0]); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); }
       list.appendChild(a);
@@ -1510,6 +1513,7 @@
         shut(); cur = k; nav.classList.add('open'); menu.hidden = false;
         nav.querySelector('.snb[data-s="' + k + '"]').setAttribute('aria-expanded', 'true');
         SN[k][1].forEach(function (it) {
+          if (hideGrpRow(k, it)) { return; }
           if (it[0] === 'go' || it[0] === 'aprR' || it[0] === 'aprG') {
             var g = el('button', 'sni go'); g.appendChild(icoSpan(it[2])); g.appendChild(document.createTextNode(it[1])); g.type = 'button'; g.setAttribute('role', 'menuitem');
             g.addEventListener('click', function () { var bxe = document.getElementById(SN[k][0]); if (it[0] === 'aprR' || it[0] === 'aprG') { bxe = bxe.querySelector('[data-apr="' + (it[0] === 'aprR' ? 'Received' : 'Given') + '"]') || bxe; } shut(); if (bxe) { bxe.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
@@ -1782,9 +1786,10 @@
         var b = bbody('b-grp'), by = {}, lastBy = {};
         gn.forEach(function (g) { by[String(g.slug || '')] = g.lines || []; if (g.last) { lastBy[String(g.slug || '')] = g.last; } });
         bcount('b-grp', d.groups.length);
-        if (!d.groups.length) { nothing(b, 'to join.', 'Find a group', '/groups/'); return; }
-        var gbox = bx('b-grp');
         function isHostG(g) { var ro = String(g.role || '').toLowerCase(); return ro === 'host' || ro === 'cohost'; }
+        noHostGroup = !d.groups.some(isHostG);
+        if (!d.groups.length) { boxDots(bx('b-grp').querySelector('.fl'), 'grp'); nothing(b, 'to join.', 'Find a group', '/groups/'); return; }
+        var gbox = bx('b-grp');
         var gmBy = {};
         function plain(it) {
           var w = line(it), lead = w.querySelector('.fs'); if (lead) { lead.remove(); } w.classList.add('gms');
