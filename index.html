@@ -457,6 +457,7 @@
   var MSG = 'https://cw-messages.jessieupp.workers.dev';
   var me = (window.CW && CW.me) ? CW.me() : { known: false, id: '' };
   if (!me.known || !me.id) { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('cw-dash4-matched-last-') === 0) { localStorage.removeItem(k); } }); } catch (e) {} return; }
+  document.title = 'Dashboard \u00B7 2Appear';
   document.getElementById('intro').hidden = true;
   document.getElementById('pre').hidden = false;
   if (pass()) { prefetch(); }
