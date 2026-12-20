@@ -1876,8 +1876,10 @@
           if (bx('b-grp').classList.contains('saved') && !me.viewing && (!gmAsked || Object.keys(gmAsked).some(function (k) { return !gmDone[k]; }))) { return; }
           var bb = bbody('b-grp');
           bcount('b-grp', d.groups.length);
+          var shownList = shownG(), starOn = anyStar && isOn('starred') && shownList.every(function (g) { return g.starred; });
+          if (shownList.length < d.groups.length) { var gnote = el('p', '', 'Showing ' + shownList.length + ' of ' + d.groups.length + ' groups, ' + (starOn ? 'starred only. Tap the star to include the rest.' : 'newest first.')); gnote.style.cssText = 'font-size:13px;margin:6px 0 0;color:#4A5568;'; bb.appendChild(gnote); }
           var L = el('div', 'rlist'); bb.appendChild(L);
-          shownG().forEach(function (g) { addG(L, g); });
+          shownList.forEach(function (g) { addG(L, g); });
         }
         var groot = gbox.querySelector('.fl'); groot.innerHTML = ''; groot.classList.remove('was');
         if (anyStar) {
