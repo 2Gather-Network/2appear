@@ -263,6 +263,7 @@
   .fi:hover,.fi:focus-visible{background:#EEF1F5;outline:none;}
   .showing{font-size:13px;color:var(--soft);margin:2px 0 0;}
   .showing[hidden]{display:none;}
+  .stg{display:inline-block;box-sizing:border-box;height:24px;line-height:21px;margin:0 6px;padding:0 10px;border:1.5px solid #C9DFF3;border-radius:12px;background:#fff;color:#1F699E;font-size:12.5px;font-weight:700;white-space:nowrap;vertical-align:1px;}
   .rs{background:none;border:0;padding:0;font:inherit;color:var(--brand);text-decoration:none;cursor:pointer;font-weight:600;}
   .ln{display:flex;align-items:flex-start;gap:10px;margin-top:10px;font-size:14px;line-height:1.5;color:var(--soft);}
   .ln.nb{border:1.5px solid #DDE4EE;border-radius:12px;padding:10px 12px;}
@@ -1450,7 +1451,7 @@
   var mKey = 'cw-dash4-matched-last-' + me.id, mShown = null;
   function mPool() {
     var d = store.match || {}, out = [];
-    (d.known || []).forEach(function (k) { var r = (k.reasons || [])[0]; if (r) { out.push({ id: 'k:' + String(k.person || k.name), t: 'k', person: String(k.person || ''), name: String(k.name || '').trim() || 'Someone', photo: String(k.photo || ''), text: String(r) }); } });
+    (d.known || []).forEach(function (k) { var r = (k.reasons || [])[0]; if (r) { out.push({ id: 'k:' + String(k.person || k.name), t: 'k', person: String(k.person || ''), name: String(k.name || '').trim() || 'Someone', photo: String(k.photo || ''), stage: k.mine ? String(k.stage || '') : '', text: String(r) }); } });
     if (d.findMe === 'on') { (d.anon || []).forEach(function (x) { var r = (x.reasons || [])[0]; if (r && x.card) { out.push({ id: 'a:' + String(x.card), t: 'a', text: String(r) }); } }); }
     return out;
   }
@@ -1475,6 +1476,7 @@
     if (!m) { return [w]; }
     return [m[1], { a: m[2], plain: true, href: '/opportunities/?word=' + encodeURIComponent(m[2]) }, m[3] || ''];
   }
+  var STAGE_W = { met: 'Met', contacted: 'Contacted', connected: 'Connected' };
   function drawMatch() {
     var b = bbody('b-match'), d = store.match, list = mShown;
     if (!list) { if (!d) { list = mCached(); } else { list = mShown = mPick(mPool(), mCached()); mSave(list); } }
@@ -1482,7 +1484,7 @@
     if (!d && !me.viewing) { updOn(bx('b-match')); }
     list.forEach(function (p, i) {
       if (i) { b.appendChild(el('hr', 'sep')); }
-      if (p.t === 'k') { b.appendChild(line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '') }], text: [{ p: 0 }, ' \u00b7 '].concat(topicParts(p.text)) })); }
+      if (p.t === 'k') { var ln = line({ people: [{ name: p.name, photo: p.photo, code: String(p.person || '') }], text: [{ p: 0 }, ' \u00b7 '].concat(topicParts(p.text)) }), sw = STAGE_W[p.stage], tn = ln.querySelector('.tx'); if (sw && tn && tn.firstChild) { var sc = el('span', 'stg', sw); tn.insertBefore(sc, tn.firstChild.nextSibling); } b.appendChild(ln); }
       else { b.appendChild(line({ people: [], text: ['Someone on 2Appear \u00b7 '].concat(topicParts(p.text)) })); }
     });
     if (d && mPool().length) { var sm = el('a', 'ul', 'Show more'); sm.href = '/possibilities/?mine=1&from=dashboard'; var smw = el('p', 'sub smore'); smw.appendChild(sm); b.appendChild(smw); }
@@ -1675,7 +1677,7 @@
     return Promise.all(parts).then(function (r) {
       if (!r[0] && !r[1] && !r[2]) { return null; }
       var seen = {}, known = [];
-      [r[0], r[1]].forEach(function (d) { ((d && d.known) || []).forEach(function (k) { var c = String(k.person || k.name || ''); if (seen[c]) { return; } seen[c] = 1; known.push(k); }); });
+      [r[0], r[1]].forEach(function (d, di) { ((d && d.known) || []).forEach(function (k) { var c = String(k.person || k.name || ''); if (seen[c]) { return; } seen[c] = 1; if (di === 0 && k.stage) { k = Object.assign({}, k, { mine: 1 }); } known.push(k); }); });
       var fm = (r.filter(Boolean)[0] || {}).findMe;
       return { known: known, anon: (r[2] && r[2].anon) || [], findMe: fm };
     });
