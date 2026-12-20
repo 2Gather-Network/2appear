@@ -1263,7 +1263,7 @@
   function closeFilters() { if (openF) { openF.list.hidden = true; openF.btn.setAttribute('aria-expanded', 'false'); openF = null; } }
   document.addEventListener('click', function (e) { if (openF && !openF.root.contains(e.target)) { closeFilters(); } });
   var BOXMENU = {
-    grp: ['b-grp', 'Groups', [['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/?show=hosted', 'hosted'], ['All groups', '/groups/', 'people2'], ['Create group', '/groups/create', 'plus']]],
+    grp: ['b-grp', 'Groups', [['My groups', '/mygroups/', 'circles'], ['Hosted groups', '/mygroups/?show=hosted', 'hosted'], ['All groups', '/groups/', 'people2'], ['Group invites', '/mygroups/?tab=invites', 'people2'], ['Create group', '/groups/create', 'plus']]],
     msg: ['b-msg', 'Direct messages', [['All my messages', '/messages/', 'people2']]],
     inv: ['b-inv', 'Invitations', [['All my invitations', '/mygroups/?tab=invites', 'people2']]],
     appr: ['b-appr', 'Appreciation', [['Manage appreciations', '/people/appreciation/', 'plant'], ['Share appreciation for someone', '/people/appreciation/new/', 'plus']]]
