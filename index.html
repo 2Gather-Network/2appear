@@ -161,6 +161,8 @@
   .mnrow .flist{right:0;left:auto;}
   .flist .fh{margin:0;padding:8px 12px 4px;font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap;}
   .cw-btn.ordb[hidden]{display:none;}
+  .fdiv{height:0;border-top:1.5px solid #DDE4EE;margin:6px 10px;}
+  .fdiv[hidden]{display:none;}
   .dash.focus .mnrow .ordb{display:none;}
   .mnrow{display:flex;gap:8px;justify-content:flex-end;align-items:center;}
   .cw-btn.ordb{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;box-sizing:border-box;border-color:#7FB0D6;color:var(--ink);}
@@ -1412,7 +1414,8 @@
     list.appendChild(addBtn);
     var subRows = [];
     [['need', 'I\'m seeking something ...', 'seek'], ['offer', 'I\'m offering something ...', 'offer'], ['theyneed', 'I know someone seeking something...', 'someone-seek'], ['theyoffer', 'I know someone offering something...', 'someone-offer']].forEach(function (o) { row(o[1], '/opportunities/?from=dashboard#' + o[2], o[0]); var a = list.lastChild; a.hidden = true; a.classList.add('sub1'); subRows.push(a); });
-    addBtn.addEventListener('click', function (e) { e.stopPropagation(); var on = addBtn.getAttribute('aria-expanded') !== 'true'; addBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); subRows.forEach(function (a) { a.hidden = !on; }); });
+    var subLine = el('div', 'fdiv'); subLine.hidden = true; subLine.setAttribute('role', 'separator'); list.appendChild(subLine);
+    addBtn.addEventListener('click', function (e) { e.stopPropagation(); var on = addBtn.getAttribute('aria-expanded') !== 'true'; addBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); subRows.forEach(function (a) { a.hidden = !on; }); subLine.hidden = !on; });
     row('View my shares', '/possibilities/?mine=1&from=dashboard', '', 'eye');
     row('View all possibilities', '/opportunities/', '');
     dt.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === dt) { closeFilters(); return; } closeFilters(); list.hidden = false; dt.setAttribute('aria-expanded', 'true'); openF = { btn: dt, list: list, root: root }; });
