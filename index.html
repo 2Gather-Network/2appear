@@ -1573,7 +1573,7 @@
     ordPaint();
     document.getElementById('pgclose').addEventListener('click', function () { if (pcFn) { pcFn(); } });
     var first = '';
-    if (!me.viewing) { try { first = String(localStorage.getItem('cw-first') || '').trim(); } catch (e) {} }
+    if (!me.viewing) { try { first = (function (id) { var k = function (v) { return String(v || '').split('.').join('').trim().toLowerCase(); }; var f = k(localStorage.getItem('cw-name-for')); return f && f === k(id) ? String(localStorage.getItem('cw-name') || '').trim() : ''; })(me.id).split(' ')[0]; } catch (e) {} }
     if (first) { document.getElementById('greet').textContent = 'Welcome back, ' + first + '.'; }
     (function () { var root = bx('b-ppl').querySelector('.fl'), btn = root.querySelector('.vb'), list = root.querySelector('.flist'); btn.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === btn) { closeFilters(); return; } closeFilters(); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); openF = { btn: btn, list: list, root: root }; }); })();
     fState.news = fLoad('news'); fState.match = fLoad('match'); fState.ev = 'all'; fSave('ev', 'all');
