@@ -245,6 +245,7 @@ window._safeNavGo = window._safeNavGo || function (el) {
   function verify() {
     var code = document.getElementById('code').value.trim();
     if (code.length < 6) { tell('say2', 'The code is six digits.', false); return; }
+    document.getElementById('say2').style.display = 'none';
     var btn = document.getElementById('verify');
     btn.disabled = true;
     btn.textContent = 'Checking…';
