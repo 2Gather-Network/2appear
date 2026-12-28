@@ -157,18 +157,11 @@
   .mnl[hidden]{display:none;}
   .ledew{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;}
   .ledew .lede{white-space:nowrap;}
-  .mnrow .ordb{flex:none;}
   .mnrow .flist{right:0;left:auto;}
   .flist .fh{margin:0;padding:8px 12px 4px;font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap;}
-  .cw-btn.ordb[hidden]{display:none;}
   .fdiv{height:0;border-top:1.5px solid #DDE4EE;margin:6px 10px;}
   .fdiv[hidden]{display:none;}
-  .dash.focus .mnrow .ordb{display:none;}
   .mnrow{display:flex;gap:8px;justify-content:flex-end;align-items:center;}
-  .cw-btn.ordb{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;box-sizing:border-box;border-color:#7FB0D6;color:var(--ink);}
-  .cw-btn.ordb svg{display:block;width:17px;height:17px;}
-  .cw-btn.ordb[aria-expanded="true"]{background:#1F699E;border-color:#1F699E;color:#fff;}
-  .cw-btn.ordb[aria-expanded="true"] svg{stroke:#fff;}
   .mni{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;}
   .mnd{border:0;border-top:1.5px solid #DDE4EE;margin:6px 8px;}
   .mic{display:inline-flex;flex:none;line-height:0;}
@@ -348,7 +341,6 @@
     .ledew .lede{white-space:nowrap;}
     .dash .mn{align-self:stretch;}
     .dash .mnrow{justify-content:flex-end;}
-    .dash .mnrow .ordb{order:-1;}
     .dash .mnrow .mnb{background:#1F699E;border-color:#1F699E;color:#fff;}
     .sn{display:block;margin:12px 0 0;}
     .dash.focus .sn{display:none;}
@@ -396,7 +388,7 @@
         <div class="hdl"><p class="greet" id="greet">Welcome back.</p>
         <div class="ledew"><p class="lede wait" id="lede">Looking up your information...</p></div></div>
         <div class="mn" id="editmenu" hidden>
-          <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button><button class="cw-btn ghost sm ordb" id="ordbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Order"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button><div class="flist" id="ordlist" hidden role="menu"><p class="fh">Filter dashboard by...</p><button class="fi pf on" type="button" role="menuitemradio" aria-checked="true" data-o="new"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16"/><path d="M3 17l3 3 3-3"/><path d="M13 6h8"/><path d="M13 12h6"/><path d="M13 18h4"/></svg></span>Newest</button><button class="fi pf" type="button" role="menuitemradio" aria-checked="false" data-o="old"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V4"/><path d="M3 7l3-3 3 3"/><path d="M13 6h4"/><path d="M13 12h6"/><path d="M13 18h8"/></svg></span>Oldest</button><button class="fi pf" type="button" role="menuitemradio" aria-checked="false" data-o="shuffle"><span class="pfi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3c4 0 6 10 11 10h3"/><path d="M3 17h3c1.5 0 2.7-.8 3.7-2"/><path d="M13.3 9c1.2-1.2 2.4-2 4-2h3"/><path d="M18 4l3 3-3 3"/><path d="M18 14l3 3-3 3"/></svg></span>Shuffle</button></div></div>
+          <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
           
           <div class="mnl" id="editlist" hidden>
             <button type="button" class="mni" data-k="need"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/></svg></span>I'm seeking something ...</button>
@@ -1431,27 +1423,6 @@
     drawMatch();
     if (on) { window.scrollTo(0, 0); }
   }
-  var ordKey = 'cw-dash4-order-' + me.id, ordMode = 'new', ordSeed = String(Math.random());
-  try { var ov = me.viewing ? '' : localStorage.getItem(ordKey); if (ov === 'shuffle' || ov === 'old') { ordMode = ov; } } catch (e) {}
-  function ordHash(t) { var h = 2166136261, x = ordSeed + '|' + t; for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function ordList(list, kf) {
-    if (ordMode === 'old') { return list.slice().reverse(); }
-    if (ordMode !== 'shuffle') { return list; }
-    return list.map(function (x, i) { return { x: x, k: ordHash(kf ? kf(x, i) : String(i)) }; }).sort(function (a, b) { return a.k - b.k; }).map(function (o) { return o.x; });
-  }
-  function ordEv(x, i) { var e = (x && x.e) || x || {}; return String(e.slug || e.id || e.title || e.name || i); }
-  function ordGrp(g, i) { return String((g && (g.groupId || g.slug || g.name)) || i); }
-  function ordPpl(c, i) { return String((c && (c.code || c.name)) || i); }
-  function ordSet(m) {
-    ordMode = m; ordSeed = String(Math.random());
-    try { if (!me.viewing) { if (m === 'shuffle' || m === 'old') { localStorage.setItem(ordKey, m); } else { localStorage.removeItem(ordKey); } } } catch (e) {}
-    ordPaint();
-    drawEvents(); loadGroups3(); loadPeople(); mShown = null; if (store.match) { mOrder(); }
-  }
-  function ordPaint() {
-    var lst = document.getElementById('ordlist'); if (!lst) { return; }
-    Array.prototype.forEach.call(lst.querySelectorAll('.fi'), function (b) { var on = b.getAttribute('data-o') === ordMode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-  }
   var mKey = 'cw-dash4-matched-last-' + me.id, mShown = null;
   function mPool() {
     var d = store.match || {}, out = [];
@@ -1474,7 +1445,7 @@
     return [];
   }
   function mShuffle() { var pool = mPool(); if (!pool.length) { return; } mShown = mMix(pool).slice(0, 5); mSave(mShown); drawMatch(); }
-  function mOrder() { var pool = mPool(); if (!pool.length) { return; } mShown = ordMode === 'shuffle' ? mMix(pool).slice(0, 5) : ordMode === 'old' ? pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).reverse().slice(0, 5) : pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).slice(0, 5); mSave(mShown); drawMatch(); }
+  function mOrder() { var pool = mPool(); if (!pool.length) { return; } mShown = pool.filter(function (p) { return p.t === 'k'; }).concat(pool.filter(function (p) { return p.t === 'a'; })).slice(0, 5); mSave(mShown); drawMatch(); }
   function topicParts(w) {
     var m = /^(Offers |Seeking |You both offer |You are both seeking |You both enjoy |You both care about )(.+?)(, which you (?:are seeking|offer))?$/.exec(w);
     if (!m) { return [w]; }
@@ -1562,15 +1533,6 @@
       Array.prototype.forEach.call(nav.querySelectorAll('.snb'), function (b) { b.addEventListener('click', function () { if (cur === b.getAttribute('data-s')) { shut(); } else { open(b.getAttribute('data-s')); } }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) { shut(); } });
     })();
-    (function () {
-      var ob = document.getElementById('ordbtn'), ol = document.getElementById('ordlist');
-      function oShut() { ol.hidden = true; ob.setAttribute('aria-expanded', 'false'); }
-      ob.addEventListener('click', function (e) { e.stopPropagation(); var open = ol.hidden; oShut(); if (open) { ol.hidden = false; ob.setAttribute('aria-expanded', 'true'); } });
-      Array.prototype.forEach.call(ol.querySelectorAll('.fi'), function (bt) { bt.addEventListener('click', function (e) { e.stopPropagation(); oShut(); var m = bt.getAttribute('data-o'); if (m !== ordMode || m === 'shuffle') { ordSet(m); } }); });
-      document.addEventListener('click', function (e) { if (!ol.hidden && !ol.contains(e.target)) { oShut(); } });
-    })();
-    if (me.viewing) { document.getElementById('ordbtn').hidden = true; }
-    ordPaint();
     document.getElementById('pgclose').addEventListener('click', function () { if (pcFn) { pcFn(); } });
     var first = '';
     if (!me.viewing) { try { first = (function (id) { var k = function (v) { return String(v || '').split('.').join('').trim().toLowerCase(); }; var f = k(localStorage.getItem('cw-name-for')); return f && f === k(id) ? String(localStorage.getItem('cw-name') || '').trim() : ''; })(me.id).split(' ')[0]; } catch (e) {} }
@@ -1753,7 +1715,7 @@
     var hosting = fState.ev === 'hosting', base = hosting ? store.host : store.ev;
     var b = bbody('b-ev');
     var evs = efApply(base, hosting);
-    if (!hosting && !evFull) { evs = ordList(evs, ordEv); }
+    if (!hosting && !evFull) {  }
     bcount('b-ev', evs.length);
     if (!base.length) { nothing(b, 'to go to.', 'Find an event', '/events/'); return; }
     if (evFull) { b.appendChild(el('p', 'sub vh', hosting ? 'Events I\'m hosting' : 'My event matches')); }
@@ -1874,7 +1836,7 @@
         function shownG() {
           var on = have.filter(function (k) { return isOn(k[0]); });
           if (!on.length) { on = have; }
-          var list = ordList(d.groups.slice().sort(function (a, b) { return newAt(b) - newAt(a); }), ordGrp).filter(function (g) { return on.some(function (k) { return k[2](g); }); });
+          var list = d.groups.slice().sort(function (a, b) { return newAt(b) - newAt(a); }).filter(function (g) { return on.some(function (k) { return k[2](g); }); });
           if (anyStar && isOn('starred')) { var st = list.filter(function (g) { return g.starred; }); if (st.length) { list = st; } }
           return list.slice(0, 3);
         }
@@ -1924,7 +1886,7 @@
   }
   function loadPeople() {
     var saved = pplSaved();
-    if (saved) { drawPeople(ordList(saved.slice(), ordPpl), true); }
+    if (saved) { drawPeople(saved.slice(), true); }
     var cReq = gate('getContacts', { cache: 'no-store', referrerPolicy: 'no-referrer' }).catch(function () { return null; });
     return Promise.all([gate('getBookmarks').catch(function () { return null; }), cReq]).then(function (res) {
       var d = res[0], cd = res[1], seen = {}, list = [];
@@ -1935,7 +1897,7 @@
       var full = !!(d && d.status !== 'error' && Array.isArray(d.bookmarks) && cd && cd.status === 'ok' && Array.isArray(cd.contacts));
       if (!full && saved) { updOff(bx('b-ppl')); bx('b-ppl').classList.add('ready'); store.people = saved; return; }
       if (full) { pplSave(list); }
-      list = ordList(list, ordPpl); store.people = list; store.bmCount = ((d && d.bookmarks) || []).length;
+      store.people = list; store.bmCount = ((d && d.bookmarks) || []).length;
       drawPeople(list, false);
     });
   }
