@@ -1715,7 +1715,6 @@
     var hosting = fState.ev === 'hosting', base = hosting ? store.host : store.ev;
     var b = bbody('b-ev');
     var evs = efApply(base, hosting);
-    if (!hosting && !evFull) {  }
     bcount('b-ev', evs.length);
     if (!base.length) { nothing(b, 'to go to.', 'Find an event', '/events/'); return; }
     if (evFull) { b.appendChild(el('p', 'sub vh', hosting ? 'Events I\'m hosting' : 'My event matches')); }
