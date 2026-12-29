@@ -1396,12 +1396,8 @@
     var dt = el('button', 'dots vb', '⋯'); dt.type = 'button'; dt.setAttribute('aria-haspopup', 'true'); dt.setAttribute('aria-expanded', 'false'); dt.setAttribute('aria-label', 'More about Possibilities');
     var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
     function row(words, href, k, ik) { var a = el('a', 'fi pf'); a.href = href; a.setAttribute('role', 'menuitem'); var src = k && document.querySelector('#editlist .mni[data-k="' + k + '"] svg'); var ic = el('span', 'pfi'); if (src) { ic.appendChild(src.cloneNode(true)); } else { ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ik && ICO[ik] ? ICO[ik] : '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>') + '</svg>'; } a.appendChild(ic); a.appendChild(document.createTextNode(words)); list.appendChild(a); }
-    var addBtn = el('button', 'fi pf'); addBtn.type = 'button'; addBtn.setAttribute('role', 'menuitem'); addBtn.setAttribute('aria-expanded', 'false');
-    addBtn.appendChild(icoSpan('plus')); addBtn.appendChild(document.createTextNode('Share a possibility'));
-    list.appendChild(addBtn);
-    var subRows = [el('div')]; subRows[0].setAttribute('data-cw-addmenu', ''); subRows[0].setAttribute('data-from', 'dashboard'); subRows[0].hidden = true; list.appendChild(subRows[0]);
-    var subLine = el('div', 'fdiv'); subLine.hidden = true; subLine.setAttribute('role', 'separator'); list.appendChild(subLine);
-    addBtn.addEventListener('click', function (e) { e.stopPropagation(); var on = addBtn.getAttribute('aria-expanded') !== 'true'; addBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); subRows.forEach(function (a) { a.hidden = !on; }); subLine.hidden = !on; });
+    var addRows = el('div'); addRows.setAttribute('data-cw-addmenu', ''); addRows.setAttribute('data-from', 'dashboard'); list.appendChild(addRows);
+    var addLine = el('div', 'fdiv'); addLine.setAttribute('role', 'separator'); list.appendChild(addLine);
     row('View my shares', '/possibilities/?mine=1&from=dashboard', '', 'eye');
     row('View all possibilities', '/opportunities/', '');
     dt.addEventListener('click', function (e) { e.stopPropagation(); if (openF && openF.btn === dt) { closeFilters(); return; } closeFilters(); list.hidden = false; dt.setAttribute('aria-expanded', 'true'); openF = { btn: dt, list: list, root: root }; });
