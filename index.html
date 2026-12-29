@@ -1449,6 +1449,7 @@
   function topicParts(w) {
     var m = /^(Offers |Seeking |You both offer |You are both seeking |You both enjoy |You both care about )(.+?)(, which you (?:are seeking|offer))?$/.exec(w);
     if (!m) { return [w]; }
+    if (m[1] === 'You both offer ' && !m[3] && /^(mentor|advisor|board member|tutor|volunteer|intern|coach|consultant|facilitator|trainer|host|feedback provider|feedback giver|apprentice|accountability buddy|partner|cofounder|collaborator|fundraiser|speaker|resource provider|funder)$/i.test(m[2])) { m[1] = 'You are both offering to be ' + (/^[aeiou]/i.test(m[2]) ? 'an ' : 'a '); }
     return [m[1], { a: m[2], plain: true, href: '/opportunities/?word=' + encodeURIComponent(m[2]) }, m[3] || ''];
   }
   var STAGE_W = { met: 'Met', contacted: 'Contacted', connected: 'Connected' };
