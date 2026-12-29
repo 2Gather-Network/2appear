@@ -374,6 +374,7 @@
 </style>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
 <script src="https://2gather.network/nav/identity.js?v=78"></script>
+<script src="https://2gather.network/nav/add-menu.js?v=1" defer></script>
 <script src="https://2gather.network/nav/appreciation.js?v=11"></script>
   <script src="https://2gather.network/nav/firststop.js?v=11"></script>
 <script src="https://2gather.network/nav/topbar.js" defer></script>
@@ -391,10 +392,7 @@
           <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
           
           <div class="mnl" id="editlist" hidden>
-            <button type="button" class="mni" data-k="need"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/></svg></span>I'm seeking something ...</button>
-            <button type="button" class="mni" data-k="offer"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v4h16v-4"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg></span>I'm offering something ...</button>
-            <button type="button" class="mni" data-k="theyneed"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>I know someone seeking something...</button>
-            <button type="button" class="mni" data-k="theyoffer"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l9 5V5L7 10z"/><path d="M19 9a4 4 0 0 1 0 6"/><path d="M7 14l1.2 5h2.3"/></svg></span>I know someone offering something...</button>
+            <div data-cw-addmenu data-from="dashboard"></div>
           </div>
         </div>
       </div>
@@ -991,13 +989,10 @@
         }
       }
     }
-    Array.prototype.forEach.call(list.querySelectorAll('.mni'), function (it) {
-      it.addEventListener('click', function () { var k0 = it.getAttribute('data-k'); if (k0 === 'need' || k0 === 'offer' || k0 === 'theyneed' || k0 === 'theyoffer') { location.href = '/opportunities/?from=dashboard#' + ({need:'seek',offer:'offer',theyneed:'someone-seek',theyoffer:'someone-offer'})[k0]; return; } showKind(k0); });
-    });
     try {
       var addQ = new URLSearchParams(location.search).get('add');
       if (addQ && /^(need|offer|theyneed|theyoffer)$/.test(addQ)) {
-        setTimeout(function () { var it0 = list.querySelector('.mni[data-k="' + addQ + '"]'); if (it0) { it0.click(); } }, 400);
+        location.replace('/possibilities/?from=dashboard#' + ({ need: 'seek', offer: 'offer', theyneed: 'someone-seek', theyoffer: 'someone-offer' })[addQ]);
       }
     } catch (e) {}
   }
@@ -1404,8 +1399,7 @@
     var addBtn = el('button', 'fi pf'); addBtn.type = 'button'; addBtn.setAttribute('role', 'menuitem'); addBtn.setAttribute('aria-expanded', 'false');
     addBtn.appendChild(icoSpan('plus')); addBtn.appendChild(document.createTextNode('Share a possibility'));
     list.appendChild(addBtn);
-    var subRows = [];
-    [['need', 'I\'m seeking something ...', 'seek'], ['offer', 'I\'m offering something ...', 'offer'], ['theyneed', 'I know someone seeking something...', 'someone-seek'], ['theyoffer', 'I know someone offering something...', 'someone-offer']].forEach(function (o) { row(o[1], '/opportunities/?from=dashboard#' + o[2], o[0]); var a = list.lastChild; a.hidden = true; a.classList.add('sub1'); subRows.push(a); });
+    var subRows = [el('div')]; subRows[0].setAttribute('data-cw-addmenu', ''); subRows[0].setAttribute('data-from', 'dashboard'); subRows[0].hidden = true; list.appendChild(subRows[0]);
     var subLine = el('div', 'fdiv'); subLine.hidden = true; subLine.setAttribute('role', 'separator'); list.appendChild(subLine);
     addBtn.addEventListener('click', function (e) { e.stopPropagation(); var on = addBtn.getAttribute('aria-expanded') !== 'true'; addBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); subRows.forEach(function (a) { a.hidden = !on; }); subLine.hidden = !on; });
     row('View my shares', '/possibilities/?mine=1&from=dashboard', '', 'eye');
@@ -1482,7 +1476,6 @@
         match: ['b-match', [['go', 'View possibilities below', 'goto'], ['add', 'Share a possibility', 'plus'], ['View my shares', '/possibilities/?mine=1&from=dashboard', 'eye'], ['View all possibilities', '/opportunities/', 'people2']]],
         appr: ['b-appr', [['go', 'View appreciations below', 'goto'], ['Manage appreciations', '/people/appreciation/', 'plant'], ['share', 'Share appreciation for someone', 'plus']]]
       };
-      var ADD = [['I\'m seeking something ...', 'seek', 'need'], ['I\'m offering something ...', 'offer', 'offer'], ['I know someone seeking something...', 'someone-seek', 'theyneed'], ['I know someone offering something...', 'someone-offer', 'theyoffer']];
       var cur = '';
       function link(t, h, cls, ik) { var a = el('a', 'sni' + (cls ? ' ' + cls : '')); a.appendChild(icoSpan(ik)); a.appendChild(document.createTextNode(t)); a.href = h; a.setAttribute('role', 'menuitem'); return a; }
       function shut() { cur = ''; nav.classList.remove('open'); menu.hidden = true; menu.innerHTML = ''; Array.prototype.forEach.call(nav.querySelectorAll('.snb'), function (b) { b.setAttribute('aria-expanded', 'false'); }); }
@@ -1524,7 +1517,7 @@
             menu.appendChild(sh); menu.appendChild(sbox);
           } else if (it[0] === 'add') {
             var ad = el('button', 'sni'); ad.appendChild(icoSpan(it[2])); ad.appendChild(document.createTextNode(it[1])); ad.type = 'button'; ad.setAttribute('role', 'menuitem'); ad.setAttribute('aria-expanded', 'false');
-            var subs = ADD.map(function (o) { var a = link(o[0], '/opportunities/?from=dashboard#' + o[1], 'sub1'); var src = document.querySelector('#editlist .mni[data-k="' + o[2] + '"] svg'); if (src) { a.firstChild.appendChild(src.cloneNode(true)); } a.hidden = true; return a; });
+            var subs = [el('div')]; subs[0].setAttribute('data-cw-addmenu', ''); subs[0].setAttribute('data-from', 'dashboard'); subs[0].hidden = true;
             ad.addEventListener('click', function () { var on = ad.getAttribute('aria-expanded') !== 'true'; ad.setAttribute('aria-expanded', on ? 'true' : 'false'); subs.forEach(function (a) { a.hidden = !on; }); Array.prototype.forEach.call(menu.children, function (c) { if (c !== ad && subs.indexOf(c) < 0) { c.hidden = on; } }); });
             menu.appendChild(ad); subs.forEach(function (a) { menu.appendChild(a); });
           } else { menu.appendChild(link(it[0], it[1], '', it[2])); }
