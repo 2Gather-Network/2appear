@@ -374,7 +374,7 @@
 </style>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
 <script src="https://2gather.network/nav/identity.js?v=78"></script>
-<script src="https://2gather.network/nav/add-menu.js?v=1" defer></script>
+<script src="https://2gather.network/nav/add-menu.js?v=2" defer></script>
 <script src="https://2gather.network/nav/appreciation.js?v=11"></script>
   <script src="https://2gather.network/nav/firststop.js?v=11"></script>
 <script src="https://2gather.network/nav/topbar.js" defer></script>
@@ -1396,7 +1396,7 @@
     var dt = el('button', 'dots vb', '⋯'); dt.type = 'button'; dt.setAttribute('aria-haspopup', 'true'); dt.setAttribute('aria-expanded', 'false'); dt.setAttribute('aria-label', 'More about Possibilities');
     var list = el('div', 'flist'); list.hidden = true; list.setAttribute('role', 'menu');
     function row(words, href, k, ik) { var a = el('a', 'fi pf'); a.href = href; a.setAttribute('role', 'menuitem'); var src = k && document.querySelector('#editlist .mni[data-k="' + k + '"] svg'); var ic = el('span', 'pfi'); if (src) { ic.appendChild(src.cloneNode(true)); } else { ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ik && ICO[ik] ? ICO[ik] : '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>') + '</svg>'; } a.appendChild(ic); a.appendChild(document.createTextNode(words)); list.appendChild(a); }
-    var addRows = el('div'); addRows.setAttribute('data-cw-addmenu', ''); addRows.setAttribute('data-from', 'dashboard'); list.appendChild(addRows);
+    var addRows = el('div'); addRows.setAttribute('data-cw-addmenu', ''); addRows.setAttribute('data-from', 'dashboard'); addRows.setAttribute('data-long', '1'); list.appendChild(addRows);
     var addLine = el('div', 'fdiv'); addLine.setAttribute('role', 'separator'); list.appendChild(addLine);
     row('View my shares', '/possibilities/?mine=1&from=dashboard', '', 'eye');
     row('View all possibilities', '/opportunities/', '');
