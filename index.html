@@ -1749,15 +1749,47 @@
     return Promise.all([gate('getMyGroups'), myInterests().then(function (w) { myInts = w; })]).then(function (r0) {
       var d = r0[0];
       if (!d || !Array.isArray(d.groups)) { throw new Error('not loaded'); }
+      function isHostG(g) { var ro = String(g.role || '').toLowerCase(); return ro === 'host' || ro === 'cohost'; }
+      var gmBy = {};
+      var KINDS = [['joined', 'Show groups joined', function (g) { return !isHostG(g); }], ['hosted', 'Show groups hosted', isHostG]];
+      var anyStar = d.groups.some(function (g) { return !!g.starred; });
+      var have = KINDS.filter(function (k) { return d.groups.some(k[2]); });
+      var pick = gfAdopt(d);
+      function isOn(k) { if (k !== 'starred') { return true; } return pick.off.indexOf(k) < 0; }
+      function whenOf(v) { var t = String(v || ''), n = Date.parse(t); if (isNaN(n)) { n = Date.parse(t.replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/, '$1 $2 $3')); } return isNaN(n) ? 0 : n; }
+      function newAt(g) { return isHostG(g) ? (whenOf(g.dateCreated) || whenOf(g.joinedAt)) : whenOf(g.joinedAt); }
+      function shownG() {
+        var on = have.filter(function (k) { return isOn(k[0]); });
+        if (!on.length) { on = have; }
+        var list = d.groups.slice().sort(function (a, b) { return newAt(b) - newAt(a); }).filter(function (g) { return on.some(function (k) { return k[2](g); }); });
+        if (anyStar && isOn('starred')) { var st = list.filter(function (g) { return g.starred; }); if (st.length) { list = st; } }
+        return list.slice(0, 3);
+      }
+      var redrawG = null;
+      var gmAsked = {}, gmDone = {};
+      function loadGM(list) {
+        if (me.viewing) { return; }
+        var want = [];
+        list.forEach(function (g0) { var gid = String(g0.groupId || ''); if (!gid || gmAsked[gid]) { return; } gmAsked[gid] = 1; want.push(gid); });
+        if (want.length && redrawG) { redrawG(); }
+        for (var wi = 0; wi < want.length; wi += 8) {
+          (function (part) {
+            var done = function () { part.forEach(function (gid) { gmDone[gid] = 1; }); if (redrawG) { redrawG(); snap('b-grp'); } };
+            gate('getMyGroupMatches', { cache: 'no-store', referrerPolicy: 'no-referrer' }, '&groupIds=' + part.map(encodeURIComponent).join('|')).then(function (gd) {
+              if (gd && gd.status === 'ok' && Array.isArray(gd.groups)) { gd.groups.forEach(function (x) { if (x && x.groupId) { gmBy[String(x.groupId)] = x; } }); }
+              done();
+            }, done);
+          })(want.slice(wi, wi + 8));
+        }
+      }
+      loadGM(shownG());
       return news.then(function (gn) {
         var b = bbody('b-grp'), by = {}, lastBy = {};
         gn.forEach(function (g) { by[String(g.slug || '')] = g.lines || []; if (g.last) { lastBy[String(g.slug || '')] = g.last; } });
         bcount('b-grp', d.groups.length);
-        function isHostG(g) { var ro = String(g.role || '').toLowerCase(); return ro === 'host' || ro === 'cohost'; }
         noHostGroup = !d.groups.some(isHostG);
         if (!d.groups.length) { boxDots(bx('b-grp').querySelector('.fl'), 'grp'); nothing(b, 'to join.', 'Find a group', '/groups/'); return; }
         var gbox = bx('b-grp');
-        var gmBy = {};
         function plain(it) {
           var w = line(it), lead = w.querySelector('.fs'); if (lead) { lead.remove(); } w.classList.add('gms');
           Array.prototype.forEach.call(w.querySelectorAll('button.nm'), function (nb) {
@@ -1820,26 +1852,12 @@
           var gi = groupItem(g, gw), gtx = gi.querySelector('.tx'); blk.appendChild(gi);
           var ga = gtx.querySelector('a.ul'), gn = el('div', 'gnl'); gtx.insertBefore(gn, ga); gn.appendChild(ga); if (g.starred) { var sm = el('span', 'gsm'); sm.title = 'Starred'; sm.setAttribute('role', 'img'); sm.setAttribute('aria-label', 'Starred'); sm.innerHTML = starSvg(15); gn.appendChild(sm); } gn.appendChild(document.createTextNode(isHostG(g) ? ' (Host)' : ' (Member)'));
           if (gm) { gmExtra(gtx, gm, g, blk); }
-          else if (gmAsked && gmAsked[String(g.groupId || '')] && !gmDone[String(g.groupId || '')]) { gtx.appendChild(el('span', 'ldq', 'Looking up your information...')); }
+          else if (gmAsked[String(g.groupId || '')] && !gmDone[String(g.groupId || '')]) { gtx.appendChild(el('span', 'ldq', 'Looking up your information...')); }
           if (!ls.length && lastBy[sl]) { ls = [lastBy[sl]]; }
           ls.slice(0, 1).forEach(function (it) { if (Array.isArray(it.text)) { gtx.appendChild(plain({ people: it.people, text: ['News: '].concat(it.text) })); } else { gtx.appendChild(line(it)); } });
         }
-        var KINDS = [['joined', 'Show groups joined', function (g) { return !isHostG(g); }], ['hosted', 'Show groups hosted', isHostG]];
-        var anyStar = d.groups.some(function (g) { return !!g.starred; });
-        var have = KINDS.filter(function (k) { return d.groups.some(k[2]); });
-        var pick = gfAdopt(d);
-        function isOn(k) { if (k !== 'starred') { return true; } return pick.off.indexOf(k) < 0; }
-        function whenOf(v) { var t = String(v || ''), n = Date.parse(t); if (isNaN(n)) { n = Date.parse(t.replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/, '$1 $2 $3')); } return isNaN(n) ? 0 : n; }
-        function newAt(g) { return isHostG(g) ? (whenOf(g.dateCreated) || whenOf(g.joinedAt)) : whenOf(g.joinedAt); }
-        function shownG() {
-          var on = have.filter(function (k) { return isOn(k[0]); });
-          if (!on.length) { on = have; }
-          var list = d.groups.slice().sort(function (a, b) { return newAt(b) - newAt(a); }).filter(function (g) { return on.some(function (k) { return k[2](g); }); });
-          if (anyStar && isOn('starred')) { var st = list.filter(function (g) { return g.starred; }); if (st.length) { list = st; } }
-          return list.slice(0, 3);
-        }
         function drawG() {
-          if (bx('b-grp').classList.contains('saved') && !me.viewing && (!gmAsked || Object.keys(gmAsked).some(function (k) { return !gmDone[k]; }))) { return; }
+          if (bx('b-grp').classList.contains('saved') && !me.viewing && (Object.keys(gmAsked).some(function (k) { return !gmDone[k]; }))) { return; }
           var bb = bbody('b-grp');
           bcount('b-grp', d.groups.length);
           var shownList = shownG(), starOn = anyStar && isOn('starred') && shownList.every(function (g) { return g.starred; });
@@ -1861,24 +1879,8 @@
         var gpaints = [];
         function paintAllG() { if (typeof paintS === 'function' && gs) { paintS(); } gpaints.forEach(function (f) { f(); }); }
         boxDots(groot, 'grp');
+        redrawG = drawG;
         drawG();
-        var gmAsked = {}, gmDone = {};
-        function loadGM(list) {
-          if (me.viewing) { return; }
-          var want = [];
-          list.forEach(function (g0) { var gid = String(g0.groupId || ''); if (!gid || gmAsked[gid]) { return; } gmAsked[gid] = 1; want.push(gid); });
-          if (want.length) { drawG(); }
-          for (var wi = 0; wi < want.length; wi += 8) {
-            (function (part) {
-              var done = function () { part.forEach(function (gid) { gmDone[gid] = 1; }); drawG(); snap('b-grp'); };
-              gate('getMyGroupMatches', { cache: 'no-store', referrerPolicy: 'no-referrer' }, '&groupIds=' + part.map(encodeURIComponent).join('|')).then(function (gd) {
-                if (gd && gd.status === 'ok' && Array.isArray(gd.groups)) { gd.groups.forEach(function (x) { if (x && x.groupId) { gmBy[String(x.groupId)] = x; } }); }
-                done();
-              }, done);
-            })(want.slice(wi, wi + 8));
-          }
-        }
-        loadGM(shownG());
       });
     }).catch(function () { bfail('b-grp'); });
   }
