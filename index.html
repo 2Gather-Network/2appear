@@ -505,35 +505,24 @@
     if (bar) { bar.hidden = !fn; }
   }
   function opt(t, next, extra) { var o = { t: t, next: next || null }; if (extra) { for (var k in extra) { o[k] = extra[k]; } } return o; }
-  function yesNo() { return [opt('Yes', null, { go: true, primary: true })]; }
   var aiOk = false;
   var N = {};
-  var seenDone = false;
-  N.connect = { q: 'Based on what you have shared, is it okay if we connect dots for you?', opts: yesNo() };
-  function seenThen(next) {
-    var pub = { q: 'Who would you like to see your public page?', opts: [opt('People I allow', next), opt('Anyone signed in', next), opt('Anyone, signed out too', next)] };
-    return { seen: true, skipTo: next, q: 'How would you like to be seen at first?', opts: [opt('Let me see my matches anonymously', next), opt('Let others see me as a match too', pub), opt('Match me only with people I know', next)] };
-  }
-  N.seen = seenThen(N.connect);
-  N.msg = { q: 'Would you like to be introduced to other people?', multi: true, opts: [opt('Introduce me to other people', N.seen), opt('Introduce other people to me', N.seen)] };
+  N.msg = { q: 'Would you like to be introduced to other people?', multi: true, opts: [opt('Introduce me to other people', null, { go: true }), opt('Introduce other people to me', null, { go: true })] };
   N.evDone = { q: 'Your event matches appear in your group events and events page. Would you like to visit events?', opts: [opt('Visit events', null, { go: true, primary: true, newTab: true, dest: '/events/' })] };
   N.evInts = { ints: true, q: 'What would you like to be matched on?' };
   function placeNode(level) { return { place: level, q: '', after: N.evInts }; }
   N.evRadius = { q: 'How far would you like to look?', opts: [opt('My neighborhood', placeNode('neighborhood')), opt('My city', placeNode('city')), opt('My county', placeNode('county')), opt('My state', placeNode('state'))] };
   N.ev = { q: 'Where would you like to look?', multi: true, pills: true, opts: [opt('In person', N.evRadius), opt('Virtually', N.evInts)] };
-  N.matchOn = { q: 'What would you like to be matched on?', multi: true, opts: [opt('What I offer', N.seen), opt('What I seek', N.seen)] };
+  N.matchOn = { q: 'What would you like to be matched on?', multi: true, opts: [opt('What I offer', null, { go: true }), opt('What I seek', null, { go: true })] };
   N.grpPerm = { q: 'What would you like to do next?', multi: true, opts: [opt('Add my interests for groups', null, { go: true, dest: '/me/' }), opt('Build my own group and invite people I trust', null, { go: true, dest: '/groups/create' }), opt('Wait for an invitation from someone I meet', null, { go: true, dest: '/mygroups/?tab=invites' })] };
-  N.grpOpen = { q: 'Are you open to meeting new people in your groups?', opts: [opt('Yes, show me anyone', N.grpPerm), opt('Show me just matches to people in my groups', N.grpPerm), opt('Don\'t show me matches', N.grpPerm)] };
-  N.grp = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', N.grpOpen), opt('The wider community', N.grpOpen)] };
-  N.grpNews = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', seenThen(N.grpOpen)), opt('The wider community', seenThen(N.grpOpen))] };
+  N.grp = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', N.grpPerm), opt('The wider community', N.grpPerm)] };
   N.bm = { q: 'Who would you like to have around you?', multi: true, dyn: function () { var o = []; o.push(opt('People I already know', null, { go: true })); o.push(opt('New people I meet as I look around', N.matchOn)); return o; } };
-  N.invPerm = { q: 'Is it okay if the people you chose can send you an invitation?', opts: yesNo() };
-  N.invWho = { q: 'Who may invite you?', multi: true, opts: [opt('People I know', seenThen(N.invPerm)), opt('People in my groups', seenThen(N.invPerm)), opt('People I attend events with', seenThen(N.invPerm)), opt('Anyone', seenThen(N.invPerm))] };
+  N.invWho = { q: 'Who may invite you?', multi: true, opts: [opt('People I know', null, { go: true }), opt('People in my groups', null, { go: true }), opt('People I attend events with', null, { go: true }), opt('Anyone', null, { go: true })] };
   N.inv = {
     q: 'What would you like to be invited to?', multi: true,
     opts: [opt('Events: in-person, virtual, topic specific', N.invWho), opt('Groups', N.invWho), opt('Work opportunities: jobs, projects, gigs', N.invWho), opt('Places: to live, to work, to play', N.invWho), opt('Experiences', N.invWho), opt('Projects to fund: people, companies, non-profits', N.invWho), opt('Resources: things, living things', N.invWho)]
   };
-  N.news = { q: 'What would you like to hear about?', multi: true, opts: [opt('Groups', N.grpNews), opt('Events', N.ev), opt('People', seenThen(N.connect))] };
+  N.news = { q: 'What would you like to hear about?', multi: true, opts: [opt('Groups', N.grp), opt('Events', N.ev), opt('People', null, { go: true })] };
   var SECOND = { msg: N.msg, inv: N.inv, ev: N.ev, match: N.matchOn, grp: N.grp, bm: N.bm, ppl: N.bm, news: N.news };
   var NAMES = { msg: 'Messages', inv: 'Invites', ev: 'Events', match: 'Matches', grp: 'Groups', bm: 'Bookmarks', ppl: 'People', news: 'News' };
   var DEEP = { q: 'How would you like to begin?', opts: [opt('Show me what is here', null, { crumb: 'Show me' }), opt('I have something specific in mind', null, { crumb: 'Specific' }), opt('I am not sure where to start. What do you suggest?', null, { crumb: 'Suggest' })] };
@@ -704,7 +693,6 @@
       if (node && node.place) { drawPlace(node); return; }
       if (node && node.ints) { drawInts(node); return; }
       if (node && node.dyn) { node = { q: node.q, multi: node.multi, opts: node.dyn() }; }
-      while (node && node.seen && seenDone) { node = node.skipTo; }
       if (!node.hideQ) { host.appendChild(el('p', 'cw-fq', node.q)); }
       var opts = node.opts, searchMode = !!node.search;
       if (node.more && !node.search) { opts = node.opts; }
@@ -715,7 +703,6 @@
       function advance(chosen, label) {
         if (node.multi && chosen.length > 1) { chosen = chosen.filter(function (x) { return x.next; }).concat(chosen.filter(function (x) { return !x.next; })); }
         var o = chosen[0];
-        if (node.seen) { seenDone = true; }
         if (node.multi && chosen.length > 1) {
           var seenN = [o.next], gone = !o.next;
           chosen.slice(1).forEach(function (x) {
