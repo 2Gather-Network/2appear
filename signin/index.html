@@ -140,7 +140,7 @@ window._safeNavGo = window._safeNavGo || function (el) {
     }
   } catch (e) {}
   var next = asked || '/';
-  if (next.charAt(0) !== '/' || next.indexOf('//') === 0) { next = '/'; asked = ''; }
+  if (next.charAt(0) !== '/' || next.indexOf('//') === 0 || /[\\\u0000-\u001f\u007f]/.test(next)) { next = '/'; asked = ''; }
   if (next.indexOf('/signin') === 0) { next = '/'; asked = ''; }
 
 

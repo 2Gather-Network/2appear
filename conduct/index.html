@@ -47,7 +47,7 @@
 <script>
 (function(){
   var next='/';
-  try{var n=new URLSearchParams(location.search).get('next');if(n&&n.charAt(0)==='/'&&n.charAt(1)!=='/'){next=n;}}catch(e){}
+  try{var n=new URLSearchParams(location.search).get('next');if(n&&n.charAt(0)==='/'&&n.charAt(1)!=='/'&&!/[\\\u0000-\u001f\u007f]/.test(n)){next=n;}}catch(e){}
   document.getElementById('ok').onclick=function(){location.href=next;};
 })();
 </script>
