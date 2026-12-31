@@ -303,6 +303,7 @@
   .ni .tx a.ul{display:block;font-size:14px;font-weight:400;color:var(--brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ni .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ni .sub{margin-top:2px;}
+  @media(min-width:600px){.ni .sub:has(>.vn){display:flex;gap:.28em;}.ni .sub>.vn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}}
   .vn{background:none;border:0;padding:0;font:inherit;color:var(--brand);text-decoration:none;cursor:pointer;font-weight:600;}
   .vn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
   .pills{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:6px;}
@@ -1976,6 +1977,7 @@
       ts.slice(0, 3).forEach(function (x) {
         var p = { name: x.other.name, photo: x.other.photo, code: x.other.code || (x.other.id ? cwCodeFor(x.other.id) : ''), vanity: x.other.vanity };
         var last = x.last && x.last.body ? String(x.last.body) : 'New message';
+        if (last.length >= 140) { last = last.replace(/\s+\S*$/, '') + '\u2026'; }
         var ml = line({ people: [p], text: [String(p.name || '').trim() || 'Someone', ' ', { a: last, plain: true, href: p.code ? '/messages/?to=' + encodeURIComponent('c:' + p.code) : '/messages/' }] });
         var dt = el('button', 'dots'); dt.type = 'button'; dt.setAttribute('aria-haspopup', 'true'); dt.setAttribute('aria-expanded', 'false'); dt.setAttribute('aria-label', 'More about ' + (String(p.name || '').trim() || 'this person'));
         dt.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
