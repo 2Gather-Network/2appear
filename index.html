@@ -125,7 +125,7 @@
   .cw-btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand);}
   .cw-btn.sm{padding:7px 14px;font-size:13px;}
   .cw-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
-  .cw-search{display:flex;align-items:center;background:#fff;border:1.5px solid #C9DFF3;border-radius:12px;min-height:38px;padding:0 6px 0 14px;max-width:320px;}
+  .cw-search{display:flex;align-items:center;background:#fff;border:1.5px solid #C9DFF3;border-radius:8px;min-height:38px;padding:0 6px 0 14px;max-width:320px;}
   .cw-search input{flex:1;border:0;background:transparent;font-family:inherit;font-size:14px;padding:8px 4px;outline:none;}
   .cw-fh{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 10px;}
   .cw-btn.solid{background:var(--brand);color:#fff;border:1.5px solid var(--brand);}
@@ -284,8 +284,9 @@
   .gname{display:block;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;}
   .none{font-size:14px;color:var(--soft);margin:10px 0 0;line-height:1.5;}
   .none b{color:var(--ink);font-weight:700;}
-  .bx .sr{display:block;width:100%;box-sizing:border-box;margin-top:10px;background:#fff;border:1.5px solid #C9DFF3;border-radius:12px;height:38px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);outline:none;}
-  .bx .sr:focus{border-color:#7FB0D6;}
+  .bx .sr,.shbox .sr{display:block;width:100%;box-sizing:border-box;margin-top:10px;background:#fff;border:1.5px solid #C9DFF3;border-radius:8px;height:38px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);outline:none;}
+  .bx .sr:focus,.shbox .sr:focus{border-color:#7FB0D6;}
+  .ikd input.nms{border-radius:8px;}
   .ln[hidden]{display:none;}
   .bx .pm{max-width:none;}
   .pmi.ic{display:flex;align-items:center;justify-content:flex-start;gap:10px;}
@@ -2023,7 +2024,7 @@
       b.querySelectorAll('.ivf').forEach(function (x) { x.remove(); });
       if (open) { return; }
       var f = el('div', 'ivf ikd');
-      var nm = el('input'); nm.type = 'text'; nm.placeholder = 'Search my contacts'; nm.setAttribute('aria-label', 'Their name');
+      var nm = el('input', 'nms'); nm.type = 'text'; nm.placeholder = 'Search my contacts'; nm.setAttribute('aria-label', 'Their name');
       var hits = el('div', 'sres'), em = el('input'); em.type = 'email'; em.placeholder = 'Their email'; em.setAttribute('aria-label', 'Their email'); em.hidden = true;
       var chosen = null, msg = el('p', 'ike'); msg.hidden = true;
       nm.addEventListener('input', function () {
