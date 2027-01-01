@@ -285,7 +285,8 @@
   .gname{display:block;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;}
   .none{font-size:14px;color:var(--soft);margin:10px 0 0;line-height:1.5;}
   .none b{color:var(--ink);font-weight:700;}
-  .bx .sr,.shbox .sr{display:block;width:100%;box-sizing:border-box;margin-top:10px;background:#fff;border:1.5px solid #C9DFF3;border-radius:8px;height:38px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);outline:none;}
+  .bx .sr,.shbox .sr{display:block;width:100%;box-sizing:border-box;margin-top:10px;background:#fff;border:1.5px solid #C9DFF3;border-radius:8px;height:38px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;}
+  .bx .sr::-webkit-search-decoration,.shbox .sr::-webkit-search-decoration{-webkit-appearance:none;}
   .bx .sr:focus,.shbox .sr:focus{border-color:#7FB0D6;}
   .ikd input.nms{border-radius:8px;}
   .ln[hidden]{display:none;}
@@ -346,7 +347,7 @@
     .dash .mnrow .mnb{background:#1F699E;border-color:#1F699E;color:#fff;}
     .sn{display:block;margin:12px 0 0;}
     .dash.focus .sn{display:none;}
-    .snr{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .snr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
     .snr .snb{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:15px;}
     .snr .snb svg{width:18px;height:18px;stroke:currentColor;}
     .snr .snb .pfi{display:inline-flex;position:relative;left:3px;}
@@ -374,6 +375,8 @@
     .lay:not(.focus) #b-ppl{order:-1;}
     .lay:not(.focus) #b-msg{order:-2;}
   }
+  @media(max-width:389px){.snr{gap:6px;}.snr .snb{font-size:14px;gap:6px;padding-left:6px;padding-right:6px;}}
+  @media(max-width:359px){.card{padding:20px 12px;}.snr .snb{font-size:13px;gap:5px;padding-left:3px;padding-right:3px;}.snr .snb svg{width:15px;height:15px;}}
 </style>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
 <script src="https://2gather.network/nav/identity.js?v=78"></script>
