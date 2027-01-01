@@ -8,7 +8,7 @@ self.addEventListener('push', function (e) {
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var to = String((e.notification.data && e.notification.data.url) || '/messages/');
-  if (to.indexOf('/messages/') !== 0) to = '/messages/';
+  if (to.indexOf('/messages/') !== 0 && to.indexOf('/group/') !== 0) to = '/messages/';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (open) {
     if (open[0] && open[0].navigate) return open[0].navigate(to).then(function (c) { return (c || open[0]).focus(); }).catch(function () { return self.clients.openWindow(to); });
     return self.clients.openWindow(to);
