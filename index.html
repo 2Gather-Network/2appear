@@ -219,6 +219,7 @@
   @media(max-width:700px){.tiles{grid-template-columns:1fr;}.greet{font-size:22px;}}
   .wrap{max-width:1110px;}
   .wrap.narrow{max-width:540px;}
+  .wrap.mid{max-width:676px;}
   .ask > .cw-fchips + .afr,.ask > .afr{margin:0;}
   .tiles.v3{display:block;margin-top:18px;}
   .tiles.focus .lay{display:none;}
@@ -517,7 +518,7 @@
   N.matchOn = { q: 'What would you like to be matched on?', multi: true, opts: [opt('What I offer', null, { go: true }), opt('What I seek', null, { go: true })] };
   N.grpPerm = { q: 'What would you like to do next?', multi: true, opts: [opt('Add my interests for groups', null, { go: true, dest: '/me/' }), opt('Build my own group and invite people I trust', null, { go: true, dest: '/groups/create' }), opt('Wait for an invitation from someone I meet', null, { go: true, dest: '/mygroups/?tab=invites' })] };
   N.grp = { q: 'Who would you like to spend time with?', multi: true, opts: [opt('My own people', N.grpPerm), opt('The wider community', N.grpPerm)] };
-  N.bm = { q: 'Who would you like to have around you?', multi: true, dyn: function () { var o = []; o.push(opt('People I already know', null, { go: true })); o.push(opt('New people I meet as I look around', N.matchOn)); return o; } };
+  N.bm = { invite: true };
   N.invWho = { q: 'Who may invite you?', multi: true, opts: [opt('People I know', null, { go: true }), opt('People in my groups', null, { go: true }), opt('People I attend events with', null, { go: true }), opt('Anyone', null, { go: true })] };
   N.inv = {
     q: 'What would you like to be invited to?', multi: true,
@@ -550,6 +551,7 @@
     var backCls = key === 'ev' ? 'cw-btn solid sm' : 'cw-btn ghost sm';
     function focus(on) {
       if (key === 'ev') { document.querySelector('.wrap').classList.toggle('narrow', on); }
+      if (key === 'ppl') { document.querySelector('.wrap').classList.toggle('mid', on); }
       titleNode.nodeValue = on ? fullTitle.replace(/^See /, '').replace(/^./, function (c) { return c.toUpperCase(); }) : fullTitle;
       if (on) { lay.classList.add('focus'); dashEl.classList.add('focus'); t.classList.add('open'); pageClose(reset); }
       else { lay.classList.remove('focus'); dashEl.classList.remove('focus'); t.classList.remove('open'); pageClose(null); }
@@ -625,6 +627,29 @@
       bk.addEventListener('click', function () { var prev = trail[trail.length - 1].node; trail = trail.slice(0, -1); render(prev, 0); });
       grp.appendChild(bk); ft.appendChild(grp); host.appendChild(ft);
     }
+    function drawInvite() {
+      ['Who would you like to have around you?', 'Who do you think about when you say "You\'ve got this!"?', 'Who do you say "I\'ve got your back" to?'].forEach(function (q) { host.appendChild(el('p', 'cw-fq', q)); });
+      function field(type, ph, max) { var w = el('div', 'afr'), i = el('input'); i.type = type; i.placeholder = ph; i.setAttribute('aria-label', ph); i.maxLength = max; i.setAttribute('data-lpignore', 'true'); w.appendChild(i); if (!me.viewing) { host.appendChild(w); } return i; }
+      var first = field('text', 'First name', 60), mail = field('email', 'Email', 254);
+      var msg = el('p', 'ike'); msg.hidden = true; msg.setAttribute('aria-live', 'polite'); host.appendChild(msg);
+      function say(t) { msg.textContent = t; msg.hidden = false; }
+      var ft = el('div', 'ft'), grp = el('div', 'ftl'), bk = el('button', backCls, 'Back'); bk.type = 'button';
+      bk.addEventListener('click', function () { var prev = trail[trail.length - 1].node; trail = trail.slice(0, -1); render(prev, 0); });
+      grp.appendChild(bk); ft.appendChild(grp);
+      var send = el('button', 'cw-btn solid sm', 'Send invite'); send.type = 'button';
+      send.addEventListener('click', function () {
+        var to = mail.value.trim(), tok = '';
+        if (!to) { say('Add their email first.'); return; }
+        try { tok = localStorage.getItem('cw-token') || ''; } catch (e) {}
+        send.disabled = true; say('Sending\u2026');
+        fetch(GS + '?action=sendAppearInvite&meToken=&t=' + Date.now(), { method: 'POST', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'sendAppearInvite', appearId: me.id, meToken: tok, hostAppearId: me.id, toEmail: to, toName: first.value.trim() }) })
+          .then(function (x) { return x.json(); })
+          .then(function (d) { send.disabled = false; if (d && d.status === 'ok') { first.value = ''; mail.value = ''; say('Invitation sent.'); } else { say(String((d && d.message) || 'That could not be sent. Try again in a moment.')); } })
+          .catch(function () { send.disabled = false; say('That could not be sent. Try again in a moment.'); });
+      });
+      if (!me.viewing) { ft.appendChild(send); }
+      host.appendChild(ft);
+    }
     function drawInts(node) {
       host.appendChild(el('p', 'cw-fq', node.q));
       var mine = el('div', 'cw-fchips'), row = el('div', 'afr'), inp = el('input'), add = el('button', 'afb', 'Add'), sug = el('div', 'cw-fchips'), msg = el('p', 'ike'), wait = el('p', 'ldq', 'Looking up your information...');
@@ -693,6 +718,7 @@
       node = resolve(node);
       if (node && node.place) { drawPlace(node); return; }
       if (node && node.ints) { drawInts(node); return; }
+      if (node && node.invite) { drawInvite(); return; }
       if (node && node.dyn) { node = { q: node.q, multi: node.multi, opts: node.dyn() }; }
       if (!node.hideQ) { host.appendChild(el('p', 'cw-fq', node.q)); }
       var opts = node.opts, searchMode = !!node.search;
