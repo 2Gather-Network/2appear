@@ -632,7 +632,7 @@
       grp.appendChild(bk); ft.appendChild(grp); host.appendChild(ft);
     }
     function drawInvite() {
-      ['Who would you like to have around you?', 'Who do you think about when you say "You\'ve got this!"?', 'Who do you say "I\'ve got your back" to?'].forEach(function (q) { host.appendChild(el('p', 'cw-fq', q)); });
+      ['Who is part of your trusted circle?', 'Who would you like to support?'].forEach(function (q) { host.appendChild(el('p', 'cw-fq', q)); });
       function field(type, ph, max) { var w = el('div', 'afr'), i = el('input'); i.type = type; i.placeholder = ph; i.setAttribute('aria-label', ph); i.maxLength = max; i.setAttribute('data-lpignore', 'true'); w.appendChild(i); if (!me.viewing) { host.appendChild(w); } return i; }
       var first = field('text', 'First name', 60), mail = field('email', 'Email', 254);
       var msg = el('p', 'ike'); msg.hidden = true; msg.setAttribute('aria-live', 'polite'); host.appendChild(msg);
