@@ -383,6 +383,12 @@
   }
   @media(max-width:389px){.snr{gap:6px;}.snr .snb{font-size:14px;gap:6px;padding-left:6px;padding-right:6px;}}
   @media(max-width:359px){.card{padding:20px 12px;}.snr .snb{font-size:13px;gap:5px;padding-left:3px;padding-right:3px;}.snr .snb svg{width:15px;height:15px;}}
+  .dash .hdr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:center;}
+  .dash .hdl{display:contents;}
+  .dash .greet{grid-column:1;grid-row:1;}
+  .dash .ledew{grid-column:1 / -1;grid-row:2;}
+  .dash .mn{grid-column:2;grid-row:1;align-self:center;}
+  @media(max-width:599px){.dash .greet{font-size:clamp(16px,5vw,22px);}.dash .mn:not([hidden]){display:contents;}.dash .mnrow{grid-column:2;grid-row:1;}.dash .mnl{grid-column:1 / -1;grid-row:3;}}
 </style>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
 <script src="https://2gather.network/nav/identity.js?v=78"></script>
@@ -401,7 +407,7 @@
         <div class="hdl"><p class="greet" id="greet">Welcome back.</p>
         <div class="ledew"><p class="lede wait" id="lede">Looking up your information...</p></div></div>
         <div class="mn" id="editmenu" hidden>
-          <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add something</button></div>
+          <div class="mnrow"><button class="cw-btn ghost sm mnb" id="editbtn" type="button" aria-expanded="false" aria-haspopup="true">+ Add</button></div>
           
           <div class="mnl" id="editlist" hidden>
             <div data-cw-addmenu data-from="dashboard"></div>
