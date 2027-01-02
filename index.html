@@ -643,10 +643,9 @@
       var first = field('text', 'First name', 60), mail = field('email', 'Email', 254);
       var msg = el('p', 'ike'); msg.hidden = true; msg.setAttribute('aria-live', 'polite'); host.appendChild(msg);
       function say(t) { msg.textContent = t; msg.hidden = false; }
-      inviteLook(true);
-      var ft = el('div', 'ft'), under = el('div', 'invback'), bk = el('button', 'cw-btn sm', 'Back'); bk.type = 'button';
+      var ft = el('div', 'ft'), bk = el('button', backCls, 'Back'); bk.type = 'button';
       bk.addEventListener('click', function () { var prev = trail[trail.length - 1].node; trail = trail.slice(0, -1); render(prev, 0); });
-      under.appendChild(bk); t.parentNode.insertBefore(under, t.nextSibling);
+      ft.appendChild(bk);
       var send = el('button', 'cw-btn solid sm', 'Send invite'); send.type = 'button';
       send.addEventListener('click', function () {
         var to = mail.value.trim(), tok = '';
@@ -721,14 +720,22 @@
         else { host.insertBefore(mine, ft); }
       }).catch(function () { wait.className = 'none'; wait.textContent = 'This did not load. Reload the page to try again.'; });
     }
-    function inviteLook(on) {
+    function cardLook(on) {
       var card = t.closest('.card'), old = t.parentNode.querySelector('.invback');
       if (old) { old.remove(); }
       if (card) { card.classList.toggle('invcard', on); }
+      if (!on) { return; }
+      var under = el('div', 'invback');
+      Array.prototype.forEach.call(host.querySelectorAll('.ft button'), function (b) { if (b.textContent === 'Back') { b.className = 'cw-btn sm'; under.appendChild(b); } });
+      if (under.firstChild) { t.parentNode.insertBefore(under, t.nextSibling); }
     }
     function render(node, expanded) {
+      cardLook(false);
+      drawStep(node, expanded);
+      cardLook(trail.length > 0);
+    }
+    function drawStep(node, expanded) {
       host.innerHTML = '';
-      inviteLook(false);
       focus(trail.length > 0);
       if (trail.length === 0) { host.appendChild(el('p', 'empty', '🌱 Would you like to grow this section?')); }
       else { host.appendChild(crumbs(trail.length)); }
