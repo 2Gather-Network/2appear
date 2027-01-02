@@ -388,6 +388,7 @@
   .dash .greet{grid-column:1;grid-row:1;}
   .dash .ledew{grid-column:1 / -1;grid-row:2;}
   .dash .mn{grid-column:2;grid-row:1;align-self:center;}
+  @media(min-width:600px){.dash .mnrow .mnb{background:#1F699E;border-color:#1F699E;color:#fff;height:36px;box-sizing:border-box;padding-top:0;padding-bottom:0;}}
   @media(max-width:599px){.dash .greet{font-size:clamp(16px,5vw,22px);}.dash .mn:not([hidden]){display:contents;}.dash .mnrow{grid-column:2;grid-row:1;}.dash .mnl{grid-column:1 / -1;grid-row:3;}}
 </style>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
