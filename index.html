@@ -2009,7 +2009,7 @@
     if (me.viewing) { var b0 = bbody('b-msg'); b0.appendChild(el('p', 'none', 'Messages stay private while viewing as someone.')); return Promise.resolve(); }
     return msgThreads().then(function (d) { if (!d || d.status !== 'ok') { throw new Error('bad'); } return d; }).catch(function () { delete getOnce.c.threads; try { sessionStorage.removeItem('cw-msg-session-' + me.id); } catch (e) {} return msgThreads(); }).then(function (d) {
       if (!d || d.status !== 'ok') { throw new Error('not loaded'); }
-      var ts = (d.threads || []).filter(function (x) { return x && x.other; });
+      var ts = (d.threads || []).filter(function (x) { return x && x.other && x.last; });
       var unread = ts.reduce(function (n, x) { return n + (x.unread || 0); }, 0);
       bcount('b-msg', unread);
       var b = bbody('b-msg');
